@@ -1,102 +1,142 @@
-﻿# GeoParcelas Estudios
+# GeoParcelas Estudios · Web GIS
 
-Aplicación Web GIS para visualizar, consultar y editar geometrías y analizar su forma, superficie y coordenadas. El proyecto separa las herramientas del visor de los conjuntos geográficos que se usan para investigar.
+**Visor geoespacial interactivo desarrollado con JavaScript, Leaflet y GeoJSON para consulta, análisis geométrico y edición de información territorial.**
 
-## Demostración
+[**Abrir aplicación web**](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/) · [**Explorar el código**](https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas)
 
-La aplicación abre con **cuatro cuadrículas sintéticas** repartidas entre **Demo A** y **Demo B**, y un **Perímetro ficticio** activable en **Capas temáticas**. Son polígonos generados para probar la interfaz en una zona marítima. Los identificadores y atributos de ejemplo también son ficticios. La vista inicial incluye la costa cantábrica para dar contexto a las cuadrículas. Si encuadras un grupo de cerca, las teselas de mar pueden aparecer uniformes.
+> **Estado de la publicación:** la web desplegada utiliza cuatro cuadrículas y un perímetro **sintéticos** para demostrar las herramientas. Los conjuntos científicos de las investigaciones (SIMPAST e incendios, SIGPAC, MFE y ráster) **no están incluidos en el repositorio** mientras se revisan procedencia, licencias y validación. El objetivo principal de esta publicación es mostrar las capacidades de desarrollo Web GIS.
 
-1. Abre el selector clásico de Leaflet para alternar los dos grupos de cuadrículas y el mapa base. Usa los botones **Ver zonas de estudio Demo A** y **Ver zonas de estudio Demo B** para encuadrarlos.
-2. En la búsqueda, elige **Zona de estudio o identificador** y escribe `DEMO-A1`. La ficha muestra los atributos, la superficie y el perímetro. La tabla de vértices muestra coordenadas y distancias entre lados. Una fila permite fijar un destino GPS.
-3. Activa **Perímetro ficticio** en **Capas temáticas**. Pulsa el polígono para consultar sus atributos. Usa **Esc** o un doble clic sobre el fondo para deseleccionarlo.
-4. Prueba las herramientas para medir, dibujar y editar líneas y polígonos. El panel de exportación guarda los dibujos y mediciones en GeoJSON; el CSV también incluye vértices y atributos de las entidades cargadas.
+## Visión general
 
-La publicación contiene el código y los archivos de `demo/` usados por la aplicación. Las cuadrículas científicas, sus atributos, el MFE, SIGPAC, los perímetros reales y los ráster de investigación se mantuvieron en su entorno local. Los módulos para esos formatos se pueden usar con archivos propios en el modo local.
+GeoParcelas Estudios es una aplicación web cartográfica modular que permite trabajar con entidades poligonales, consultar sus atributos, comparar geometrías, medir sobre el mapa y realizar operaciones de dibujo y edición. Funciona directamente en el navegador y puede desplegarse como sitio estático, sin servidor de aplicaciones propio.
 
-## Instalar y ejecutar
+El proyecto explora la integración de cartografía base, datos vectoriales y capas temáticas de interés para la investigación territorial, forestal y de incendios. Las herramientas de la aplicación están separadas de los conjuntos de datos para poder reutilizarlas en distintos estudios.
 
-Descarga el ZIP de la rama `main` desde GitHub o clona el repositorio:
+## Prueba interactiva
 
-```sh
+**[Acceder a GeoParcelas en GitHub Pages](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/)**
+
+En la demostración publicada puedes:
+
+1. Cambiar entre **Mapa topográfico · IGN** y **Fotografía aérea · PNOA** desde el selector de capas.
+2. Encuadrar **Demo A** y **Demo B**, seleccionar una zona y consultar sus atributos, superficie y perímetro.
+3. Buscar por identificador: selecciona el modo de búsqueda de zonas y escribe `DEMO-A1`.
+4. Examinar los **vértices numerados**, sus coordenadas geográficas/UTM y las distancias entre lados; seleccionar un vértice como destino de navegación.
+5. Abrir **Capas temáticas**, activar el **perímetro ficticio** y consultar su información; usar **Esc** o doble clic en el fondo para quitar la selección.
+6. Medir, dibujar y editar geometrías creadas en el visor; probar exportación a **GeoJSON** y tablas **CSV** cuando corresponda.
+
+Los polígonos de demostración se generaron deliberadamente en una zona marítima. La vista inicial incluye la costa cantábrica como referencia; al acercarte a las cuadrículas puedes ver principalmente mar. **No representan parcelas ni resultados de una investigación real.**
+
+## Capacidades técnicas
+
+| Área | Funcionalidades implementadas |
+| --- | --- |
+| **Cartografía y navegación** | Visor Leaflet, mapas base IGN/PNOA, selección de capas, opacidad, leyenda, escala, historial de vistas y pantalla completa. |
+| **Consulta espacial** | Selección de polígonos, fichas de atributos, búsqueda por zona/identificador y coordenadas, encuadre y deselección con Esc o doble clic. |
+| **Geometría** | Cálculo aproximado de superficie y perímetro, contornos simplificados, validación de anillos, identificación y numeración de vértices, distancias entre vértices. |
+| **Medición y edición** | Medición sobre el mapa, dibujo de líneas y polígonos, ajuste a vértices cercanos y edición de geometrías creadas por el usuario. |
+| **Coordenadas y GPS** | Lectura de coordenadas, transformación entre EPSG:4326, EPSG:3857 y EPSG:25830, ubicación, seguimiento y destino seleccionado. |
+| **Interoperabilidad** | Lectura/importación de GeoJSON poligonal, agregación por atributo, exportación de dibujos y mediciones a GeoJSON, CSV e impresión del mapa. |
+| **Interfaz** | Buscador dentro del visor, herramientas cartográficas, panel de capas temáticas, tablas dinámicas y diseño adaptable a móvil. |
+
+### Módulos para análisis temático
+
+El código también dispone de componentes especializados cuya **ejecución con datos científicos reales depende de archivos no distribuidos aquí**:
+
+- **Forestal:** visualización de polígonos y atributos MFE; soporte para análisis por categoría cuando se han verificado áreas y ausencia de solapamientos.
+- **SIGPAC:** recintos con consulta de atributos y procesamiento mediante *Web Worker* para reducir el bloqueo de la interfaz.
+- **Incendios:** perímetros vectoriales, visibilidad independiente y consulta de atributos.
+- **Terreno:** visualización de derivados ráster georreferenciados y consulta de valores de celda, con proceso de preparación basado en GDAL y NumPy.
+
+**En la web pública no se pueden probar todavía todas estas capas con datos reales.** La presencia de un módulo en el repositorio no implica que sus datos estén incluidos o que todos los análisis científicos hayan sido validados.
+
+## Tecnologías
+
+| Tecnología | Aplicación |
+| --- | --- |
+| **HTML5 / CSS3** | Interfaz, paneles, tablas, controles y diseño responsive. |
+| **JavaScript (módulos ES)** | Lógica GIS, eventos, estados de selección y herramientas interactivas. |
+| **Leaflet 1.9.4** | Representación de mapas y capas geográficas. |
+| **Proj4js 2.15.0** | Transformación de coordenadas. |
+| **GeoJSON** | Geometrías y atributos vectoriales. |
+| **Web Workers** | Procesamiento de recintos SIGPAC en segundo plano. |
+| **Python / GDAL / NumPy** | Preparación opcional de derivados ráster para visualización. |
+| **Git / GitHub Pages** | Control de versiones y despliegue de la aplicación estática. |
+
+## Arquitectura
+
+El proyecto utiliza **HTML, CSS y módulos JavaScript nativos**, sin proceso de compilación. La interfaz se comunica con componentes especializados que comparten el mapa Leaflet.
+
+```mermaid
+flowchart TD
+    UI["index.html + geoportal.css"] --> MAP["mapa.js · Integración Leaflet"]
+    MAP --> CFG["configuracion.js · Fuentes de datos"]
+    MAP --> GIS["geoportal.js · Consulta y herramientas"]
+    GIS --> GEO["geometria-gis.js / parcelas-gis.js"]
+    GIS --> BUS["busqueda-gis.js / capas-gis.js"]
+    MAP --> THEM["control-tematico-gis.js"]
+    THEM --> MOD["forestal-gis.js / incendios-gis.js / sigpac-gis.js / terreno-gis.js"]
+    CFG --> DATA["GeoJSON de demostración o fuentes autorizadas"]
+```
+
+| Archivo o módulo | Responsabilidad principal |
+| --- | --- |
+| `index.html`, `geoportal.css` | Estructura visual, controles y adaptación a pantallas. |
+| `mapa.js`, `geoportal.js` | Inicio del mapa, integración de herramientas e interacción con la interfaz. |
+| `configuracion.js`, `demo/` | Configuración de la demostración y datos sintéticos. |
+| `geometria-gis.js`, `parcelas-gis.js` | Métricas, simplificación, vértices y geometrías. |
+| `busqueda-gis.js`, `capas-gis.js` | Búsqueda, mapas base, visibilidad y comparador. |
+| `control-tematico-gis.js` | Panel independiente de capas temáticas. |
+| `forestal-gis.js`, `incendios-gis.js` | Integración de polígonos forestales y perímetros. |
+| `sigpac-gis.js`, `sigpac-worker.js` | Gestión y procesamiento de recintos SIGPAC. |
+| `terreno-gis.js`, `generar-raster-terreno.py` | Visualización/consulta del terreno y preparación de derivados ráster. |
+
+## Instalación y ejecución
+
+No se requiere un servidor de aplicaciones ni una base de datos para ejecutar la demostración.
+
+```bash
 git clone https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas.git
 cd Web-GIS-GeoParcelas
 python -m http.server 8010 --bind 127.0.0.1
 ```
 
-Abre <http://127.0.0.1:8010/>. También puedes abrir la carpeta en VS Code y usar **Open with Live Server** sobre `index.html`. En Windows, `Iniciar_GeoParcelas_Estudios.bat` inicia Python y abre Chrome si están disponibles.
+Después abre **http://127.0.0.1:8010/**. También puedes abrir la carpeta en VS Code y usar **Open with Live Server** sobre `index.html`. En Windows está disponible `Iniciar_GeoParcelas_Estudios.bat`.
 
-El servidor HTTP local permite cargar los módulos JavaScript, GeoJSON y trabajadores. El navegador necesita conexión para las bibliotecas, el mapa base y la búsqueda en línea. La geolocalización requiere permiso del navegador y un contexto seguro, como `localhost` o HTTPS.
+No abras `index.html` mediante una URL `file://`: el proyecto utiliza módulos JavaScript y carga recursos mediante peticiones HTTP. Los mapas base y algunos servicios de búsqueda requieren Internet. El GPS del navegador necesita autorización y un origen seguro, como HTTPS o `localhost`.
 
-## Capacidades GIS
+### Utilizar otros datos geográficos
 
-| Área | Funciones |
-| --- | --- |
-| Navegación | Encuadre por grupo o entidad, historial de vistas, pantalla completa, mapa base configurable y leyenda sensible a la visibilidad. |
-| Consulta | Búsqueda por nombre, identificador o coordenadas, ficha de atributos y selección desde el mapa o la tabla. |
-| Geometría | Superficies y perímetros aproximados, simplificación con validación de anillos, vértices numerados y distancias entre lados. |
-| Medición y edición | Medición de distancias, ajuste a vértices, dibujo y edición de las geometrías creadas en el visor. |
-| GPS | Ubicación puntual, seguimiento y navegación hacia un vértice seleccionado. |
-| Interoperabilidad | Importación de GeoJSON poligonal, agregación por atributo, exportación de dibujos y mediciones a GeoJSON, CSV de vértices y atributos, e impresión del mapa. |
+El visor admite importación de GeoJSON `Polygon` y `MultiPolygon` desde el panel de datos territoriales. Para integrar fuentes temáticas y grupos de estudio mediante configuración, consulta los módulos del repositorio y las rutas de archivos que esperan.
 
-La agregación de superficies por atributo puede contar el mismo terreno más de una vez si las entidades se solapan. Las métricas geométricas y las posiciones GPS son orientativas.
+El código conserva soporte para una **configuración local opcional** (`configuracion.local.json` con `?modo=local`), pero ese archivo y los conjuntos científicos no forman parte de la publicación. Para una distribución pública de datos reales es necesario revisar primero procedencia, licencias, formatos, rutas y rendimiento.
 
-## Arquitectura
+## Sistemas de coordenadas y precisión
 
-Aplicación estática con módulos ES, HTML y CSS, sin compilación. Leaflet dibuja las capas y Proj4js transforma las coordenadas.
+- **EPSG:4326:** coordenadas geográficas, GPS y GeoJSON (orden de coordenadas `[longitud, latitud]`).
+- **EPSG:3857:** representación web en el visor.
+- **EPSG:25830:** ETRS89 / UTM zona 30N, usado en tablas y conversiones proyectadas para las zonas de estudio.
 
-| Archivo | Responsabilidad |
-| --- | --- |
-| `index.html`, `geoportal.css` | Controles, fichas, tablas y diseño adaptable. |
-| `configuracion.js`, `demo/` | Perfil público, carga opcional del perfil local y geometrías sintéticas de la demostración. |
-| `mapa.js`, `geoportal.js` | Integración del visor, navegación, selección, importación, medición, edición y exportación. |
-| `geometria-gis.js`, `parcelas-gis.js` | Validación de geometrías, simplificación, métricas y tablas de vértices. |
-| `busqueda-gis.js`, `capas-gis.js`, `control-tematico-gis.js` | Búsqueda, gestión de visibilidad y opacidad, comparación de mapas cuando hay dos fondos de teselas y control temático. |
-| `forestal-gis.js`, `incendios-gis.js` | Capas vectoriales forestales y perímetros, con carga al activarlas. El perímetro ficticio reutiliza el módulo de perímetros. |
-| `sigpac-gis.js`, `sigpac-worker.js` | Procesamiento de recintos SIGPAC en segundo plano y visualización por extensión. |
-| `terreno-gis.js`, `generar-raster-terreno.py` | Imágenes georreferenciadas, consulta de celdas y generación de derivados con GDAL y NumPy. |
+Las áreas y distancias del visor son **aproximadas** y no sustituyen un levantamiento topográfico certificado. Al sumar superficies de entidades que se solapan puede existir doble contabilización; cualquier análisis científico requiere validar geometrías, unidades y metodología.
 
-## Sistemas de referencia
+**Limitación de los datos de incendios del proyecto de investigación:** algunas capas de origen tenían el sistema indicado como `GCS_unknown`. Se prepararon exportaciones con EPSG:4326 como hipótesis provisional, por lo que su datum debe verificarse antes de obtener conclusiones espaciales definitivas. Tampoco deben interpretarse automáticamente clases ráster o atributos científicos sin su documentación de origen.
 
-| SRC | Uso |
-| --- | --- |
-| **EPSG:4326 — WGS84** | GeoJSON, GPS y coordenadas geográficas. GeoJSON usa longitud, latitud. |
-| **EPSG:3857 — Web Mercator** | Mapa de Leaflet y representación web de los ráster. |
-| **EPSG:25830 — ETRS89 / UTM 30N** | Tabla de vértices, búsqueda proyectada y consulta de la cuadrícula original de un ráster local. |
+## Fuentes cartográficas y uso de datos
 
-## Incorporar datos propios
+- **Mapa topográfico IGN y fotografía aérea PNOA:** servicios cartográficos públicos con atribución visible en el visor. [IGN](https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign) · [Política de datos del IGN](https://www.ign.es/web/politica-datos).
+- **CartoCiudad:** servicio utilizado en búsquedas de lugares. [CartoCiudad](https://www.cartociudad.es/).
+- **Leaflet** y **Proj4js:** bibliotecas de terceros con licencias propias, consultables en sus repositorios.
 
-Para una exploración puntual, importa archivos `Polygon` o `MultiPolygon` desde el panel **Zonas de estudio y datos territoriales**. Usa GeoJSON WGS84 válido y atributos que tengas permiso para consultar.
+La publicación contiene **datos sintéticos** y no redistribuye los conjuntos científicos de SIGPAC, MFE, incendios o terreno cuya edición, procedencia y permiso de redistribución siguen pendientes de documentación. No se ha añadido una licencia de software general a este repositorio; su carácter público no implica por sí mismo autorización amplia para reutilizar el código.
 
-Para cargar proyectos y capas temáticas desde archivos locales, crea `configuracion.local.json` junto a `index.html`. La aplicación solo consulta este archivo con `?modo=local`. Mantén las rutas relativas a la carpeta del visor:
+## Estado y evolución
 
-```json
-{
-  "centro": [44.66, -4.5],
-  "proyectos": [
-    { "id": "simpast", "nombre": "Proyecto A", "archivo": "datos/proyecto-a.geojson", "cantidad": 2 },
-    { "id": "incendios", "nombre": "Proyecto B", "archivo": "datos/proyecto-b.geojson", "cantidad": 2 }
-  ]
-}
-```
+**Disponible ahora:** aplicación web pública, mapas base IGN/PNOA, geometrías sintéticas de demostración, herramientas de navegación, consulta, medición, dibujo, edición, coordenadas y exportación.
 
-Reemplaza el centro, los nombres, las rutas y las cantidades con los de tus archivos. Cada entidad de proyecto requiere `nombre_zona` y un identificador único en `properties.id` o `feature.id`. El perfil admite mapas base adicionales en `mapasBase`, con `nombre`, `url` y `atribucion` para `topografico` y, opcionalmente, `satelite`. Comprueba las condiciones del proveedor antes de configurar sus teselas.
+**Líneas de desarrollo:** publicación documentada de datos científicos autorizados, pruebas automatizadas de regresión, optimización de capas voluminosas y posibles integraciones con servicios OGC y PostGIS. Estas líneas se presentan como evolución futura, no como funciones ya implementadas.
 
-| Módulo local | Archivos y condiciones |
-| --- | --- |
-| MFE | `datos/MFE_Madrid_zonas_estudio.geojson` o ruta `mfe.archivo`. El análisis cuantitativo requiere `mfe.auditoria` con `shaForestal`, `shaCuadriculas` y un objeto `zonas` que asocia los nombres de origen con sus áreas proyectadas verificadas en m². Calcula esos valores y comprueba la ausencia de solapamientos antes de configurar el análisis. |
-| SIGPAC | Los tres archivos provinciales con nombres `SIGPAC_Salamanca.geojson`, `SIGPAC_Avila.geojson` y `SIGPAC_Caceres.geojson`, en `Exportacion_GeoParcelas/SIGPAC/`. Se cargan a demanda; en vistas densas el visor limita el dibujo según la extensión y el número de vértices. |
-| Perímetros | Los tres GeoJSON indicados en `incendios-gis.js`, en `Exportacion_GeoParcelas/Perimetros_Incendios/`. Para los archivos de investigación originales, la asignación a EPSG:4326 es provisional porque el SRC de origen figura como `GCS_unknown`. Las superposiciones tienen alcance exploratorio. |
-| Terreno | Derivados PNG, JSON y binarios en `datos/raster-web/`. Con GDAL y NumPy instalados, ejecuta `python generar-raster-terreno.py` sobre los TIFF locales previstos por el script. Se usa vecino más próximo para la imagen web y los valores originales para la ficha. Las unidades y equivalencias de clases requieren documentación de origen. |
+---
 
-Los atributos agrupados en `atributos_estudio_sin_validar` se muestran por separado. Las capas temáticas locales se activan individualmente y conservan sus datos en memoria hasta recargar la página. Los conjuntos, exportaciones y derivados locales quedan excluidos de Git.
+**GeoParcelas Estudios** · Proyecto de desarrollo Web GIS aplicado a información territorial y análisis geoespacial.
 
-## Dependencias, servicios y derechos
-
-- El HTML carga [Leaflet 1.9.4](https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE) y [Proj4js 2.15.0](https://github.com/proj4js/proj4js/blob/2.15.0/LICENSE.md) desde CDN. Las bibliotecas mantienen sus propias licencias.
-- La demostración usa las teselas oficiales del IGN para el **Mapa topográfico · IGN** y **Fotografía aérea · PNOA**. El servicio de ortoimágenes combina Sentinel-2 y ortofotos PNOA según la escala y la cobertura. Los créditos aparecen en el visor y el selector permite trabajar sin fondo. [Servicios de teselas del IGN](https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign) · [Política de datos del IGN](https://www.ign.es/web/politica-datos)
-- El modo **Lugar o municipio** envía la consulta al servicio de CartoCiudad. Los nombres de las entidades locales y las conversiones de coordenadas se resuelven en el navegador cuando se usan sus modos específicos. [CartoCiudad](https://www.cartociudad.es/)
-- La publicación del código permite consultarlo en GitHub. Este proyecto todavía no declara una licencia de software que conceda permisos generales de reutilización. La redistribución de cada conjunto científico requiere identificar la edición y la procedencia y verificar sus condiciones de uso y la autorización correspondiente.
-
-## Alcance de las pruebas
-
-La demostración permite verificar las herramientas GIS con geometrías sintéticas, pero no validar los métodos ni las conclusiones de una investigación. La disponibilidad de las teselas y de la geocodificación depende de servicios externos. La precisión del GPS depende del dispositivo y de la señal. La verificación científica de los datos locales, sus unidades, la procedencia y el datum de los perímetros es independiente de las pruebas del visor.
+[**Probar el visor**](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/) · [**Repositorio**](https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas)
