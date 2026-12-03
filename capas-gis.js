@@ -93,9 +93,10 @@ export function iniciarCapas({ mapa, mapaTopografico, mapaSatelite, urlTopografi
     function actualizarComparacion() {
         complemento?.remove();
         complemento = null;
-        ajuste.hidden = !comparar.checked;
+        const hayMapaBase = mapa.hasLayer(mapaTopografico) || mapa.hasLayer(mapaSatelite);
+        ajuste.hidden = !comparar.checked || !hayMapaBase;
         mapa.getContainer().querySelector('.cortina-mapa-gis')?.remove();
-        if (!comparar.checked) {
+        if (!comparar.checked || !hayMapaBase) {
             estado.textContent = '';
             return;
         }

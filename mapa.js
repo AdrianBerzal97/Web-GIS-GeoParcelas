@@ -32,9 +32,12 @@ document.getElementById('panelAnalisisForestalGIS').hidden = !modoLocal;
 // 2. CREAR MAPA
 // ==========================================
 
-const mapa = L.map('mapa', { doubleClickZoom: false }).setView(
-    configuracion.centro, 9
-);
+const mapa = L.map('mapa', { doubleClickZoom: false });
+if (configuracion.vistaInicial) {
+    mapa.fitBounds(configuracion.vistaInicial, { padding: [20, 20] });
+} else {
+    mapa.setView(configuracion.centro, 9);
+}
 
 // Actualizar dimensiones del mapa
 setTimeout(function () {
@@ -59,11 +62,14 @@ const nombresMapasBase = [topografico.nombre, satelite?.nombre ?? 'Sin mapa base
 
 // Selector de capas
 
+const mapasBase = {
+    [nombresMapasBase[0]]: mapaTopografico,
+    [nombresMapasBase[1]]: mapaSatelite
+};
+if (!modoLocal && satelite) mapasBase['Sin mapa base'] = L.layerGroup();
+
 const selectorCapasGIS = L.control.layers(
-    {
-        [nombresMapasBase[0]]: mapaTopografico,
-        [nombresMapasBase[1]]: mapaSatelite
-    },
+    mapasBase,
     {},
     {
         collapsed: true,

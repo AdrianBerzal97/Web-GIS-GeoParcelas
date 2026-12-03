@@ -4,7 +4,7 @@ Aplicación Web GIS para visualizar, consultar y editar geometrías y analizar s
 
 ## Demostración
 
-La aplicación abre con **cuatro cuadrículas sintéticas** repartidas entre **Demo A** y **Demo B**, y un **Perímetro ficticio** activable en **Capas temáticas**. Son polígonos generados para probar la interfaz en una zona marítima. Los identificadores y atributos de ejemplo también son ficticios.
+La aplicación abre con **cuatro cuadrículas sintéticas** repartidas entre **Demo A** y **Demo B**, y un **Perímetro ficticio** activable en **Capas temáticas**. Son polígonos generados para probar la interfaz en una zona marítima. Los identificadores y atributos de ejemplo también son ficticios. La vista inicial incluye la costa cantábrica para dar contexto a las cuadrículas. Si encuadras un grupo de cerca, las teselas de mar pueden aparecer uniformes.
 
 1. Abre el selector clásico de Leaflet para alternar los dos grupos de cuadrículas y el mapa base. Usa los botones **Ver zonas de estudio Demo A** y **Ver zonas de estudio Demo B** para encuadrarlos.
 2. En la búsqueda, elige **Zona de estudio o identificador** y escribe `DEMO-A1`. La ficha muestra los atributos, la superficie y el perímetro. La tabla de vértices muestra coordenadas y distancias entre lados. Una fila permite fijar un destino GPS.
@@ -93,7 +93,7 @@ Los atributos agrupados en `atributos_estudio_sin_validar` se muestran por separ
 ## Dependencias, servicios y derechos
 
 - El HTML carga [Leaflet 1.9.4](https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE) y [Proj4js 2.15.0](https://github.com/proj4js/proj4js/blob/2.15.0/LICENSE.md) desde CDN. Las bibliotecas mantienen sus propias licencias.
-- La demostración solicita las teselas del mapa a OpenStreetMap con atribución en el visor. El selector permite trabajar sin fondo. [Créditos de OpenStreetMap](https://www.openstreetmap.org/copyright) · [Política de teselas](https://operations.osmfoundation.org/policies/tiles/)
+- La demostración usa las teselas oficiales del IGN para el **Mapa topográfico · IGN** y **Fotografía aérea · PNOA**. El servicio de ortoimágenes combina Sentinel-2 y ortofotos PNOA según la escala y la cobertura. Los créditos aparecen en el visor y el selector permite trabajar sin fondo. [Servicios de teselas del IGN](https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign) · [Política de datos del IGN](https://www.ign.es/web/politica-datos)
 - El modo **Lugar o municipio** envía la consulta al servicio de CartoCiudad. Los nombres de las entidades locales y las conversiones de coordenadas se resuelven en el navegador cuando se usan sus modos específicos. [CartoCiudad](https://www.cartociudad.es/)
 - La publicación del código permite consultarlo en GitHub. Este proyecto todavía no declara una licencia de software que conceda permisos generales de reutilización. La redistribución de cada conjunto científico requiere identificar la edición y la procedencia y verificar sus condiciones de uso y la autorización correspondiente.
 
