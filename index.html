@@ -1,0 +1,1228 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="GeoParcelas Estudios - Visor GIS de zonas de estudio,
+                 mediciones y herramientas geográficas."
+    >
+
+    <title>GeoParcelas Estudios | Geoportal GIS</title>
+
+    <!-- ==========================================
+         BIBLIOTECAS
+         ========================================== -->
+
+    <!-- CSS DE LEAFLET -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- JAVASCRIPT DE LEAFLET -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <!-- ==========================================
+         ESTILOS DEL GEOPORTAL
+         ========================================== -->
+
+    <style>
+
+        /* =====================================
+           1. ESTILOS GENERALES
+           ===================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f5f7;
+            color: #263238;
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        h2 {
+            color: #173f32;
+            font-size: 19px;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        /* =====================================
+           2. CABECERA PROFESIONAL
+           ===================================== */
+
+        .cabecera-gis {
+            background: #173f32;
+            color: white;
+            padding: 18px 30px;
+            box-shadow: 0 2px 6px #0002;
+        }
+
+        .cabecera-gis-principal {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cabecera-gis-logo {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 12px;
+        }
+
+        .cabecera-gis h1 {
+            margin: 0;
+            font-size: 26px;
+            color: white;
+        }
+
+        .cabecera-gis-subtitulo {
+            margin: 5px 0 0;
+            color: #d1e8dc;
+            font-size: 13px;
+        }
+
+        .cabecera-gis-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #5e8775;
+            color: #d1e8dc;
+            font-size: 13px;
+        }
+
+        /* =====================================
+           3. CONTENEDOR PRINCIPAL
+           ===================================== */
+
+        .contenedor-principal {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px 24px;
+        }
+
+        .titulo-seccion {
+            margin-bottom: 12px;
+        }
+
+        .titulo-seccion h2 {
+            margin-bottom: 4px;
+        }
+
+        .subtitulo-seccion {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* =====================================
+           4. MAPA LEAFLET
+           ===================================== */
+
+        #mapa {
+            width: 100%;
+            height: 620px;
+            background: #e5e7eb;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        #mapa:fullscreen {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 0;
+        }
+
+        .leyenda-geoparcelas {
+            max-width: calc(100vw - 48px);
+            background: rgba(255,255,255,0.96);
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-shadow: 0 1px 6px #0003;
+            color: #263238;
+            font-size: 12px;
+        }
+
+        .leyenda-geoparcelas-contenido {
+            padding: 8px 12px;
+            border-bottom: 1px solid #cbd5e1;
+            line-height: 2;
+        }
+
+        .leyenda-geoparcelas-boton {
+            width: 100%;
+            min-height: 36px;
+            padding: 4px 10px;
+            border: 0;
+            border-radius: 5px;
+            background: transparent;
+            color: #173f32;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .leyenda-geoparcelas-boton:hover,
+        .leyenda-geoparcelas-boton[aria-expanded="true"] {
+            background: #e8f0eb;
+        }
+
+        .ficha-entidad {
+            position: absolute;
+            z-index: 900;
+            top: 10px;
+            right: 60px;
+            width: min(320px, calc(100% - 120px));
+            max-height: calc(100% - 34px);
+            overflow: auto;
+            overscroll-behavior: contain;
+            background: #fff;
+            color: #263238;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-shadow: 0 3px 14px #0003;
+            font-size: 13px;
+        }
+
+        .ficha-entidad-cabecera {
+            position: sticky;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 12px;
+            background: #173f32;
+        }
+
+        .ficha-entidad-cabecera h3 {
+            margin: 0;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .ficha-entidad-cerrar {
+            flex: 0 0 40px;
+            height: 40px;
+            border: 1px solid #ffffff80;
+            border-radius: 5px;
+            background: #245b40;
+            color: #fff;
+            font-size: 22px;
+        }
+
+        .ficha-entidad-cerrar:hover {
+            background: #347d59;
+        }
+
+        .ficha-entidad-datos {
+            margin: 0;
+            padding: 4px 12px;
+        }
+
+        .ficha-entidad-datos > div {
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .ficha-entidad-datos > div:last-child {
+            border-bottom: 0;
+        }
+
+        .ficha-entidad-datos dt {
+            color: #475569;
+        }
+
+        .ficha-entidad-datos dd {
+            margin: 2px 0 0;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =====================================
+           5. BARRA DE NAVEGACIÓN
+           ===================================== */
+
+        .barra-mapa-profesional {
+            margin-top: 10px;
+            border: 2px solid rgba(0,0,0,0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .barra-mapa-profesional
+        .boton-mapa-profesional {
+            display: block;
+            width: 34px;
+            height: 34px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-bottom: 1px solid #dddddd;
+            border-radius: 0;
+            background: white;
+            color: #334155;
+            font-size: 20px;
+            line-height: 34px;
+            text-align: center;
+        }
+
+        .barra-mapa-profesional
+        .boton-mapa-profesional:hover {
+            background: #e8f0eb;
+        }
+
+        .barra-mapa-profesional
+        .boton-mapa-profesional:disabled {
+            background: #f8fafc;
+            color: #aaaaaa;
+        }
+
+        .barra-mapa-profesional
+        .boton-mapa-profesional:last-child {
+            border-bottom: none;
+        }
+
+        /* =====================================
+           6. BARRA LATERAL DE HERRAMIENTAS
+           ===================================== */
+
+        .barra-herramientas-gis {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 5px;
+            background: rgba(255,255,255,0.97);
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px #0003;
+        }
+
+        .barra-herramientas-gis
+        .boton-herramienta-gis {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            margin: 0;
+            padding: 0;
+            background: white;
+            color: #334155;
+            border: none;
+            border-radius: 4px;
+            font-size: 19px;
+        }
+
+        .barra-herramientas-gis
+        .boton-herramienta-gis:hover {
+            background: #e2e8f0;
+            color: #166534;
+        }
+
+        .barra-herramientas-gis
+        .boton-herramienta-gis.activo {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .barra-herramientas-gis
+        .separador-herramientas-gis {
+            height: 1px;
+            margin: 4px 2px;
+            background: #dddddd;
+        }
+
+        /* =====================================
+           7. BARRA INFERIOR DE COORDENADAS
+           ===================================== */
+
+        .barra-coordenadas-gis {
+            background: rgba(255,255,255,0.96);
+            color: #263238;
+            border: 1px solid #aaaaaa;
+            border-radius: 5px;
+            box-shadow: 0 1px 6px #0003;
+            font-size: 12px;
+            min-width: 280px;
+            max-width: calc(100vw - 35px);
+        }
+
+        .fila-coordenadas-gis {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 6px;
+        }
+
+        .valor-coordenadas-gis {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .barra-coordenadas-gis
+        .boton-coordenadas-gis {
+            width: 28px;
+            height: 28px;
+            margin: 0;
+            padding: 0;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 16px;
+            line-height: 26px;
+        }
+
+        .barra-coordenadas-gis
+        .boton-coordenadas-gis:hover {
+            background: #e2e8f0;
+        }
+
+        .barra-coordenadas-gis
+        .boton-coordenadas-gis.activo {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #16a34a;
+        }
+
+        .selector-sistemas-gis {
+            display: none;
+            padding: 8px;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        .selector-sistemas-gis.visible {
+            display: block;
+        }
+
+        .selector-sistemas-gis label {
+            display: block;
+            margin: 6px 0;
+            cursor: pointer;
+        }
+
+        .selector-sistemas-gis input {
+            margin-right: 6px;
+        }
+
+        /* =====================================
+           8. MARCADOR DE COORDENADAS
+           ===================================== */
+
+        .marcador-coordenadas-gis {
+            position: relative;
+            background: #16a34a;
+            border: 2px solid white;
+            border-radius: 50% 50% 50% 0;
+            width: 23px;
+            height: 23px;
+            transform: rotate(-45deg);
+            box-shadow: 0 2px 5px #0005;
+        }
+
+        .marcador-coordenadas-gis::after {
+            content: "";
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            background: white;
+            border-radius: 50%;
+            left: 6px;
+            top: 6px;
+        }
+
+        /* =====================================
+           9. ESCALA GRÁFICA
+           ===================================== */
+
+        .leaflet-control-scale {
+            margin-bottom: 5px;
+        }
+
+        .leaflet-control-scale-line {
+            background: rgba(255,255,255,0.9);
+            color: #222222;
+            border-color: #333333;
+            font-size: 11px;
+        }
+
+        /* =====================================
+           10. SECCIÓN DE INFORMACIÓN
+           ===================================== */
+
+        .seccion-informacion {
+            margin-top: 22px;
+        }
+
+        .seccion-informacion h2 {
+            margin-bottom: 12px;
+        }
+
+        /* =====================================
+           11. PANELES DESPLEGABLES GIS
+           ===================================== */
+
+        .panel-desplegable-gis {
+            margin-bottom: 14px;
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px #0000000c;
+        }
+
+        .panel-desplegable-gis summary {
+            display: list-item;
+            padding: 15px 18px;
+            background: #e8f0eb;
+            color: #173f32;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .panel-desplegable-gis summary:hover {
+            background: #dce9e0;
+        }
+
+        .contenido-panel-gis {
+            padding: 16px 18px;
+        }
+
+        .contenido-panel-gis p {
+            line-height: 1.6;
+        }
+
+        /* =====================================
+           12. BOTONES SECUNDARIOS
+           ===================================== */
+
+        .grupo-botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .boton-secundario {
+            margin: 0;
+            padding: 10px 16px;
+            background: #245b40;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .boton-secundario:hover {
+            background: #347d59;
+        }
+
+        /* =====================================
+           13. RESULTADOS GPS Y MEDICIONES
+           ===================================== */
+
+        #informacionDestino {
+            padding: 12px;
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            border-radius: 6px;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        #resultadoMedicion {
+            padding: 12px;
+            background: #f8fafc;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            line-height: 1.6;
+        }
+
+        /* =====================================
+           14. TABLA DE VÉRTICES
+           ===================================== */
+
+        .contenedor-tabla {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #d1d5db;
+            padding: 11px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        th {
+            background: #245b40;
+            color: white;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr:hover {
+            background: #e8f5e9;
+        }
+
+        /* =====================================
+           15. AVISOS
+           ===================================== */
+
+        .aviso {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* =====================================
+           16. PIE DE PÁGINA
+           ===================================== */
+
+        .pie-gis {
+            margin-top: 24px;
+            padding: 18px 24px;
+            background: #173f32;
+            color: #d1e8dc;
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        /* =====================================
+           17. DISEÑO RESPONSIVE
+           ===================================== */
+
+        @media (max-width: 700px) {
+
+            .cabecera-gis {
+                padding: 14px;
+            }
+
+            .cabecera-gis h1 {
+                font-size: 21px;
+            }
+
+            .cabecera-gis-logo {
+                width: 42px;
+                height: 42px;
+                font-size: 25px;
+            }
+
+            .contenedor-principal {
+                padding: 12px;
+            }
+
+            #mapa {
+                height: 65vh;
+                min-height: 380px;
+            }
+
+            .ficha-entidad {
+                max-height: 64%;
+            }
+
+            .barra-mapa-profesional
+            .boton-mapa-profesional {
+                width: 36px;
+                height: 36px;
+                line-height: 36px;
+            }
+
+            .barra-herramientas-gis
+            .boton-herramienta-gis {
+                width: 40px;
+                height: 40px;
+            }
+
+            .barra-coordenadas-gis {
+                min-width: 235px;
+                font-size: 11px;
+            }
+
+            .contenido-panel-gis {
+                padding: 12px;
+            }
+
+            th, td {
+                padding: 7px;
+                font-size: 12px;
+            }
+
+            .grupo-botones {
+                flex-direction: column;
+            }
+
+            .boton-secundario {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 425px) {
+            #mapa .leyenda-geoparcelas {
+                margin-bottom: 64px;
+            }
+
+            .leyenda-geoparcelas-boton {
+                min-height: 44px;
+            }
+        }
+
+    </style>
+    <link rel="stylesheet" href="geoportal.css">
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         1. CABECERA DEL GEOPORTAL
+         ========================================== -->
+
+    <header class="cabecera-gis">
+
+        <div class="cabecera-gis-principal">
+
+            <div class="cabecera-gis-logo">
+                🌍
+            </div>
+
+            <div>
+
+                <h1 id="tituloGeoportal">GeoParcelas Estudios</h1>
+
+                <p class="cabecera-gis-subtitulo">
+                    Geoportal de información territorial
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="cabecera-gis-info">
+
+            <span id="modoGeoportal">Cargando configuración…</span>
+
+            <span id="tipoDatosGeoportal"></span>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         2. CONTENIDO PRINCIPAL
+         ========================================== -->
+
+    <main class="contenedor-principal">
+
+        <!-- TÍTULO DEL VISOR -->
+
+        <section class="titulo-seccion">
+
+            <h2>Visor cartográfico</h2>
+
+            <p class="subtitulo-seccion">
+                Consulta de cuadrículas de estudio, coordenadas,
+                mediciones y análisis geográfico.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             3. MAPA INTERACTIVO
+             ===================================== -->
+
+        <section id="seccionMapaGIS" aria-label="Mapa de GeoParcelas Estudios">
+
+            <div id="mapa">
+                <div class="paneles-mapa-gis">
+                    <div class="zona-superior-mapa-gis">
+                        <section class="busqueda-gis" id="buscadorMapaGIS" aria-label="Búsqueda geográfica">
+                            <form id="busquedaGIS">
+                                <select id="tipoBusquedaGIS" aria-label="Tipo de búsqueda">
+                                    <option value="lugar">Lugar o municipio</option>
+                                    <option value="geografica">Latitud y longitud</option>
+                                    <option value="utm">ETRS89 / UTM 30N</option>
+                                    <option value="referencia">Zona de estudio o identificador</option>
+                                </select>
+                                <input id="consultaGIS" type="search" required maxlength="160"
+                                       aria-label="Consulta geográfica" aria-describedby="ayudaBusquedaGIS"
+                                       placeholder="Buscar lugar, zona de estudio o coordenadas…">
+                                <button type="submit" class="boton-busqueda-gis" aria-label="Buscar" title="Buscar">
+                                    <span aria-hidden="true"></span>
+                                </button>
+                            </form>
+                            <div class="respuesta-busqueda-gis">
+                                <button type="button" class="cerrar-resultados-gis" id="cerrarResultadosBusquedaGIS"
+                                        aria-label="Cerrar resultados de búsqueda" title="Cerrar resultados de búsqueda">×</button>
+                                <p id="ayudaBusquedaGIS" class="aviso">Busca una zona de estudio o un lugar público de España. Las búsquedas de lugares se envían al IGN (CartoCiudad).</p>
+                                <p id="estadoBusquedaGIS" class="estado-gis" role="status"></p>
+                                <ul id="resultadosBusquedaGIS" class="resultados-gis" aria-label="Resultados de búsqueda"></ul>
+                            </div>
+                        </section>
+                        <div class="opciones-mapa-gis">
+                            <label class="comparador-gis" id="ajusteComparadorGIS" hidden>
+                                <span>Topográfico</span>
+                                <input type="range" id="cortinaGIS" min="0" max="100" value="50" aria-label="Límite entre el mapa topográfico y la fotografía aérea">
+                                <span>Fotografía aérea</span>
+                            </label>
+                        </div>
+                        <p id="estadoConsultaRasterGIS" class="estado-gis" role="status"></p>
+                    </div>
+                    <aside id="fichaEntidad" class="ficha-entidad"
+                           aria-labelledby="tituloFichaEntidad" hidden>
+                        <div class="ficha-entidad-cabecera">
+                            <h3 id="tituloFichaEntidad">Información de la zona</h3>
+                            <button id="cerrarFichaEntidad" class="ficha-entidad-cerrar"
+                                    type="button" aria-label="Cerrar ficha de información">×</button>
+                        </div>
+                        <dl class="ficha-entidad-datos" id="camposFichaEstudio">
+                            <div>
+                                <dt>Superficie calculada del contorno original</dt>
+                                <dd data-campo="superficieCalculada"></dd>
+                            </div>
+                            <div>
+                                <dt>Perímetro calculado del contorno original</dt>
+                                <dd data-campo="perimetro"></dd>
+                            </div>
+                            <div>
+                                <dt>Cobertura arbórea según los datos de estudio (PORC_ARB)</dt>
+                                <dd data-campo="coberturaArborea"></dd>
+                            </div>
+                        </dl>
+                        <dl class="ficha-entidad-datos" id="camposFichaMFE" hidden>
+                            <div><dt>Zona de estudio</dt><dd data-campo="zonaMFE"></dd></div>
+                            <div><dt>Uso del suelo (UsoMFE)</dt><dd data-campo="usoMFE"></dd></div>
+                            <div><dt>Tipo estructural (DesTipEstr)</dt><dd data-campo="estructuraMFE"></dd></div>
+                            <div><dt>Especie 1 (Especie1)</dt><dd data-campo="especieMFE"></dd></div>
+                            <div><dt>Formación arbolada (FormArbol)</dt><dd data-campo="formacionMFE"></dd></div>
+                            <div><dt>Cobertura de copas (FCCARB)</dt><dd data-campo="fccMFE"></dd></div>
+                            <div><dt>Superficie del fragmento (area_interseccion_m2)</dt><dd data-campo="areaMFE"></dd></div>
+                        </dl>
+                        <dl class="ficha-entidad-datos" id="camposFichaSigpac" hidden>
+                            <div><dt>Provincia (código)</dt><dd data-campo="provinciaSigpac"></dd></div>
+                            <div><dt>Municipio (código)</dt><dd data-campo="municipioSigpac"></dd></div>
+                            <div><dt>Polígono</dt><dd data-campo="poligonoSigpac"></dd></div>
+                            <div><dt>Parcela</dt><dd data-campo="parcelaSigpac"></dd></div>
+                            <div><dt>Recinto</dt><dd data-campo="recintoSigpac"></dd></div>
+                            <div><dt>Uso SIGPAC</dt><dd data-campo="usoSigpac"></dd></div>
+                            <div><dt>Superficie registrada</dt><dd data-campo="superficieSigpac"></dd></div>
+                            <div><dt>Perímetro registrado</dt><dd data-campo="perimetroSigpac"></dd></div>
+                        </dl>
+                        <p id="avisoDatumFichaGIS" class="aviso aviso-datum-gis" hidden></p>
+                        <dl class="ficha-entidad-datos" id="camposFichaIncendio" hidden>
+                            <div><dt>Provincia</dt><dd data-campo="provinciaIncendio"></dd></div>
+                            <div><dt>Municipio registrado</dt><dd data-campo="municipioIncendio"></dd></div>
+                            <div><dt>Inicio registrado</dt><dd data-campo="inicioIncendio"></dd></div>
+                            <div><dt>Fin registrado</dt><dd data-campo="finIncendio"></dd></div>
+                            <div><dt>Superficie registrada (ha)</dt><dd data-campo="superficieIncendio"></dd></div>
+                        </dl>
+                        <dl class="ficha-entidad-datos" id="camposFichaRaster" hidden>
+                            <div><dt>Zona de estudio</dt><dd data-campo="zonaRaster"></dd></div>
+                            <div><dt>Valor de la celda original</dt><dd data-campo="valorRaster"></dd></div>
+                            <div><dt>Interpretación</dt><dd data-campo="notaRaster"></dd></div>
+                        </dl>
+                        <dl class="ficha-entidad-datos">
+                            <div data-punto-ficha hidden>
+                                <dt>Punto pulsado (EPSG:4326)</dt>
+                                <dd data-campo="coordenadas"></dd>
+                            </div>
+                            <div data-punto-ficha hidden>
+                                <dt>Punto pulsado (EPSG:25830)</dt>
+                                <dd data-campo="coordenadasUTM"></dd>
+                            </div>
+                        </dl>
+                        <details id="atributosAdicionalesGIS" class="atributos-ficha-gis" hidden>
+                            <summary>Atributos del archivo</summary>
+                        </details>
+                    </aside>
+                </div>
+            </div>
+            <section id="pieImpresionGIS" aria-label="Datos del mapa impreso">
+                <h2>Leyenda</h2>
+                <div id="leyendaImpresionGIS"></div>
+                <p id="datosImpresionGIS"></p>
+                <p>Mapa en EPSG:3857. Datos y exportaciones en WGS84 (EPSG:4326). Mediciones orientativas.</p>
+            </section>
+
+        </section>
+
+
+        <!-- =====================================
+             4. PANELES DE INFORMACIÓN
+             ===================================== -->
+
+        <div class="fila-gis" style="margin-top: 10px;">
+            <button type="button" class="boton-secundario" id="verZonas-simpast">Ver primer grupo</button>
+            <button type="button" class="boton-secundario" id="verZonas-incendios">Ver segundo grupo</button>
+            <button type="button" class="boton-secundario" id="verParcelaOriginalGIS" disabled>Ver selección en el mapa</button>
+        </div>
+        <p id="estadoParcelasProyectoGIS" class="estado-gis" role="status"></p>
+        <p id="estadoSigpacGIS" class="estado-gis" role="status"></p>
+
+        <section class="herramientas-geoportal" aria-label="Herramientas del geoportal">
+            <details class="panel-desplegable-gis">
+                <summary>Capas y comparación cartográfica</summary>
+                <div class="contenido-panel-gis">
+                    <div id="gestorCapasGIS" class="grupos-capas-gis"></div>
+                    <p class="aviso">Activa, desactiva o cambia el mapa base desde el selector del mapa. Aquí puedes ajustar la opacidad por grupos.</p>
+                    <label class="fila-gis"><input type="checkbox" id="compararGIS"> Comparar topográfico y fotografía aérea</label>
+                    <p id="estadoCapasGIS" class="estado-gis" role="status"></p>
+                </div>
+            </details>
+
+            <details class="panel-desplegable-gis">
+                <summary>Zonas de estudio y datos territoriales</summary>
+                <div class="contenido-panel-gis">
+                    <label class="fila-gis">Cargar polígonos GeoJSON de este dispositivo
+                        <input type="file" id="archivosParcelasGIS" accept=".geojson,.json" multiple>
+                    </label>
+                    <p class="aviso">Coordenadas WGS84 en orden longitud, latitud. Los archivos se procesan en el navegador.</p>
+                    <p id="estadoParcelasGIS" class="estado-gis" role="status"></p>
+                    <div class="contenedor-tabla">
+                        <table aria-label="Zonas de estudio y datos importados">
+                            <thead><tr><th>Zona o entidad</th><th>Identificador</th><th>Área aprox. (m²)</th><th>Perímetro aprox. (m)</th></tr></thead>
+                            <tbody id="tablaParcelasGIS"></tbody>
+                        </table>
+                    </div>
+                    <h3>Superficies por categoría</h3>
+                    <form id="analisisTerritorialGIS" class="fila-gis">
+                        <label>Archivo <select id="fuenteTerritorialGIS" required><option value="">Selecciona un archivo</option></select></label>
+                        <label>Atributo <select id="categoriaTerritorialGIS" required></select></label>
+                        <button class="boton-secundario">Calcular superficies</button>
+                    </form>
+                    <p class="aviso">Suma áreas por atributo en una sola fuente. Los solapes pueden contar varias veces. Las pendientes y los modelos digitales del terreno requieren datos ráster y procesamiento adicional.</p>
+                    <p id="estadoTerritorialGIS" class="estado-gis" role="status"></p>
+                    <div class="contenedor-tabla">
+                        <table aria-label="Superficies por categoría">
+                            <thead><tr><th>Categoría</th><th>Entidades</th><th>Área aprox. (m²)</th></tr></thead>
+                            <tbody id="tablaTerritorialGIS"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </details>
+
+            <details class="panel-desplegable-gis" id="panelAnalisisForestalGIS">
+                <summary>Análisis forestal · MFE_Madrid</summary>
+                <div class="contenido-panel-gis">
+                    <p id="estadoMFE" class="estado-gis" role="status"></p>
+                    <p id="estadoAnalisisMFE" class="estado-gis" role="status"></p>
+                    <div id="resultadosAnalisisMFE" hidden>
+                        <h3>Superficie por uso del suelo</h3>
+                        <p class="aviso">Las áreas se suman a partir de area_interseccion_m2. Cada porcentaje se calcula sobre la cuadrícula completa medida en EPSG:25830. El total de uso forestal agrupa Arbolado, Arbolado ralo, Arbolado disperso y Desarbolado.</p>
+                        <div class="contenedor-tabla">
+                            <table aria-label="Superficie por UsoMFE y porcentaje de la cuadrícula">
+                                <thead id="cabeceraUsosMFE"></thead>
+                                <tbody id="tablaUsosMFE"></tbody>
+                            </table>
+                        </div>
+                        <h3>Distribución de cobertura de copas (FCCARB)</h3>
+                        <p class="aviso">Cada celda indica el número de fragmentos y la superficie que ocupan. El porcentaje FCCARB es un atributo de cobertura de copas de la tesela de origen.</p>
+                        <div class="contenedor-tabla">
+                            <table aria-label="Distribución de FCCARB por zona, número de fragmentos y hectáreas">
+                                <thead id="cabeceraFccMFE"></thead>
+                                <tbody id="tablaFccMFE"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details class="panel-desplegable-gis">
+                <summary>Exportación e impresión</summary>
+                <div class="contenido-panel-gis">
+                    <div class="fila-gis">
+                        <button type="button" class="boton-secundario" id="exportarGeoJsonGIS">Dibujos a GeoJSON</button>
+                        <button type="button" class="boton-secundario" id="exportarCsvGIS">Coordenadas y atributos a CSV</button>
+                        <button type="button" class="boton-secundario" id="imprimirMapaGIS">Imprimir o guardar PDF</button>
+                    </div>
+                    <p class="aviso">El GeoJSON usa WGS84 (EPSG:4326). El CSV incluye los vértices de zonas, polígonos importados y dibujos, con sus atributos y coordenadas WGS84.</p>
+                    <p id="estadoExportacionGIS" class="estado-gis" role="status"></p>
+                </div>
+            </details>
+        </section>
+
+        <section class="seccion-informacion">
+
+            <h2>Información y herramientas</h2>
+
+
+            <!-- PANEL 1: NAVEGACIÓN GPS -->
+
+            <details class="panel-desplegable-gis">
+
+                <summary>
+                    📍 Navegación y destino GPS
+                </summary>
+
+                <div class="contenido-panel-gis">
+
+                    <div id="informacionDestino">
+                        Selecciona un vértice de la tabla
+                        para establecer un destino GPS.
+                    </div>
+
+                    <p class="aviso" style="margin-top:12px;">
+                        La navegación GPS es orientativa.
+                        Para utilizarla desde el móvil
+                        necesitaremos publicar la
+                        aplicación mediante HTTPS.
+                    </p>
+
+                </div>
+
+            </details>
+
+
+            <!-- PANEL 2: MEDICIONES Y DIBUJOS -->
+
+            <details class="panel-desplegable-gis" open>
+
+                <summary>
+                    📏 Resultados de mediciones y dibujo
+                </summary>
+
+                <div class="contenido-panel-gis">
+
+                    <p class="aviso">
+                        Utiliza las herramientas de la
+                        barra lateral del mapa para medir
+                        distancias o dibujar polígonos.
+                    </p>
+
+                    <div id="resultadoMedicion">
+                        Selecciona una herramienta de medición.
+                    </div>
+                    <div class="fila-gis" id="gestionMedicionesGIS">
+                        <label>Medición <select id="listaMedicionesGIS" aria-label="Medición guardada"></select></label>
+                        <button type="button" class="boton-secundario" id="editarMedicionGIS">Editar vértices</button>
+                        <button type="button" class="boton-secundario" id="borrarMedicionGIS">Eliminar seleccionada</button>
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- PANEL 3: VÉRTICES Y ZONA -->
+
+            <details class="panel-desplegable-gis" open>
+
+                <summary>
+                    🗺️ Vértices y métricas del contorno
+                </summary>
+
+                <div class="contenido-panel-gis">
+
+                    <h3 id="tituloVerticesGIS">Selecciona una zona o un polígono</h3>
+
+                    <p>
+                        Selecciona una fila de la tabla
+                        para centrar el mapa en ese vértice
+                        y establecerlo como destino GPS.
+                    </p>
+
+                    <div class="contenedor-tabla">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Zona o entidad</th>
+                                    <th>Identificador</th>
+                                    <th>Vértice</th>
+                                    <th>Latitud (EPSG:4326)</th>
+                                    <th>Longitud (EPSG:4326)</th>
+                                    <th>Este (EPSG:25830)</th>
+                                    <th>Norte (EPSG:25830)</th>
+                                    <th>Distancia al siguiente vértice (m)</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tablaVertices">
+                                <!-- Filas generadas en mapa.js -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <dl id="resultadoPerimetro" class="resumen-parcela-gis"></dl>
+                    <p id="avisoVerticesGIS" class="aviso"></p>
+
+                </div>
+
+            </details>
+
+
+            <!-- PANEL 4: INFORMACIÓN TÉCNICA -->
+
+            <details class="panel-desplegable-gis">
+
+                <summary>
+                    ℹ️ Información técnica del visor
+                </summary>
+
+                <div class="contenido-panel-gis">
+
+                    <p>
+                        <strong>Aplicación:</strong>
+                        GeoParcelas Estudios
+                    </p>
+
+                    <p>
+                        <strong>Motor cartográfico:</strong>
+                        Leaflet
+                    </p>
+
+                    <p>
+                        <strong>Datos geográficos:</strong>
+                        GeoJSON
+                    </p>
+
+                    <p>
+                        <strong>Sistemas de coordenadas:</strong>
+                        EPSG:4326, EPSG:3857
+                        y EPSG:25830
+                    </p>
+
+                    <p>
+                        <strong>Transformación de coordenadas:</strong>
+                        Proj4js
+                    </p>
+
+                    <p class="aviso">
+                        Las distancias, superficies y
+                        coordenadas calculadas por la
+                        aplicación son orientativas.
+                        No representan un deslinde
+                        topográfico certificado.
+                    </p>
+
+                </div>
+
+            </details>
+
+
+        </section>
+
+
+        <!-- =====================================
+             5. AVISO GENERAL
+             ===================================== -->
+
+        <section style="margin-top:18px;">
+
+            <p class="aviso">
+
+                GeoParcelas Estudios es una herramienta
+                de visualización y análisis geográfico.
+
+                Las posiciones GPS pueden presentar
+                errores y los vértices simplificados
+                no deben utilizarse para fijar límites
+                legales de una propiedad.
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         6. PIE DE PÁGINA
+         ========================================== -->
+
+    <footer class="pie-gis">
+
+        <strong>GeoParcelas Estudios</strong>
+
+        <div>
+            Visor GIS desarrollado con
+            HTML, CSS, JavaScript y Leaflet.
+        </div>
+
+        <div>
+            Proyecto de aprendizaje Web GIS.
+        </div>
+
+    </footer>
+
+
+    <!-- ==========================================
+         7. BIBLIOTECA PROJ4JS
+         ========================================== -->
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.15.0/proj4.min.js">
+    </script>
+
+
+    <!-- ==========================================
+         8. JAVASCRIPT PRINCIPAL
+         ========================================== -->
+
+    <script type="module" src="mapa.js"></script>
+
+</body>
+
+</html>

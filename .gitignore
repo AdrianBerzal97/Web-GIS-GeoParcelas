@@ -1,2 +1,27 @@
+# Lista cerrada de archivos revisados. Todo lo demás queda excluido,
+# incluidos los datos locales, copias, capturas y exportaciones.
 /*
 !/.gitignore
+!/README.md
+!/Iniciar_GeoParcelas_Estudios.bat
+!/index.html
+!/geoportal.css
+!/mapa.js
+!/configuracion.js
+!/geoportal.js
+!/busqueda-gis.js
+!/capas-gis.js
+!/geometria-gis.js
+!/parcelas-gis.js
+!/forestal-gis.js
+!/sigpac-gis.js
+!/sigpac-worker.js
+!/control-tematico-gis.js
+!/incendios-gis.js
+!/terreno-gis.js
+!/generar-raster-terreno.py
+!/demo/
+/demo/*
+!/demo/zonas-a.geojson
+!/demo/zonas-b.geojson
+!/demo/perimetro-ficticio.geojson

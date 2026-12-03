@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DEMO-B1",
+        "nombre_zona": "Cuadrícula ficticia B1",
+        "ficticio": true,
+        "clase_demostracion": "B"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.479,
+              44.639
+            ],
+            [
+              -4.439,
+              44.639
+            ],
+            [
+              -4.439,
+              44.668
+            ],
+            [
+              -4.479,
+              44.668
+            ],
+            [
+              -4.479,
+              44.639
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DEMO-B2",
+        "nombre_zona": "Cuadrícula ficticia B2",
+        "ficticio": true,
+        "clase_demostracion": "B"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.468,
+              44.691
+            ],
+            [
+              -4.432,
+              44.691
+            ],
+            [
+              -4.432,
+              44.718
+            ],
+            [
+              -4.468,
+              44.718
+            ],
+            [
+              -4.468,
+              44.691
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
