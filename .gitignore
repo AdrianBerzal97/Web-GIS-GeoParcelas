@@ -2,6 +2,7 @@
 # incluidos los datos locales, copias, capturas y exportaciones.
 /*
 !/.gitignore
+!/AGENTS.md
 !/README.md
 !/README_ES.md
 !/Iniciar_GeoParcelas_Estudios.bat
