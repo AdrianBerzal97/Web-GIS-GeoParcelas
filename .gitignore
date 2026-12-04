@@ -58,3 +58,7 @@
 !/Exportacion_GeoParcelas/Perimetros_Incendios/Incendio_Ciperez_Salamanca.geojson
 !/Exportacion_GeoParcelas/Perimetros_Incendios/Incendio_Urraca_Miguel_Avila.geojson
 !/Exportacion_GeoParcelas/Perimetros_Incendios/Incendio_Jarilla_Caceres.geojson
+!/datos/MFE_salamanca_zona_estudio.geojson
+!/datos/MFE_avila_zona_estudio.geojson
+!/datos/MFE_caceres_zona_estudio.geojson
+!/generar-recortes-mfe.py

@@ -7,7 +7,7 @@
 
 import { anilloValido, segmentos } from './geometria-gis.js';
 import { iniciarGeoportal } from './geoportal.js';
-import { iniciarCapaForestal } from './forestal-gis.js';
+import { iniciarCapaForestal, usoMFE, coberturaCopasMFE } from './forestal-gis.js';
 import { iniciarSigpac, atributosSigpac } from './sigpac-gis.js';
 import { iniciarControlTematico } from './control-tematico-gis.js';
 import { iniciarPerimetrosIncendios, avisoDatumIncendios, creditoIncendios } from './incendios-gis.js';
@@ -115,8 +115,8 @@ fichaEntidad.addEventListener('keydown', evento => {
     if (evento.key !== 'Escape') evento.stopPropagation();
 });
 
-function abrirFichaForestal(feature, punto) {
-    abrirFichaEntidad({ feature, nombre: 'MFE_Madrid', fuente: 'mfe' }, punto);
+function abrirFichaForestal(feature, nombre, punto) {
+    abrirFichaEntidad({ feature, nombre, fuente: 'mfe' }, punto);
 }
 
 function cerrarFichaForestal() {
@@ -182,7 +182,7 @@ function abrirFichaEntidad({ feature, area, perimetro, nombre, celdaRaster, fuen
     avisoDatum.textContent = avisoDatumIncendios + ' ' + creditoIncendios;
     const porcentaje = atributos.PORC_ARB;
     const areaRecortada = atributos.area_interseccion_m2;
-    const fcc = atributos.FCCARB;
+    const fcc = coberturaCopasMFE(atributos);
     const utm = punto && typeof proj4 === 'function' ?
         proj4('EPSG:4326', 'EPSG:25830', [punto.lng, punto.lat]) : null;
     fichaEntidad.querySelectorAll('[data-punto-ficha]').forEach(fila => { fila.hidden = !punto; });
@@ -193,10 +193,10 @@ function abrirFichaEntidad({ feature, area, perimetro, nombre, celdaRaster, fuen
             formatearNumeroGIS(utm[1]) + ' m N' : 'Sin dato',
         coberturaArborea: Number.isFinite(porcentaje) ? formatearNumeroGIS(porcentaje, 4) + ' %' : 'Sin dato',
         zonaMFE: atributos.zona_estudio ?? 'Sin dato',
-        usoMFE: atributos.UsoMFE ?? 'Sin dato',
-        estructuraMFE: atributos.DesTipEstr ?? 'Sin dato',
-        especieMFE: atributos.Especie1 ?? 'Sin dato',
-        formacionMFE: atributos.FormArbol ?? 'Sin dato',
+        usoMFE: usoMFE(atributos),
+        estructuraMFE: atributos.DesTipEstr ?? atributos.nb_tipestr ?? 'Sin dato',
+        especieMFE: atributos.Especie1 ?? atributos.nom_sp1 ?? 'Sin dato',
+        formacionMFE: atributos.FormArbol ?? atributos.descr_forarb ?? 'Sin dato',
         fccMFE: Number.isFinite(fcc) ? formatearNumeroGIS(fcc, 0) + ' %' : fcc ?? 'Sin dato',
         areaMFE: Number.isFinite(areaRecortada) ? formatearNumeroGIS(areaRecortada) + ' m²' : 'Sin dato',
         superficieCalculada: fuente !== 'estudio' ? '' : formatearNumeroGIS(area) + ' m² (' +
@@ -2165,8 +2165,11 @@ function retirarRendererVacio() {
 
 const capasTematicas = { mapa, registrarCapaTematica: controlTematico.registrar, renderer, retirarRendererVacio, procesarHerramientaMapa };
 const { seleccion: seleccionForestal } = iniciarCapaForestal({
-    ...capasTematicas, abrirFichaForestal, cerrarFichaForestal, formatearNumeroGIS, mfe: configuracion.mfe,
-    archivoCuadriculas: configuracion.proyectos.find(proyecto => proyecto.id === 'simpast').archivo
+    ...capasTematicas, abrirFichaForestal, cerrarFichaForestal, formatearNumeroGIS,
+    fuentes: [configuracion.mfe, ...configuracion.mfeIncendios].map(fuente => ({
+        ...fuente,
+        archivoCuadriculas: configuracion.proyectos.find(proyecto => proyecto.id === fuente.proyecto).archivo
+    }))
 });
 const seleccionSigpac = iniciarSigpac({ ...capasTematicas, abrirFichaSigpac, cerrarFichaSigpac });
 const seleccionIncendios = iniciarPerimetrosIncendios({

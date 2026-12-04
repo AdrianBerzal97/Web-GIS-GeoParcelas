@@ -1,5 +1,3 @@
-const nombreCapa = 'MFE_Madrid';
-const cargasForestales = new WeakMap();
 const estilosUso = new Map([
     ['Arbolado', '#166534'],
     ['Arbolado ralo', '#65a30d'],
@@ -11,7 +9,12 @@ const estilosUso = new Map([
 ]);
 const usosForestales = ['Arbolado', 'Arbolado ralo', 'Arbolado disperso', 'Desarbolado'];
 
-const uso = atributos => atributos.UsoMFE || 'Sin dato';
+export function usoMFE(atributos) {
+    const uso = atributos.UsoMFE ?? atributos.descr_clamfe;
+    return uso === 'Agrícola/cultivos' ? 'Cultivos' : uso || 'Sin dato';
+}
+
+export const coberturaCopasMFE = atributos => atributos.FCCARB ?? atributos.nm_fccarb;
 const colorUso = nombre => estilosUso.get(nombre) ?? '#64748b';
 
 async function leerArchivo(ruta) {
@@ -36,17 +39,21 @@ function resumirSuperficiesMFE(features, zonasAuditadas) {
         if (!zona || !Number.isFinite(area) || area <= 0) {
             throw new Error('Hay fragmentos sin zona de estudio o sin superficie recortada válida.');
         }
-        // El campo de origen está redondeado a dos decimales (m²).
-        const centesimas = Math.round(area * 100);
-        const categoria = uso(atributos);
-        zona.usos.set(categoria, (zona.usos.get(categoria) ?? 0) + centesimas);
-        const valor = atributos.FCCARB;
+        const categoria = usoMFE(atributos);
+        zona.usos.set(categoria, (zona.usos.get(categoria) ?? 0) + area);
+        const valor = coberturaCopasMFE(atributos);
         const clave = Number.isFinite(valor) && valor >= 0 && valor <= 100 ? valor : null;
-        const clase = zona.fcc.get(clave) ?? { fragmentos: 0, centesimas: 0 };
+        const clase = zona.fcc.get(clave) ?? { fragmentos: 0, area: 0 };
         clase.fragmentos++;
-        clase.centesimas += centesimas;
+        clase.area += area;
         zona.fcc.set(clave, clase);
         zona.fragmentos++;
+    }
+    for (const zona of zonas.values()) {
+        const suma = [...zona.usos.values()].reduce((total, area) => total + area, 0);
+        if (suma > zona.areaTotal + zona.fragmentos * 0.005 + 0.01) {
+            throw new Error('La suma de áreas supera la superficie de una cuadrícula.');
+        }
     }
     return zonas;
 }
@@ -64,16 +71,17 @@ function mostrarAnalisis(zonas, formatear) {
     }
 
     const datos = [...zonas.values()];
-    const superficie = centesimas => formatear(centesimas / 1e6, 2) + ' ha';
-    const cuota = (centesimas, zona) => superficie(centesimas) + ' · ' +
-        formatear(centesimas / zona.areaTotal, 2) + ' %';
+    const superficie = area => formatear(area / 10000, 2) + ' ha';
+    const cuota = (area, zona) => superficie(area) + ' · ' +
+        formatear(area / zona.areaTotal * 100, 2) + ' %';
+    const categorias = new Set([...estilosUso.keys(), ...datos.flatMap(zona => [...zona.usos.keys()])]);
     document.getElementById('cabeceraUsosMFE').replaceChildren(fila('UsoMFE', [...zonas.keys()], true));
     document.getElementById('tablaUsosMFE').replaceChildren(
         fila('Fragmentos MFE', datos.map(zona => String(zona.fragmentos))),
         fila('Cuadrícula completa', datos.map(zona => formatear(zona.areaTotal / 10000, 2) + ' ha')),
         fila('Total de uso forestal', datos.map(zona =>
             cuota(usosForestales.reduce((suma, nombre) => suma + (zona.usos.get(nombre) ?? 0), 0), zona))),
-        ...Array.from(estilosUso.keys(), nombre => fila(nombre, datos.map(zona =>
+        ...Array.from(categorias, nombre => fila(nombre, datos.map(zona =>
             cuota(zona.usos.get(nombre) ?? 0, zona))))
     );
     const valoresFCC = [...new Set(datos.flatMap(zona => [...zona.fcc.keys()]))];
@@ -82,16 +90,16 @@ function mostrarAnalisis(zonas, formatear) {
     document.getElementById('tablaFccMFE').replaceChildren(...valoresFCC.map(valor =>
         fila(valor == null ? 'Sin dato' : formatear(valor, 0) + ' %', datos.map(zona => {
             const clase = zona.fcc.get(valor);
-            return clase ? clase.fragmentos + ' · ' + superficie(clase.centesimas) : '0 · 0 ha';
+            return clase ? clase.fragmentos + ' · ' + superficie(clase.area) : '0 · 0 ha';
         }))));
     document.getElementById('resultadosAnalisisMFE').hidden = false;
 }
 
-function crearLeyenda(usos) {
+function crearLeyenda(usos, { nombre, nota }) {
     const leyenda = document.createElement('details');
     leyenda.className = 'leyenda-mfe';
     const titulo = document.createElement('summary');
-    titulo.textContent = nombreCapa + ' · UsoMFE';
+    titulo.textContent = nombre + ' · UsoMFE';
     const lista = document.createElement('ul');
     for (const nombre of usos) {
         const fila = document.createElement('li');
@@ -103,120 +111,133 @@ function crearLeyenda(usos) {
         lista.append(fila);
     }
     const credito = document.createElement('small');
-    credito.textContent = 'Fuente: © Ministerio para la Transición Ecológica y el Reto Demográfico. Recorte MFE25. Edición del recorte sin confirmar.';
+    credito.textContent = 'Fuente: © Ministerio para la Transición Ecológica y el Reto Demográfico. ' + nota;
     leyenda.append(titulo, lista, credito);
     return leyenda;
 }
 
-export function iniciarCapaForestal(contexto) {
-    const { mapa } = contexto;
-    if (!cargasForestales.has(mapa)) {
-        const seleccion = { deseleccionar: () => false, tieneSeleccion: () => false };
-        const grupo = L.featureGroup();
-        const estadoControl = contexto.registrarCapaTematica('Mapa forestal', '🌲 ' + nombreCapa, grupo);
-        document.getElementById('estadoMFE').textContent = 'Activa MFE_Madrid en Capas temáticas para cargar sus datos.';
-        let carga;
-        grupo.on('add', () => {
-            if (!carga) {
-                estadoControl.textContent = 'Cargando MFE_Madrid…';
-                carga = cargarCapaForestal(contexto, seleccion, grupo).then(capa => {
-                    estadoControl.textContent = capa ? '' :
-                        document.getElementById('estadoMFE').textContent + ' Desactiva y vuelve a activar la capa para reintentar.';
-                    if (!capa) carga = undefined;
-                });
-            }
-        });
-        cargasForestales.set(mapa, { seleccion });
-    }
-    return cargasForestales.get(mapa);
-}
-
-async function cargarCapaForestal({
-    mapa, renderer, retirarRendererVacio, abrirFichaForestal, cerrarFichaForestal, procesarHerramientaMapa,
-    formatearNumeroGIS, archivoCuadriculas, mfe
-}, seleccion, grupo) {
-    const estado = document.getElementById('estadoMFE');
+export function iniciarCapaForestal({
+    mapa, renderer, retirarRendererVacio, abrirFichaForestal, cerrarFichaForestal,
+    procesarHerramientaMapa, formatearNumeroGIS, registrarCapaTematica, fuentes
+}) {
     const estadoAnalisis = document.getElementById('estadoAnalisisMFE');
-    estado.textContent = 'Cargando MFE_Madrid…';
-    let contenido;
-    let datos;
-    let capa;
-    try {
-        contenido = await leerArchivo(mfe?.archivo ?? 'datos/MFE_Madrid_zonas_estudio.geojson');
-        datos = JSON.parse(new TextDecoder().decode(contenido));
-        const crs = datos?.crs?.properties?.name;
-        if (datos?.type !== 'FeatureCollection' || !Array.isArray(datos.features) ||
-            !datos.features.length || (datos.crs && crs !== 'urn:ogc:def:crs:OGC:1.3:CRS84') ||
-            datos.features.some(feature => feature?.type !== 'Feature' || !feature.properties ||
-                !['Polygon', 'MultiPolygon'].includes(feature.geometry?.type))) {
-            throw new Error('Se esperaba una colección GeoJSON CRS84 de fragmentos poligonales.');
-        }
+    document.getElementById('estadoMFE').textContent = 'Activa una capa MFE en Capas temáticas para cargar sus datos.';
+    const resumenes = new Map();
+    const errores = new Map();
+    const huellasCuadriculas = new Map();
+    let seleccionada;
 
-        let seleccionado;
-        capa = L.geoJSON(datos, {
-            renderer,
-            bubblingMouseEvents: false,
-            style: ({ properties }) => ({
-                color: colorUso(uso(properties)), weight: 1, opacity: 0.9, fillOpacity: 0.55
-            }),
-            onEachFeature: (feature, poligono) => poligono.on('click', evento => {
-                if (!mapa.hasLayer(grupo)) return;
-                L.DomEvent.stopPropagation(evento.originalEvent);
-                if (procesarHerramientaMapa(evento.latlng)) return;
-                if (seleccionado && seleccionado !== poligono) capa.resetStyle(seleccionado);
-                seleccionado = poligono;
-                poligono.setStyle({ color: '#0f172a', weight: 2, fillColor: colorUso(uso(feature.properties)) });
-                poligono.bringToFront();
-                abrirFichaForestal(feature, evento.latlng);
-            })
-        });
-        seleccion.tieneSeleccion = () => Boolean(seleccionado);
-        seleccion.deseleccionar = () => {
-            if (!seleccionado) return false;
-            capa.resetStyle(seleccionado);
-            seleccionado = undefined;
-            cerrarFichaForestal();
-            return true;
-        };
-        const leyenda = crearLeyenda([...new Set(datos.features.map(f => uso(f.properties)))].sort(
-            (a, b) => a.localeCompare(b, 'es')
-        ));
-        document.getElementById('contenidoLeyendaGIS').append(leyenda);
-        const actualizarVisibilidad = () => {
-            const visible = mapa.hasLayer(grupo);
-            mapa.getContainer().classList.toggle('mfe-visible', visible);
-            leyenda.hidden = !visible;
+    function deseleccionar() {
+        if (!seleccionada) return false;
+        seleccionada.capa.resetStyle(seleccionada.poligono);
+        seleccionada = undefined;
+        cerrarFichaForestal();
+        return true;
+    }
+
+    function actualizarAnalisis() {
+        const zonas = new Map(fuentes.flatMap(fuente => [...(resumenes.get(fuente) ?? [])]));
+        if (zonas.size) mostrarAnalisis(zonas, formatearNumeroGIS);
+        const fragmentos = [...zonas.values()].reduce((total, zona) => total + zona.fragmentos, 0);
+        estadoAnalisis.textContent = [
+            fragmentos ? fragmentos + ' fragmentos validados sin solapamientos de superficie.' : '',
+            ...errores.values()
+        ].filter(Boolean).join(' ');
+    }
+
+    for (const fuente of fuentes) {
+        const { nombre, archivo, archivoCuadriculas, claseMapa, auditoria } = fuente;
+        const grupo = L.featureGroup();
+        const estado = registrarCapaTematica('Mapa forestal', '🌲 ' + nombre, grupo);
+        let carga;
+        let leyenda;
+        function actualizarVisibilidad() {
+            const visible = Boolean(leyenda && mapa.hasLayer(grupo));
+            mapa.getContainer().classList.toggle(claseMapa, visible);
+            if (leyenda) leyenda.hidden = !visible;
             if (!visible) {
-                seleccion.deseleccionar();
+                if (seleccionada?.grupo === grupo) deseleccionar();
                 retirarRendererVacio();
             }
-        };
-        grupo.on('add remove', actualizarVisibilidad);
-        grupo.addLayer(capa);
-        actualizarVisibilidad();
-        estado.textContent = capa.getLayers().length + ' fragmentos de MFE_Madrid cargados.';
-    } catch (error) {
-        estado.textContent = 'No se pudo cargar MFE_Madrid. ' + error.message;
-        return;
-    }
+        }
 
-    try {
-        const auditoria = mfe?.auditoria;
-        if (!auditoria?.zonas || !auditoria.shaForestal || !auditoria.shaCuadriculas ||
-            !Object.values(auditoria.zonas).every(area => Number.isFinite(area) && area > 0)) {
-            throw new Error('Falta la auditoría de las capas en la configuración.');
+        async function cargar() {
+            estado.textContent = 'Cargando ' + nombre + '…';
+            let contenido;
+            let datos;
+            try {
+                contenido = await leerArchivo(archivo);
+                datos = JSON.parse(new TextDecoder().decode(contenido));
+                const crs = datos?.crs?.properties?.name;
+                if (datos?.type !== 'FeatureCollection' || !Array.isArray(datos.features) ||
+                    !datos.features.length || (datos.crs && crs !== 'urn:ogc:def:crs:OGC:1.3:CRS84') ||
+                    datos.features.some(feature => feature?.type !== 'Feature' || !feature.properties ||
+                        !['Polygon', 'MultiPolygon'].includes(feature.geometry?.type))) {
+                    throw new Error('Se esperaba una colección GeoJSON CRS84 de fragmentos poligonales.');
+                }
+
+                const capa = L.geoJSON(datos, {
+                    renderer,
+                    bubblingMouseEvents: false,
+                    style: ({ properties }) => ({
+                        color: colorUso(usoMFE(properties)), weight: 1, opacity: 0.9, fillOpacity: 0.55
+                    }),
+                    onEachFeature: (feature, poligono) => poligono.on('click', evento => {
+                        if (!mapa.hasLayer(grupo)) return;
+                        L.DomEvent.stopPropagation(evento.originalEvent);
+                        if (procesarHerramientaMapa(evento.latlng)) return;
+                        if (seleccionada && seleccionada.poligono !== poligono) deseleccionar();
+                        seleccionada = { capa, poligono, grupo };
+                        poligono.setStyle({ color: '#0f172a', weight: 2, fillColor: colorUso(usoMFE(feature.properties)) });
+                        poligono.bringToFront();
+                        abrirFichaForestal(feature, nombre, evento.latlng);
+                    })
+                });
+                leyenda = crearLeyenda([...new Set(datos.features.map(f => usoMFE(f.properties)))].sort(
+                    (a, b) => a.localeCompare(b, 'es')
+                ), fuente);
+                document.getElementById('contenidoLeyendaGIS').append(leyenda);
+                grupo.addLayer(capa);
+                actualizarVisibilidad();
+                estado.textContent = datos.features.length + ' fragmentos cargados.';
+            } catch (error) {
+                estado.textContent = 'No se pudo cargar ' + nombre + '. ' + error.message +
+                    ' Desactiva y vuelve a activar la capa para reintentar.';
+                carga = undefined;
+                return;
+            }
+
+            try {
+                if (!auditoria?.zonas || !auditoria.shaForestal || !auditoria.shaCuadriculas ||
+                    !Object.values(auditoria.zonas).every(area => Number.isFinite(area) && area > 0)) {
+                    throw new Error('Falta la auditoría de las capas en la configuración.');
+                }
+                if (!huellasCuadriculas.has(archivoCuadriculas)) {
+                    huellasCuadriculas.set(archivoCuadriculas, leerArchivo(archivoCuadriculas).catch(error => {
+                        huellasCuadriculas.delete(archivoCuadriculas);
+                        throw error;
+                    }));
+                }
+                const [mfeAuditado, cuadriculasAuditadas] = await Promise.all([
+                    coincideHuella(contenido, auditoria.shaForestal),
+                    huellasCuadriculas.get(archivoCuadriculas).then(archivo => coincideHuella(archivo, auditoria.shaCuadriculas))
+                ]);
+                if (!mfeAuditado || !cuadriculasAuditadas) {
+                    throw new Error('Los archivos han cambiado desde la comprobación de geometrías y solapamientos.');
+                }
+                resumenes.set(fuente, resumirSuperficiesMFE(datos.features, auditoria.zonas));
+                errores.delete(fuente);
+            } catch (error) {
+                errores.set(fuente, nombre + ': análisis de superficies no disponible. ' + error.message);
+            }
+            actualizarAnalisis();
         }
-        const [mfeAuditado, cuadriculasAuditadas] = await Promise.all([
-            coincideHuella(contenido, auditoria.shaForestal),
-            leerArchivo(archivoCuadriculas).then(datos => coincideHuella(datos, auditoria.shaCuadriculas))
-        ]);
-        if (!mfeAuditado || !cuadriculasAuditadas) {
-            throw new Error('Los archivos han cambiado desde la comprobación de geometrías y solapamientos.');
-        }
-        mostrarAnalisis(resumirSuperficiesMFE(datos.features, auditoria.zonas), formatearNumeroGIS);
-        estadoAnalisis.textContent = datos.features.length + ' fragmentos validados sin solapamientos de superficie.';
-    } catch (error) {
-        estadoAnalisis.textContent = 'Análisis de superficies no disponible. ' + error.message;
+
+        grupo.on('add', () => {
+            carga ??= cargar();
+            actualizarVisibilidad();
+        });
+        grupo.on('remove', actualizarVisibilidad);
     }
-    return capa;
+    return { seleccion: { deseleccionar, tieneSeleccion: () => Boolean(seleccionada) } };
 }

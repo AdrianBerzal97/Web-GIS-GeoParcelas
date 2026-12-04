@@ -6,7 +6,7 @@
 
 [**Abrir aplicación web**](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/) · [**Explorar el código**](https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas)
 
-> **Estado de la publicación:** el visor carga seis cuadrículas de investigación autorizadas por su autor y 13 capas temáticas, que se descargan al activarlas.
+> **Estado de la publicación:** el visor carga seis cuadrículas de investigación autorizadas por su autor y 16 capas temáticas, que se descargan al activarlas.
 
 ## Visión general
 
@@ -60,6 +60,22 @@ El gestor temático incluye los siguientes módulos:
 Los seis ráster originales tienen una banda Byte en EPSG:25830, celdas de 5 × 5 m y NoData 255. En pendiente se observan los códigos 1, 3, 5 y 7 en Cipérez, y 1, 3, 5, 7, 9 y 10 en Urraca-Miguel y Jarilla. En orientación se observan 2, 3, 4, 5, 6, 8 y 10 en las tres zonas. Son códigos almacenados sin equivalencia documentada en grados, porcentajes o direcciones.
 
 El preparador usa vecino más próximo para reproyectar la visualización a EPSG:3857 y generar PNG con NoData transparente. Para consultar la celda, el visor transforma el punto a EPSG:25830 y lee el valor en el binario de la cuadrícula original, con la georreferenciación del JSON. Los 18 archivos web suman 7,4 MB y se solicitan por capa. El generador publicado utiliza los GeoTIFF originales como entradas locales. El TIFF disponible de orientación de Jarilla se llama `Fire_Aspect_F003.tif`; sus metadatos auxiliares de origen usan también el nombre `Fire_Orientacion_F003`.
+
+### MFE25 en las cuadrículas de incendios
+
+| Zona | Proceso del WFS | Fragmentos | Cuadrícula (ha) | Uso forestal (ha, %) | Edición regional de referencia |
+| --- | --- | ---: | ---: | ---: | --- |
+| Cipérez (Salamanca) | `37` | 90 | 2.333,48 | 2.202,48 · 94,39 % | [Castilla y León, 31/12/2021](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_castilla_y_leon.html) |
+| Urraca-Miguel (Ávila) | `05` | 61 | 2.347,46 | 2.281,29 · 97,18 % | [Castilla y León, 31/12/2021](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_castilla_y_leon.html) |
+| Jarilla (Cáceres) | `72` | 145 | 2.361,04 | 1.522,76 · 64,50 % | [Extremadura, 31/12/2018](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_extremadura.html) |
+
+Fuente de los tres recortes: © Ministerio para la Transición Ecológica y el Reto Demográfico. [MFE25/IFN4, ficha y condiciones de reutilización CC BY 4.0](https://datos.gob.es/es/catalogo/e0dat0002-mapa-forestal-de-espana-de-maxima-actualidad1). Se usaron las respuestas del [WFS oficial de IEPNB](https://iepnb.gob.es/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0), capa `mfe25:mfe25_uso`, consultadas el 4 de diciembre de 2026. El WFS identifica el producto y el código de proceso. Las fechas regionales corresponden al catálogo de descarga y la edición exacta del servicio por tesela sigue sin confirmarse.
+
+El recorte cruza las teselas con la geometría de cada cuadrícula en EPSG:25830 y exporta el resultado en WGS84 para Leaflet. Cada GeoJSON conserva los atributos del WFS y añade la zona y el área de intersección. La auditoría comprueba la validez, la cobertura de la cuadrícula, los duplicados y la diferencia entre la suma de áreas y la unión. El visor verifica las huellas SHA-256 antes de mostrar los cálculos. `Agrícola/cultivos` se muestra como `Cultivos`, y los atributos originales permanecen en la ficha.
+
+El porcentaje de uso forestal es la superficie de Arbolado, Arbolado ralo, Arbolado disperso y Desarbolado dividida por la superficie total de la cuadrícula. La distribución de FCCARB se consulta aparte. Describe la fracción de cabida cubierta de copas registrada por tesela. El MFE caracteriza los usos cartografiados de su edición y no mide cambios causados por los incendios.
+
+Para reproducir el recorte, descarga un `GetFeature` WFS 2.0 por cuadrícula desde la capa indicada, con `outputFormat=application/json`, `srsName=urn:ogc:def:crs:OGC::CRS84` y la extensión de la cuadrícula en ese mismo CRS. Guarda las respuestas como `mfe25-mfe25_uso-0.geojson`, `-1.geojson` y `-2.geojson` en el orden Cipérez, Urraca-Miguel y Jarilla. Ejecuta `python generar-recortes-mfe.py <respuestas> datos/cuadriculas_estudio_incendio.geojson <destino>` con Shapely y pyproj. El script comprueba que la respuesta WFS esté completa y devuelve las huellas y áreas auditadas.
 
 ## Tecnologías
 

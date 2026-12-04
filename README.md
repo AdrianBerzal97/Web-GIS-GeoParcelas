@@ -6,7 +6,7 @@
 
 [**Launch the live web application**](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/) · [**Explore the source code**](https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas)
 
-> **Current public release:** the viewer loads six research grids shared with their author’s permission and provides 13 thematic layers loaded on demand.
+> **Current public release:** the viewer loads six research grids shared with their author’s permission and provides 16 thematic layers loaded on demand.
 
 ## Project overview
 
@@ -60,6 +60,22 @@ The thematic layer control includes these modules:
 The six original rasters contain one Byte band in EPSG:25830 with 5 × 5 m cells and NoData set to 255. Slope codes are 1, 3, 5 and 7 in Cipérez and 1, 3, 5, 7, 9 and 10 in Urraca-Miguel and Jarilla. Aspect codes are 2, 3, 4, 5, 6, 8 and 10 across all three areas. The stored codes have no documented mapping to degrees, percentages or compass directions.
 
 The preprocessing script uses nearest-neighbour resampling to reproject the display to EPSG:3857 and generate PNGs with transparent NoData. For cell queries, the viewer transforms the point to EPSG:25830 and reads the value from the original grid's binary copy using the JSON georeferencing. The 18 web files total 7.4 MB and load per layer. The published generator uses the source GeoTIFFs as local inputs. The available Jarilla aspect TIFF is named `Fire_Aspect_F003.tif`; its auxiliary source metadata also uses the name `Fire_Orientacion_F003`.
+
+### MFE25 in the wildfire study grids
+
+| Study area | WFS process | Fragments | Grid (ha) | Forest land use (ha, %) | Regional reference edition |
+| --- | --- | ---: | ---: | ---: | --- |
+| Cipérez (Salamanca) | `37` | 90 | 2,333.48 | 2,202.48 · 94.39% | [Castile and León, 31 Dec 2021](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_castilla_y_leon.html) |
+| Urraca-Miguel (Ávila) | `05` | 61 | 2,347.46 | 2,281.29 · 97.18% | [Castile and León, 31 Dec 2021](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_castilla_y_leon.html) |
+| Jarilla (Cáceres) | `72` | 145 | 2,361.04 | 1,522.76 · 64.50% | [Extremadura, 31 Dec 2018](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_extremadura.html) |
+
+Source for the three clips: © Ministerio para la Transición Ecológica y el Reto Demográfico. [MFE25/IFN4 metadata and CC BY 4.0 reuse terms](https://datos.gob.es/es/catalogo/e0dat0002-mapa-forestal-de-espana-de-maxima-actualidad1). Source polygons were retrieved on 4 December 2026 from the [official IEPNB WFS](https://iepnb.gob.es/geoserver/ows?service=WFS&request=GetCapabilities&version=2.0.0), layer `mfe25:mfe25_uso`. The WFS identifies the product and process code. The regional dates refer to the download catalogue, and the precise WFS edition for each polygon remains unconfirmed.
+
+The polygons were intersected with each study grid in EPSG:25830 and exported in WGS84 for Leaflet. Each GeoJSON preserves the WFS attributes and adds the study name and intersection area. The audit checks validity, grid coverage, duplicate polygons, and the difference between summed areas and their union. The viewer verifies SHA-256 hashes before displaying calculations. The display label `Cultivos` is used for `Agrícola/cultivos`, whose original value remains in the feature attributes.
+
+Forest land-use share divides the area of Arbolado, Arbolado ralo, Arbolado disperso and Desarbolado by the entire study grid. FCCARB is shown separately as the recorded fraction of canopy cover for each source polygon. MFE describes land use in the source edition and does not measure changes caused by the fires.
+
+To reproduce the clips, request one WFS 2.0 `GetFeature` per grid from the named layer with `outputFormat=application/json`, `srsName=urn:ogc:def:crs:OGC::CRS84` and the grid bounding box in that CRS. Save the responses as `mfe25-mfe25_uso-0.geojson`, `-1.geojson` and `-2.geojson` in the order Cipérez, Urraca-Miguel and Jarilla. With Shapely and pyproj, run `python generar-recortes-mfe.py <responses> datos/cuadriculas_estudio_incendio.geojson <output>`. The script checks response completeness and prints the audited hashes and areas.
 
 ## Technology stack
 

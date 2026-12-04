@@ -623,6 +623,9 @@
 
 /* Los límites de estudio quedan por encima de las capas temáticas y permiten consultar su interior. */
 #mapa.mfe-visible path.limite-zona-madrid,
+#mapa.mfe-salamanca-visible path.limite-zona-provincia-salamanca,
+#mapa.mfe-avila-visible path.limite-zona-provincia-avila,
+#mapa.mfe-caceres-visible path.limite-zona-provincia-caceres,
 #mapa.sigpac-salamanca-visible path.limite-zona-provincia-salamanca,
 #mapa.sigpac-avila-visible path.limite-zona-provincia-avila,
 #mapa.sigpac-caceres-visible path.limite-zona-provincia-caceres,
