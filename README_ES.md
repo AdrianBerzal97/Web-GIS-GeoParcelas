@@ -6,7 +6,7 @@
 
 [**Abrir aplicación web**](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/) · [**Explorar el código**](https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas)
 
-> **Estado de la publicación:** el visor carga seis cuadrículas de investigación autorizadas por su autor y conserva el gestor de capas temáticas. El gestor temático identifica los archivos pendientes de publicación.
+> **Estado de la publicación:** el visor carga seis cuadrículas de investigación autorizadas por su autor y 13 capas temáticas, que se descargan al activarlas.
 
 ## Visión general
 
@@ -24,7 +24,7 @@ En el visor publicado puedes:
 2. Encuadrar las **zonas SIMPAST** (Tielmes, Colmenar Viejo y Piñuécar, Madrid) o las **zonas de Incendios** (Cipérez, Salamanca; Urraca-Miguel, Ávila; y Jarilla, Cáceres). Selecciona una cuadrícula para consultar sus atributos, superficie y perímetro.
 3. Buscar por identificador: selecciona el modo de búsqueda de zonas y escribe, por ejemplo, `EST-004`.
 4. Examinar los **vértices numerados**, sus coordenadas geográficas/UTM y las distancias entre lados; seleccionar un vértice como destino de navegación.
-5. Abrir **Capas temáticas** para ver el estado de cada archivo. Usar **Esc** o doble clic en el fondo para quitar la selección de una cuadrícula.
+5. Abrir **Capas temáticas** para activar y consultar MFE, SIGPAC, perímetros EFFIS, pendiente y orientación. Usar **Esc** o doble clic en el fondo para quitar la selección de una cuadrícula.
 6. Medir, dibujar y editar geometrías creadas en el visor; probar exportación a **GeoJSON** y tablas **CSV** cuando corresponda.
 
 Los atributos científicos conservan sus unidades y advertencias de origen. La superficie y el perímetro calculados por el visor se presentan por separado.
@@ -50,16 +50,16 @@ El gestor temático incluye los siguientes módulos:
 - **Incendios:** admite los perímetros de Cipérez, Urraca-Miguel y Jarilla con consulta de atributos y visibilidad independiente.
 - **Terreno:** visualización de derivados ráster georreferenciados y consulta de valores de celda, con proceso de preparación basado en GDAL y NumPy.
 
-| Capa local | Formato, tamaño y estado de publicación |
+| Capa distribuida | Formato, tamaño y limitaciones |
 | --- | --- |
 | MFE_Madrid | GeoJSON CRS84, 511 fragmentos (5,7 MB), carga diferida. El campo `ORIGEN` identifica MFE25. MITECO documenta MFE25/IFN4 Madrid (31/12/2013) con atribución obligatoria. Queda por vincular el recorte a esa edición. |
-| SIGPAC Salamanca, Ávila y Cáceres | GeoJSON, 1.288, 402 y 11.254 recintos (6,6, 1,3 y 29,5 MB), respectivamente. El visor usa un Web Worker. Falta acreditar campaña y procedencia por provincia. Si se publican, conviene reducir las transferencias mediante carga por ámbito, conservando geometrías y atributos. |
-| Perímetros de Cipérez, Urraca-Miguel y Jarilla | Tres GeoJSON listos para carga diferida (272 kB en total). Los identificadores EFFIS son 278498, 278753 y 279768. Los registros oficiales coinciden en identificador, municipio, fecha de inicio y superficie registrada, y sus contornos coinciden dentro de la precisión de la exportación. La redistribución de contenido de la UE se rige por CC BY 4.0. Los archivos siguen fuera de la publicación. |
-| Pendiente y orientación | Seis GeoTIFF y sus derivados web locales. No se ha identificado el modelo de elevación de origen ni su edición, ni se ha podido verificar el significado de las clases. |
+| SIGPAC Salamanca, Ávila y Cáceres | GeoJSON, 1.288, 402 y 11.254 recintos (6,6, 1,3 y 29,5 MB), respectivamente. El visor usa un Web Worker. Falta acreditar campaña y procedencia por provincia. El trabajador conserva el archivo provincial y envía al mapa los recintos de la vista. En Cáceres se omite al dibujar una componente de área nula del OBJECTID 1. El archivo publicado conserva la geometría y los atributos originales. |
+| Perímetros de Cipérez, Urraca-Miguel y Jarilla | Tres GeoJSON listos para carga diferida (272 kB en total). Los identificadores EFFIS son 278498, 278753 y 279768. Los registros oficiales coinciden en identificador, municipio, fecha de inicio y superficie registrada, y sus contornos coinciden dentro de la precisión de la exportación. La redistribución de contenido de la UE se rige por CC BY 4.0. |
+| Pendiente y orientación | Seis conjuntos de derivados web PNG, BIN y JSON. Los GeoTIFF se conservan en origen. No se ha identificado el modelo de elevación de origen ni su edición, ni se ha podido verificar el significado de las clases. |
 
 Los seis ráster originales tienen una banda Byte en EPSG:25830, celdas de 5 × 5 m y NoData 255. En pendiente se observan los códigos 1, 3, 5 y 7 en Cipérez, y 1, 3, 5, 7, 9 y 10 en Urraca-Miguel y Jarilla. En orientación se observan 2, 3, 4, 5, 6, 8 y 10 en las tres zonas. Son códigos almacenados sin equivalencia documentada en grados, porcentajes o direcciones.
 
-El preparador usa vecino más próximo para reproyectar la visualización a EPSG:3857 y generar PNG con NoData transparente. Para consultar la celda, el visor transforma el punto a EPSG:25830 y lee el valor en el binario de la cuadrícula original, con la georreferenciación del JSON. Los 18 archivos web suman 7,4 MB y se solicitan por capa.
+El preparador usa vecino más próximo para reproyectar la visualización a EPSG:3857 y generar PNG con NoData transparente. Para consultar la celda, el visor transforma el punto a EPSG:25830 y lee el valor en el binario de la cuadrícula original, con la georreferenciación del JSON. Los 18 archivos web suman 7,4 MB y se solicitan por capa. El generador publicado utiliza los GeoTIFF originales como entradas locales. El TIFF disponible de orientación de Jarilla se llama `Fire_Aspect_F003.tif`; sus metadatos auxiliares de origen usan también el nombre `Fire_Orientacion_F003`.
 
 ## Tecnologías
 
@@ -139,8 +139,8 @@ Las áreas y distancias del visor son **aproximadas** y no sustituyen un levanta
 - **Leaflet** y **Proj4js:** bibliotecas de terceros con licencias propias, consultables en sus repositorios.
 
 - **Cuadrículas SIMPAST e Incendios:** archivos de investigación compartidos con autorización de su autor.
-- **Fuente de los perímetros pendientes de publicación:** © Unión Europea, Copernicus EFFIS (JRC), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Archivos exportados a GeoJSON. [Condiciones de EFFIS](https://forest-fire.emergency.copernicus.eu/about-effis/data-license).
-- **Referencias para capas pendientes:** [MFE Madrid (MITECO)](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_madrid.html) y [recintos SIGPAC](https://datos.gob.es/es/catalogo/e0dat0002-recintos-del-sistema-de-informacion-geografica-de-parcelas-agricolas-sigpac-espana).
+- **Perímetros de incendios:** © Unión Europea, Copernicus EFFIS (JRC), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Archivos exportados a GeoJSON. [Condiciones de EFFIS](https://forest-fire.emergency.copernicus.eu/about-effis/data-license).
+- **Fuentes de referencia:** [MFE Madrid (MITECO)](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_madrid.html) y [recintos SIGPAC](https://datos.gob.es/es/catalogo/e0dat0002-recintos-del-sistema-de-informacion-geografica-de-parcelas-agricolas-sigpac-espana).
 
 La documentación de EFFIS describe un producto de estimación por satélite. La coincidencia con el servicio no recupera el datum de la exportación original. [Evaluación rápida de daños de EFFIS](https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/rapid-damage-assessment).
  La licencia general del software sigue pendiente. El acceso público al código permite consultarlo y por sí mismo no concede un permiso general de reutilización.

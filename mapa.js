@@ -2001,7 +2001,7 @@ const controlTematico = iniciarControlTematico(mapa, () => {
     selectorCapasGIS.collapse();
     cerrarDesplegableMapa('sistemasCoordenadasGIS');
     cerrarDesplegableMapa('contenidoLeyendaGIS');
-}, configuracion.categoriasPendientes);
+});
 const controlCapasMapa = selectorCapasGIS.getContainer();
 const iconoCapasMapa = controlCapasMapa.querySelector('.leaflet-control-layers-toggle');
 iconoCapasMapa.title = 'Capas';

@@ -32,7 +32,6 @@ export const configuracion = {
             atribucion: 'PNOA y Sentinel-2 &copy; <a href="https://www.scne.es/">CC BY 4.0 scne.es</a>'
         }
     },
-    categoriasPendientes: ['Mapa forestal', 'SIGPAC', 'Perímetros de incendios', 'Pendiente', 'Orientación'],
     titulo: 'GeoParcelas Estudios',
     etiqueta: 'Cuadrículas de investigación'
 };

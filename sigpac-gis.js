@@ -39,7 +39,10 @@ export function iniciarSigpac({
         const muestra = document.createElement('span');
         muestra.style.color = estilo.color;
         muestra.textContent = '━━ ';
-        leyenda.replaceChildren(muestra, 'SIGPAC · ' + visibles.map(c => c.nombre).join(', '));
+        const credito = document.createElement('small');
+        credito.className = 'nota-raster-gis';
+        credito.textContent = 'Fuente: SIGPAC (FEGA y comunidades autónomas). Campañas de los recortes sin confirmar.';
+        leyenda.replaceChildren(muestra, 'SIGPAC · ' + visibles.map(c => c.nombre).join(', '), credito);
     }
 
     function informar() {

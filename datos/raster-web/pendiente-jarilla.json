@@ -1,0 +1,62 @@
+{
+  "archivoOrigen": "Fire_Slope_F003.tif",
+  "sha256Origen": "0f79f9690344775286d9f4e032f3960610686293b3dd34a1cd5e6a0764632367",
+  "crsOrigen": "EPSG:25830",
+  "crsWeb": "EPSG:3857",
+  "ancho": 1172,
+  "alto": 1327,
+  "bandas": 1,
+  "tipoPixel": "Byte",
+  "noData": 255,
+  "transformacion": [
+    240956.28149666992,
+    5.0,
+    0.0,
+    4452390.245740395,
+    0.0,
+    -5.0
+  ],
+  "limitesWeb": [
+    [
+      40.12225750126082,
+      -6.042579518294119
+    ],
+    [
+      40.18371931861282,
+      -5.971218710100098
+    ]
+  ],
+  "clases": [
+    {
+      "codigo": 1,
+      "color": "#ffffb2",
+      "celdas": 125384
+    },
+    {
+      "codigo": 3,
+      "color": "#fed976",
+      "celdas": 303315
+    },
+    {
+      "codigo": 5,
+      "color": "#feb24c",
+      "celdas": 181199
+    },
+    {
+      "codigo": 7,
+      "color": "#fd8d3c",
+      "celdas": 97922
+    },
+    {
+      "codigo": 9,
+      "color": "#e31a1c",
+      "celdas": 10091
+    },
+    {
+      "codigo": 10,
+      "color": "#800026",
+      "celdas": 275
+    }
+  ],
+  "celdasNoData": 837058
+}

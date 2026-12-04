@@ -1,0 +1,67 @@
+{
+  "archivoOrigen": "Fire_Aspect_F002.tif",
+  "sha256Origen": "41b6e00c6db979afd2f612a20dc9d1c98be3378c1d58d04d61629a20f64f08a2",
+  "crsOrigen": "EPSG:25830",
+  "crsWeb": "EPSG:3857",
+  "ancho": 857,
+  "alto": 1006,
+  "bandas": 1,
+  "tipoPixel": "Byte",
+  "noData": 255,
+  "transformacion": [
+    371892.5,
+    5.0,
+    0.0,
+    4506152.5,
+    0.0,
+    -5.0
+  ],
+  "limitesWeb": [
+    [
+      40.65103099777112,
+      -4.516283249461507
+    ],
+    [
+      40.69697907221766,
+      -4.464591960051697
+    ]
+  ],
+  "clases": [
+    {
+      "codigo": 2,
+      "color": "#2b6cb0",
+      "celdas": 102592
+    },
+    {
+      "codigo": 3,
+      "color": "#38a169",
+      "celdas": 63886
+    },
+    {
+      "codigo": 4,
+      "color": "#d69e2e",
+      "celdas": 169166
+    },
+    {
+      "codigo": 5,
+      "color": "#c53030",
+      "celdas": 46430
+    },
+    {
+      "codigo": 6,
+      "color": "#805ad5",
+      "celdas": 63004
+    },
+    {
+      "codigo": 8,
+      "color": "#168a89",
+      "celdas": 54949
+    },
+    {
+      "codigo": 10,
+      "color": "#c03d86",
+      "celdas": 78390
+    }
+  ],
+  "celdasNoData": 283725
+}

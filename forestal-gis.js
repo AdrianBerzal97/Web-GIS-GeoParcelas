@@ -102,7 +102,9 @@ function crearLeyenda(usos) {
         fila.append(muestra, nombre);
         lista.append(fila);
     }
-    leyenda.append(titulo, lista);
+    const credito = document.createElement('small');
+    credito.textContent = 'Fuente: © Ministerio para la Transición Ecológica y el Reto Demográfico. Recorte MFE25. Edición del recorte sin confirmar.';
+    leyenda.append(titulo, lista, credito);
     return leyenda;
 }
 
@@ -119,7 +121,7 @@ export function iniciarCapaForestal(contexto) {
                 estadoControl.textContent = 'Cargando MFE_Madrid…';
                 carga = cargarCapaForestal(contexto, seleccion, grupo).then(capa => {
                     estadoControl.textContent = capa ? '' :
-                        document.getElementById('estadoMFE').textContent;
+                        document.getElementById('estadoMFE').textContent + ' Desactiva y vuelve a activar la capa para reintentar.';
                     if (!capa) carga = undefined;
                 });
             }

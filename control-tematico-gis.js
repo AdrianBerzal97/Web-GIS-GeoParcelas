@@ -1,4 +1,4 @@
-export function iniciarControlTematico(mapa, alAbrir, categoriasPendientes = []) {
+export function iniciarControlTematico(mapa, alAbrir) {
     const control = L.control({ position: 'topright' });
     const contenedor = L.DomUtil.create('div', 'leaflet-bar control-tematico-gis');
     const boton = document.createElement('button');
@@ -26,7 +26,7 @@ export function iniciarControlTematico(mapa, alAbrir, categoriasPendientes = [])
     cabecera.append(titulo, cierre);
     const nota = document.createElement('p');
     nota.className = 'aviso';
-    nota.textContent = 'Las capas se cargan al activarlas. Las capas pendientes de redistribución requieren sus archivos autorizados.';
+    nota.textContent = 'Las capas se cargan al activarlas.';
     panel.append(cabecera, nota);
     contenedor.append(boton, panel);
 
@@ -80,12 +80,6 @@ export function iniciarControlTematico(mapa, alAbrir, categoriasPendientes = [])
         estado.className = 'estado-capa-tematica';
         estado.setAttribute('role', 'status');
         etiqueta.append(casilla, texto);
-        if (categoriasPendientes.includes(categoria)) {
-            const notaCapa = document.createElement('small');
-            notaCapa.className = 'estado-capa-tematica';
-            notaCapa.textContent = 'Archivo no incluido en la publicación.';
-            etiqueta.append(notaCapa);
-        }
         etiqueta.append(estado);
         grupos.get(categoria).append(etiqueta);
         if (ajustes) grupos.get(categoria).append(ajustes);
