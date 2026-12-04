@@ -77,6 +77,15 @@ El porcentaje de uso forestal es la superficie de Arbolado, Arbolado ralo, Arbol
 
 Para reproducir el recorte, descarga un `GetFeature` WFS 2.0 por cuadrícula desde la capa indicada, con `outputFormat=application/json`, `srsName=urn:ogc:def:crs:OGC::CRS84` y la extensión de la cuadrícula en ese mismo CRS. Guarda las respuestas como `mfe25-mfe25_uso-0.geojson`, `-1.geojson` y `-2.geojson` en el orden Cipérez, Urraca-Miguel y Jarilla. Ejecuta `python generar-recortes-mfe.py <respuestas> datos/cuadriculas_estudio_incendio.geojson <destino>` con Shapely y pyproj. El script comprueba que la respuesta WFS esté completa y devuelve las huellas y áreas auditadas.
 
+## Análisis forestal comparativo
+
+Abre **Análisis forestal comparativo** debajo del mapa. El panel solicita los cuatro recortes MFE al abrirse y comparte la caché con el gestor temático. Puedes comparar las seis zonas, elegir una en el selector o encuadrar su cuadrícula real desde una fila o una barra. El detalle muestra usos del suelo, especies y clases de FCCARB de la zona activa. La selección de zonas en el mapa actualiza el detalle. **Exportar seis zonas a CSV** incluye indicadores, distribuciones, unidades, procedencia, huella y fecha UTC.
+
+- **Superficies.** Suma de `area_interseccion_m2`, convertida de m² a ha dividiendo por 10.000. El porcentaje de cada categoría divide su superficie por la de toda la cuadrícula auditada en EPSG:25830. Uso forestal suma Arbolado, Arbolado ralo, Arbolado disperso y Desarbolado. Se indican los fragmentos totales y los de uso forestal. Sin clasificación incluye teselas sin clase y huecos superiores a la tolerancia de redondeo.
+- **Cobertura de copas.** `FCCARB` en Madrid y `nm_fccarb` en los recortes WFS. Se muestran las clases observadas en Arbolado, Arbolado ralo y Arbolado disperso, incluido cero, y se identifican valores ausentes o inválidos. La media es `Σ(área × FCCARB) / Σ(área)` sobre las teselas de esas tres clases con un valor numérico entre 0 y 100. Se informa también de la superficie que entra en el cálculo.
+- **Especies.** Se usa la primera especie registrada en `Especie1` o `nom_sp1`. Si la segunda o tercera especie introduce un taxón diferente, la tesela se etiqueta como composición mixta y su área se sigue contando una vez bajo la especie principal. El resultado representa hectáreas de teselas asociadas, sin asignar proporciones de mezcla ni estimar hectáreas puras por especie.
+- **Validación y alcance.** Se verifican las huellas SHA-256 de los recortes y sus cuadrículas antes de mostrar resultados, se rechazan identificadores repetidos dentro de una zona y se controla la suma con la tolerancia de redondeo. La auditoría geométrica de los archivos publicados respalda la ausencia de solapamientos. Las clases generales permiten una comparación descriptiva MFE25. La edición exacta del recorte de Madrid y las fechas por tesela del WFS siguen sin confirmarse. Consulta el [diccionario y la metodología de MITECO](https://www.miteco.gob.es/es/biodiversidad/servicios/banco-datos-naturaleza/informacion-disponible/mfe25_informacion_disp.html).
+
 ## Tecnologías
 
 | Tecnología | Aplicación |

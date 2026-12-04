@@ -108,14 +108,15 @@ export function iniciarGeoportal(contexto) {
             mostrarVertices(entidad);
         }
         abrirFichaEntidad(entidad, punto);
+        if (entidad.proyecto) contexto.alSeleccionarZona?.(entidad.nombre);
     }
 
-    function mostrarEntidad(entidad) {
+    function mostrarEntidad(entidad, desplazar = true) {
         if (!mapa.hasLayer(entidad.grupo)) mapa.addLayer(entidad.grupo);
         const bounds = entidad.capa.getBounds();
         mapa.fitBounds(bounds, { padding: [30, 30], maxZoom: 19 });
         seleccionarEntidad(entidad);
-        mapa.getContainer().scrollIntoView({ block: 'nearest' });
+        if (desplazar) mapa.getContainer().scrollIntoView({ block: 'nearest' });
     }
 
     function registrarEntidad(entidad) {
@@ -450,6 +451,16 @@ export function iniciarGeoportal(contexto) {
 
     return {
         cargarProyecto, deseleccionarEntidad, tieneSeleccion: () => Boolean(seleccionada),
-        gruposProyecto: proyectos.map(({ grupo }) => grupo)
+        gruposProyecto: proyectos.map(({ grupo }) => grupo),
+        async encuadrarZona(nombre) {
+            await cargarProyecto();
+            const entidad = entidades.find(entidad => entidad.proyecto &&
+                (entidad.nombre === nombre || entidad.nombre.startsWith(nombre + ' (')));
+            if (!entidad) return;
+            mostrarEntidad(entidad, false);
+            const camino = entidad.capa.getElement();
+            camino?.classList.add('mfe-zona-encuadrada');
+            setTimeout(() => camino?.classList.remove('mfe-zona-encuadrada'), 1200);
+        }
     };
 }

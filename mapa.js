@@ -8,6 +8,7 @@
 import { anilloValido, segmentos } from './geometria-gis.js';
 import { iniciarGeoportal } from './geoportal.js';
 import { iniciarCapaForestal, usoMFE, coberturaCopasMFE } from './forestal-gis.js';
+import { iniciarComparacionForestal } from './forestal-comparativo.js';
 import { iniciarSigpac, atributosSigpac } from './sigpac-gis.js';
 import { iniciarControlTematico } from './control-tematico-gis.js';
 import { iniciarPerimetrosIncendios, avisoDatumIncendios, creditoIncendios } from './incendios-gis.js';
@@ -2137,7 +2138,9 @@ const mostrarVertices = iniciarVerticesParcelas({
     mapa, capaSimplificada, capaEtiquetasDistancia, calcularSuperficieGeografica,
     formatearNumeroGIS, seleccionarVertice, procesarHerramientaMapa, limpiarDestino: limpiarDestinoParcela
 });
+let comparacionForestal;
 const geoportal = iniciarGeoportal({
+    alSeleccionarZona: nombre => comparacionForestal?.sincronizar(nombre),
     mapa, mapaTopografico, mapaSatelite, urlTopografico, urlSatelite, nombresMapasBase,
     selectorCapasGIS, capaSimplificada, capaEtiquetasDistancia,
     capaMediciones, capaMarcadoresGIS, abrirFichaEntidad, cerrarFichaEstudio, procesarHerramientaMapa, configuracion,
@@ -2164,12 +2167,15 @@ function retirarRendererVacio() {
 }
 
 const capasTematicas = { mapa, registrarCapaTematica: controlTematico.registrar, renderer, retirarRendererVacio, procesarHerramientaMapa };
-const { seleccion: seleccionForestal } = iniciarCapaForestal({
-    ...capasTematicas, abrirFichaForestal, cerrarFichaForestal, formatearNumeroGIS,
-    fuentes: [configuracion.mfe, ...configuracion.mfeIncendios].map(fuente => ({
-        ...fuente,
-        archivoCuadriculas: configuracion.proyectos.find(proyecto => proyecto.id === fuente.proyecto).archivo
-    }))
+const fuentesMFE = [configuracion.mfe, ...configuracion.mfeIncendios].map(fuente => ({
+    ...fuente,
+    archivoCuadriculas: configuracion.proyectos.find(proyecto => proyecto.id === fuente.proyecto).archivo
+}));
+const { seleccion: seleccionForestal, cargarAnalisis } = iniciarCapaForestal({
+    ...capasTematicas, abrirFichaForestal, cerrarFichaForestal, formatearNumeroGIS, fuentes: fuentesMFE
+});
+comparacionForestal = iniciarComparacionForestal({
+    fuentes: fuentesMFE, cargarAnalisis, encuadrarZona: geoportal.encuadrarZona, formatear: formatearNumeroGIS
 });
 const seleccionSigpac = iniciarSigpac({ ...capasTematicas, abrirFichaSigpac, cerrarFichaSigpac });
 const seleccionIncendios = iniciarPerimetrosIncendios({

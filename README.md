@@ -77,6 +77,15 @@ Forest land-use share divides the area of Arbolado, Arbolado ralo, Arbolado disp
 
 To reproduce the clips, request one WFS 2.0 `GetFeature` per grid from the named layer with `outputFormat=application/json`, `srsName=urn:ogc:def:crs:OGC::CRS84` and the grid bounding box in that CRS. Save the responses as `mfe25-mfe25_uso-0.geojson`, `-1.geojson` and `-2.geojson` in the order Cipérez, Urraca-Miguel and Jarilla. With Shapely and pyproj, run `python generar-recortes-mfe.py <responses> datos/cuadriculas_estudio_incendio.geojson <output>`. The script checks response completeness and prints the audited hashes and areas.
 
+## Comparative forest analysis
+
+Open **Análisis forestal comparativo** below the map. Opening the panel requests the four MFE clips and shares their cache with the thematic controls. Compare all six grids, choose one in the selector, or use a table row or chart bar to frame its real geometry. The detail charts show land use, species and canopy-cover classes for the active grid. Map selections update the detail. **Exportar seis zonas a CSV** includes all metrics, distributions, units, provenance, hashes and the UTC generation time.
+
+- **Areas.** Sum `area_interseccion_m2` and divide by 10,000 to convert square metres to hectares. Each category percentage uses the full audited EPSG:25830 grid area. Forest land use combines Arbolado, Arbolado ralo, Arbolado disperso and Desarbolado. Counts include all fragments and forest land-use fragments. Unclassified area includes uncoded fragments and gaps above the rounding tolerance.
+- **Canopy cover.** The panel uses `FCCARB` for Madrid and `nm_fccarb` for the WFS clips. It displays the observed classes in Arbolado, Arbolado ralo and Arbolado disperso, including zero, and flags missing or invalid values. The weighted mean is `Σ(area × FCCARB) / Σ(area)` for polygons in those classes with a numeric value between 0 and 100. It also reports the area used in the calculation.
+- **Species.** The first recorded species is taken from `Especie1` or `nom_sp1`. When the second or third entry records another taxon, the polygon is marked as mixed and counted once under its first species. These are associated polygon hectares. The panel does not allocate mixture percentages or estimate pure hectares by species.
+- **Validation and scope.** The viewer verifies SHA-256 hashes for the clips and research grids before displaying metrics, rejects repeated identifiers within a grid and checks area totals with a rounding tolerance. The geometric audit of the published files verifies non-overlap. Broad MFE25 classes support descriptive comparison. The exact Madrid clip edition and WFS dates per polygon remain unconfirmed. See the [MITECO data dictionary and methodology](https://www.miteco.gob.es/es/biodiversidad/servicios/banco-datos-naturaleza/informacion-disponible/mfe25_informacion_disp.html).
+
 ## Technology stack
 
 | Technology | Purpose |

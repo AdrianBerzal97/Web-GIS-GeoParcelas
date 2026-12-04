@@ -7,7 +7,7 @@ const estilosUso = new Map([
     ['Artificial', '#7c3aed'],
     ['Agua', '#0284c7']
 ]);
-const usosForestales = ['Arbolado', 'Arbolado ralo', 'Arbolado disperso', 'Desarbolado'];
+export const usosForestales = ['Arbolado', 'Arbolado ralo', 'Arbolado disperso', 'Desarbolado'];
 
 export function usoMFE(atributos) {
     const uso = atributos.UsoMFE ?? atributos.descr_clamfe;
@@ -15,7 +15,7 @@ export function usoMFE(atributos) {
 }
 
 export const coberturaCopasMFE = atributos => atributos.FCCARB ?? atributos.nm_fccarb;
-const colorUso = nombre => estilosUso.get(nombre) ?? '#64748b';
+export const colorUso = nombre => estilosUso.get(nombre) ?? '#64748b';
 
 async function leerArchivo(ruta) {
     const respuesta = await fetch(ruta);
@@ -31,15 +31,22 @@ async function coincideHuella(contenido, esperada) {
 
 function resumirSuperficiesMFE(features, zonasAuditadas) {
     const zonas = new Map(Object.entries(zonasAuditadas).map(([nombre, areaTotal]) => [nombre, {
-        areaTotal, usos: new Map(), fcc: new Map(), fragmentos: 0
+        areaTotal, usos: new Map(), fcc: new Map(), fccArbolado: new Map(),
+        especies: new Map(), fragmentos: 0, fragmentosForestales: 0, ids: new Set()
     }]));
-    for (const { properties: atributos } of features) {
+    for (const { id, properties: atributos } of features) {
         const zona = zonas.get(atributos.zona_estudio);
         const area = atributos.area_interseccion_m2;
         if (!zona || !Number.isFinite(area) || area <= 0) {
             throw new Error('Hay fragmentos sin zona de estudio o sin superficie recortada válida.');
         }
+        const claveTesela = id ?? atributos.Poligon;
+        if (claveTesela == null || zona.ids.has(claveTesela)) {
+            throw new Error('Hay identificadores de tesela ausentes o duplicados en una cuadrícula.');
+        }
+        zona.ids.add(claveTesela);
         const categoria = usoMFE(atributos);
+        if (usosForestales.includes(categoria)) zona.fragmentosForestales++;
         zona.usos.set(categoria, (zona.usos.get(categoria) ?? 0) + area);
         const valor = coberturaCopasMFE(atributos);
         const clave = Number.isFinite(valor) && valor >= 0 && valor <= 100 ? valor : null;
@@ -48,12 +55,26 @@ function resumirSuperficiesMFE(features, zonasAuditadas) {
         clase.area += area;
         zona.fcc.set(clave, clase);
         zona.fragmentos++;
+        if (usosForestales.slice(0, 3).includes(categoria)) {
+            const fcc = valor == null ? 'Ausente' : clave == null ? 'Inválido' : clave;
+            zona.fccArbolado.set(fcc, (zona.fccArbolado.get(fcc) ?? 0) + area);
+            const nombres = [atributos.Especie1 ?? atributos.nom_sp1, atributos.Especie2 ?? atributos.nom_sp2,
+                atributos.Especie3 ?? atributos.nom_sp3].map(nombre => String(nombre ?? '').trim());
+            const presentes = new Set(nombres.filter(nombre => nombre &&
+                !/^(?:sin datos?|sin especie arbórea|no disponible|desconocida)$/i.test(nombre)));
+            const principal = presentes.has(nombres[0]) ? nombres[0] : 'Dato no disponible';
+            const especie = presentes.size > 1 ? principal + ' · composición mixta' : principal;
+            zona.especies.set(especie, (zona.especies.get(especie) ?? 0) + area);
+        }
     }
     for (const zona of zonas.values()) {
         const suma = [...zona.usos.values()].reduce((total, area) => total + area, 0);
         if (suma > zona.areaTotal + zona.fragmentos * 0.005 + 0.01) {
             throw new Error('La suma de áreas supera la superficie de una cuadrícula.');
         }
+        zona.areaSinClasificar = zona.usos.get('Sin dato') ?? 0;
+        if (zona.areaTotal - suma > zona.fragmentos * 0.005 + 0.01) zona.areaSinClasificar += zona.areaTotal - suma;
+        delete zona.ids;
     }
     return zonas;
 }
@@ -124,7 +145,60 @@ export function iniciarCapaForestal({
     document.getElementById('estadoMFE').textContent = 'Activa una capa MFE en Capas temáticas para cargar sus datos.';
     const resumenes = new Map();
     const errores = new Map();
-    const huellasCuadriculas = new Map();
+    const descargas = new Map();
+    const auditorias = new Map();
+
+    function descargar(ruta) {
+        if (!descargas.has(ruta)) {
+            descargas.set(ruta, leerArchivo(ruta).catch(error => {
+                descargas.delete(ruta);
+                throw error;
+            }));
+        }
+        return descargas.get(ruta);
+    }
+
+    async function leerFuente(fuente) {
+        const { archivo } = fuente;
+        const contenido = await descargar(archivo);
+        const datos = JSON.parse(new TextDecoder().decode(contenido));
+        const crs = datos?.crs?.properties?.name;
+        if (datos?.type !== 'FeatureCollection' || !Array.isArray(datos.features) ||
+            !datos.features.length || (datos.crs && crs !== 'urn:ogc:def:crs:OGC:1.3:CRS84') ||
+            datos.features.some(feature => feature?.type !== 'Feature' || !feature.properties ||
+                !['Polygon', 'MultiPolygon'].includes(feature.geometry?.type))) {
+            throw new Error('Se esperaba una colección GeoJSON CRS84 de fragmentos poligonales.');
+        }
+        return { datos, contenido };
+    }
+
+    function cargarAnalisis(fuente, lectura) {
+        if (!auditorias.has(fuente)) {
+            const { auditoria, archivoCuadriculas } = fuente;
+            const analisis = (async () => {
+                if (!auditoria?.zonas || !auditoria.shaForestal || !auditoria.shaCuadriculas ||
+                    !Object.values(auditoria.zonas).every(area => Number.isFinite(area) && area > 0)) {
+                    throw new Error('Falta la auditoría de las capas en la configuración.');
+                }
+                const { datos, contenido } = await (lectura ?? leerFuente(fuente));
+                const [mfeAuditado, cuadriculasAuditadas] = await Promise.all([
+                    coincideHuella(contenido, auditoria.shaForestal),
+                    descargar(archivoCuadriculas).then(archivo => coincideHuella(archivo, auditoria.shaCuadriculas))
+                ]);
+                if (!mfeAuditado || !cuadriculasAuditadas) {
+                    descargas.delete(fuente.archivo);
+                    descargas.delete(archivoCuadriculas);
+                    throw new Error('Los archivos han cambiado desde la comprobación de geometrías y solapamientos.');
+                }
+                return resumirSuperficiesMFE(datos.features, auditoria.zonas);
+            })().catch(error => {
+                auditorias.delete(fuente);
+                throw error;
+            });
+            auditorias.set(fuente, analisis);
+        }
+        return auditorias.get(fuente);
+    }
     let seleccionada;
 
     function deseleccionar() {
@@ -146,7 +220,7 @@ export function iniciarCapaForestal({
     }
 
     for (const fuente of fuentes) {
-        const { nombre, archivo, archivoCuadriculas, claseMapa, auditoria } = fuente;
+        const { nombre, claseMapa } = fuente;
         const grupo = L.featureGroup();
         const estado = registrarCapaTematica('Mapa forestal', '🌲 ' + nombre, grupo);
         let carga;
@@ -163,19 +237,10 @@ export function iniciarCapaForestal({
 
         async function cargar() {
             estado.textContent = 'Cargando ' + nombre + '…';
-            let contenido;
-            let datos;
+            let lectura;
             try {
-                contenido = await leerArchivo(archivo);
-                datos = JSON.parse(new TextDecoder().decode(contenido));
-                const crs = datos?.crs?.properties?.name;
-                if (datos?.type !== 'FeatureCollection' || !Array.isArray(datos.features) ||
-                    !datos.features.length || (datos.crs && crs !== 'urn:ogc:def:crs:OGC:1.3:CRS84') ||
-                    datos.features.some(feature => feature?.type !== 'Feature' || !feature.properties ||
-                        !['Polygon', 'MultiPolygon'].includes(feature.geometry?.type))) {
-                    throw new Error('Se esperaba una colección GeoJSON CRS84 de fragmentos poligonales.');
-                }
-
+                lectura = await leerFuente(fuente);
+                const { datos } = lectura;
                 const capa = L.geoJSON(datos, {
                     renderer,
                     bubblingMouseEvents: false,
@@ -208,24 +273,7 @@ export function iniciarCapaForestal({
             }
 
             try {
-                if (!auditoria?.zonas || !auditoria.shaForestal || !auditoria.shaCuadriculas ||
-                    !Object.values(auditoria.zonas).every(area => Number.isFinite(area) && area > 0)) {
-                    throw new Error('Falta la auditoría de las capas en la configuración.');
-                }
-                if (!huellasCuadriculas.has(archivoCuadriculas)) {
-                    huellasCuadriculas.set(archivoCuadriculas, leerArchivo(archivoCuadriculas).catch(error => {
-                        huellasCuadriculas.delete(archivoCuadriculas);
-                        throw error;
-                    }));
-                }
-                const [mfeAuditado, cuadriculasAuditadas] = await Promise.all([
-                    coincideHuella(contenido, auditoria.shaForestal),
-                    huellasCuadriculas.get(archivoCuadriculas).then(archivo => coincideHuella(archivo, auditoria.shaCuadriculas))
-                ]);
-                if (!mfeAuditado || !cuadriculasAuditadas) {
-                    throw new Error('Los archivos han cambiado desde la comprobación de geometrías y solapamientos.');
-                }
-                resumenes.set(fuente, resumirSuperficiesMFE(datos.features, auditoria.zonas));
+                resumenes.set(fuente, await cargarAnalisis(fuente, lectura));
                 errores.delete(fuente);
             } catch (error) {
                 errores.set(fuente, nombre + ': análisis de superficies no disponible. ' + error.message);
@@ -239,5 +287,5 @@ export function iniciarCapaForestal({
         });
         grupo.on('remove', actualizarVisibilidad);
     }
-    return { seleccion: { deseleccionar, tieneSeleccion: () => Boolean(seleccionada) } };
+    return { seleccion: { deseleccionar, tieneSeleccion: () => Boolean(seleccionada) }, cargarAnalisis };
 }

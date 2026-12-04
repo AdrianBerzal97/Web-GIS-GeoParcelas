@@ -853,3 +853,89 @@
 #estadoConsultaRasterGIS:empty {
     display: none;
 }
+
+.mfe-controles {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.mfe-resumen {
+    padding: .65rem .85rem;
+    border-left: 4px solid #236447;
+    background: #edf5ef;
+    color: #173a28;
+    font-weight: 600;
+}
+
+.mfe-tabla table {
+    min-width: 1050px;
+}
+
+.mfe-tabla caption {
+    text-align: left;
+    padding: .45rem;
+    font-weight: 600;
+}
+
+.mfe-graficos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: .75rem;
+    margin: .75rem 0;
+}
+
+.mfe-grafico {
+    padding: .7rem;
+    border: 1px solid #cbd5e1;
+    border-radius: .45rem;
+    min-width: 0;
+}
+
+.mfe-grafico h4 {
+    margin: 0 0 .45rem;
+}
+
+.mfe-grafico ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.mfe-barra {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .2rem .45rem;
+    width: 100%;
+    padding: .28rem;
+    border: 1px solid transparent;
+    border-radius: .25rem;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mfe-barra:hover,
+#panelComparacionMFE [aria-current="true"] {
+    background: #edf5ef;
+    border-color: #417b55;
+}
+
+.mfe-pista {
+    grid-column: 1 / -1;
+    display: block;
+    height: .42rem;
+    border-radius: .2rem;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+.mfe-pista > span {
+    display: block;
+    height: 100%;
+}
+
+#mapa .mfe-zona-encuadrada {
+    stroke: #f59e0b;
+    stroke-width: 6;
+}

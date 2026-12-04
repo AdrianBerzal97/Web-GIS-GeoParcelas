@@ -960,6 +960,35 @@
                 </div>
             </details>
 
+            <details class="panel-desplegable-gis" id="panelComparacionMFE">
+                <summary>Análisis forestal comparativo</summary>
+                <div class="contenido-panel-gis">
+                    <div class="fila-gis mfe-controles">
+                        <label for="zonaComparacionMFE">Zona de análisis</label>
+                        <select id="zonaComparacionMFE"><option value="">Comparar las seis zonas</option></select>
+                        <button type="button" class="boton-secundario" id="exportarComparacionMFE" disabled>Exportar seis zonas a CSV</button>
+                        <button type="button" class="boton-secundario" id="reintentarComparacionMFE" hidden>Reintentar</button>
+                    </div>
+                    <p id="estadoComparacionMFE" class="estado-gis" role="status"></p>
+                    <p id="resumenComparacionMFE" class="mfe-resumen"></p>
+                    <div class="contenedor-tabla mfe-tabla" role="region" tabindex="0" aria-label="Tabla comparativa forestal">
+                        <table id="tablaComparacionMFE">
+                            <caption>Superficie forestal y cobertura de copas por cuadrícula</caption>
+                            <thead></thead><tbody></tbody>
+                        </table>
+                    </div>
+                    <div id="graficosComparacionMFE" class="mfe-graficos"></div>
+                    <div id="detalleComparacionMFE" class="mfe-graficos"></div>
+                    <details>
+                        <summary>Metodología y comparabilidad</summary>
+                        <p class="aviso">Los porcentajes de uso del suelo usan como denominador toda la cuadrícula en EPSG:25830. Uso forestal suma Arbolado, Arbolado ralo, Arbolado disperso y Desarbolado. Sin clasificación incluye teselas sin clase y huecos superiores al redondeo de la auditoría.</p>
+                        <p class="aviso">FCCARB mide la fracción de cabida cubierta de copas de la tesela. La media pondera por hectáreas de intersección en Arbolado, Arbolado ralo y Arbolado disperso con valores válidos entre 0 y 100. Las clases ausentes e inválidas se identifican aparte. Esta media no mide la proporción de cuadrícula clasificada como arbolada.</p>
+                        <p class="aviso">Cada tesela arbolada aporta su área una sola vez a su primera especie registrada. Composición mixta indica que también se registra otra especie. Estas áreas describen teselas, no hectáreas puras por especie.</p>
+                        <p class="aviso">Las clases generales MFE25 son comparables como categorías descriptivas. Madrid procede de un recorte de edición sin confirmar y las zonas de incendios del WFS de IEPNB. Las diferencias de fecha y los dominios de FCCARB limitan comparaciones temporales. Las cifras no estiman efectos de los incendios.</p>
+                    </details>
+                </div>
+            </details>
+
             <details class="panel-desplegable-gis" id="panelAnalisisForestalGIS">
                 <summary>Análisis forestal · MFE</summary>
                 <div class="contenido-panel-gis">

@@ -15,6 +15,7 @@
 !/geometria-gis.js
 !/parcelas-gis.js
 !/forestal-gis.js
+!/forestal-comparativo.js
 !/sigpac-gis.js
 !/sigpac-worker.js
 !/control-tematico-gis.js
