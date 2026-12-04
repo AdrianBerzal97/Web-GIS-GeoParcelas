@@ -125,12 +125,12 @@ export function metricasPoligonos(poligonos, distancia, superficie) {
     return { area, perimetro, tramos };
 }
 
-export function serializarCsv(filas) {
+export function serializarCsv(filas, separador = ';') {
     return filas.map(fila => fila.map(valor => {
         let texto = String(valor ?? '');
         if (typeof valor === 'string' && /^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(texto)) {
             texto = "'" + texto;
         }
         return '"' + texto.replaceAll('"', '""') + '"';
-    }).join(';')).join('\r\n');
+    }).join(separador)).join('\r\n');
 }

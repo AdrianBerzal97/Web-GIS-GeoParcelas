@@ -181,6 +181,12 @@ Las áreas y distancias del visor son **aproximadas** y no sustituyen un levanta
 La documentación de EFFIS describe un producto de estimación por satélite. La coincidencia con el servicio no recupera el datum de la exportación original. [Evaluación rápida de daños de EFFIS](https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/rapid-damage-assessment).
  La licencia general del software sigue pendiente. El acceso público al código permite consultarlo y por sí mismo no concede un permiso general de reutilización.
 
+## Verificación y mantenimiento
+
+[AGENTS.md](AGENTS.md) define el flujo de publicación tras las pruebas. GitHub Pages sirve una aplicación estática. Leaflet y Proj4js se cargan en versiones fijas con verificación de integridad. Las capas temáticas se solicitan al activarlas. El análisis de incendios conserva las geometrías en caché comprimida y libera la versión descomprimida al cerrar el resultado o cambiar de capa. SIGPAC conserva la descarga provincial en un Web Worker y dibuja los recintos de la vista. Los CSV neutralizan las celdas de texto que podrían interpretarse como fórmulas en una hoja de cálculo.
+
+Para revisar los resultados, abre el visor por HTTP o HTTPS, compara los dos fondos y las seis cuadrículas y activa cada familia temática en escritorio y móvil. Comprueba los paneles y sus CSV. El análisis forestal verifica los hashes antes de calcular superficies. El generador de incendios permite reproducir las intersecciones, los conteos de celdas y las huellas de los resultados.
+
 ## Estado y evolución
 
 **Disponible ahora:** aplicación web pública, mapas base IGN/PNOA, seis cuadrículas de estudio, herramientas de navegación, consulta, medición, dibujo, edición, coordenadas y exportación.

@@ -1,3 +1,4 @@
+import { serializarCsv } from './geometria-gis.js';
 import { colorUso, usosForestales } from './forestal-gis.js';
 
 const ausente = 'Dato no disponible';
@@ -10,8 +11,7 @@ function elemento(tag, texto, clase) {
 }
 
 function exportarCsv(filas) {
-    const texto = filas.map(fila => fila.map(valor =>
-        '"' + String(valor ?? ausente).replaceAll('"', '""') + '"').join(',')).join('\r\n');
+    const texto = serializarCsv(filas, ',');
     const url = URL.createObjectURL(new Blob(['\uFEFF', texto], { type: 'text/csv;charset=utf-8' }));
     const enlace = elemento('a');
     enlace.href = url;

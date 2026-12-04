@@ -1,3 +1,4 @@
+import { serializarCsv } from './geometria-gis.js';
 import { avisoDatumIncendios, creditoIncendios } from './incendios-gis.js';
 import { usosForestales } from './forestal-gis.js';
 
@@ -15,7 +16,7 @@ function elemento(tag, texto, clase) {
     return nodo;
 }
 
-async function cargarArchivo(archivo, sha) {
+async function cargarBytes(archivo, sha) {
     const respuesta = await fetch(new URL(archivo, ruta));
     if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status + ' al abrir ' + archivo);
     const bytes = await respuesta.arrayBuffer();
@@ -24,21 +25,16 @@ async function cargarArchivo(archivo, sha) {
         const huella = Array.from(digest, b => b.toString(16).padStart(2, '0')).join('');
         if (huella !== sha) throw new Error('La geometría publicada no coincide con el resumen auditado.');
     }
-    if (archivo.endsWith('.gz')) {
-        const flujo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-        return new Response(flujo).json();
-    }
-    return JSON.parse(new TextDecoder().decode(bytes));
+    return bytes;
+}
+
+function abrirMapaComprimido(bytes) {
+    const flujo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(flujo).json();
 }
 
 function exportarCsv(filas, nombre) {
-    const seguro = valor => {
-        const texto = String(valor ?? 'Dato no disponible');
-        return '"' + (/^[=+@\-]/.test(texto) ? "'" : '') + texto.replaceAll('"', '""') + '"';
-    };
-    const blob = new Blob(['\uFEFF', filas.map(fila => fila.map(seguro).join(';')).join('\r\n')], {
-        type: 'text/csv;charset=utf-8'
-    });
+    const blob = new Blob(['\uFEFF', serializarCsv(filas)], { type: 'text/csv;charset=utf-8' });
     const enlace = elemento('a');
     enlace.href = URL.createObjectURL(blob);
     enlace.download = 'analisis-incendios-' + nombre + '.csv';
@@ -65,6 +61,7 @@ export function iniciarAnalisisIncendios({ mapa, formatear, procesarHerramientaM
     leyenda.hidden = true;
     document.getElementById('contenidoLeyendaGIS').append(leyenda);
     const cacheMapas = new Map();
+    let geometriaActiva;
     let informe;
     let cargando;
     let serieMapa = 0;
@@ -239,7 +236,10 @@ export function iniciarAnalisisIncendios({ mapa, formatear, procesarHerramientaM
         limpiarMapa();
         estadoMapa.textContent = '';
         const zona = activa();
-        if (!panel.open || !controlMapa.checked || !zona) return;
+        if (!panel.open || !controlMapa.checked || !zona) {
+            geometriaActiva = undefined;
+            return;
+        }
         const tipo = tipoMapa.value;
         estadoMapa.textContent = 'Cargando geometrías provisionales…';
         const especificacion = zona.mapas?.[tipo];
@@ -250,13 +250,21 @@ export function iniciarAnalisisIncendios({ mapa, formatear, procesarHerramientaM
         }
         const { archivo, sha256 } = especificacion;
         if (!cacheMapas.has(archivo)) {
-            cacheMapas.set(archivo, cargarArchivo(archivo, sha256).catch(error => {
+            cacheMapas.set(archivo, cargarBytes(archivo, sha256).catch(error => {
                 cacheMapas.delete(archivo);
                 throw error;
             }));
         }
+        if (geometriaActiva?.archivo !== archivo) {
+            const carga = { archivo };
+            carga.promesa = cacheMapas.get(archivo).then(abrirMapaComprimido).catch(error => {
+                if (geometriaActiva === carga) geometriaActiva = undefined;
+                throw error;
+            });
+            geometriaActiva = carga;
+        }
         try {
-            const datos = await cacheMapas.get(archivo);
+            const datos = await geometriaActiva.promesa;
             if (peticion !== serieMapa) return;
             const estilo = estilos[tipo];
             const geojson = L.geoJSON(datos, {
@@ -305,7 +313,7 @@ export function iniciarAnalisisIncendios({ mapa, formatear, procesarHerramientaM
         if (informe || cargando) return;
         estado.textContent = 'Cargando análisis precalculado…';
         reintentar.hidden = true;
-        cargando = cargarArchivo('resumen.json').then(datos => {
+        cargando = cargarBytes('resumen.json').then(bytes => JSON.parse(new TextDecoder().decode(bytes))).then(datos => {
             if (datos?.version !== 1 || datos.estado !== 'B · PROVISIONAL' || datos.zonas?.length !== 3) {
                 throw new Error('El informe no tiene una versión o referencia espacial admitida.');
             }

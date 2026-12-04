@@ -181,6 +181,12 @@ Distances and areas calculated in the viewer are **approximate** and are not a s
 EFFIS documents a satellite-derived estimate. The match with the service does not recover the datum of the original export. [EFFIS Rapid Damage Assessment](https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/rapid-damage-assessment).
  A general software license remains undecided. Public source access allows inspection and does not by itself grant broad reuse rights.
 
+## Verification and maintenance
+
+[AGENTS.md](AGENTS.md) documents the verified-release workflow. GitHub Pages serves the static application. Leaflet and Proj4js are version-pinned and use Subresource Integrity. Thematic layers load on demand. The wildfire analysis caches compressed geometries and releases the decoded result when it is hidden or replaced. SIGPAC retains the provincial download in a Web Worker and draws parcels within the current map view. CSV exports neutralize text cells that spreadsheets could interpret as formulas.
+
+To check the results, open the viewer over HTTP or HTTPS, switch basemaps, inspect the six research grids, and activate each thematic family on desktop and mobile. Check each analysis panel and its CSV. The forest analysis verifies hashes before calculating areas. The wildfire generator reproduces the intersections, raster cell counts and result hashes.
+
 ## Project status and future work
 
 **Available now:** publicly hosted map, IGN/PNOA basemaps, six study grids, navigation, attributes, measurements, drawing/editing, coordinates and exports.

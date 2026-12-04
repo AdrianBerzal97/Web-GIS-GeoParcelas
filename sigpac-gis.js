@@ -165,11 +165,20 @@ export function iniciarSigpac({
                     worker.onerror = () => {
                         worker.terminate();
                         worker = undefined;
+                        deseleccionar();
                         for (const c of capas.values()) {
+                            c.peticion++;
+                            c.grupo.clearLayers();
+                            c.recintos.clear();
                             c.cargando = false;
                             c.cantidad = undefined;
-                            c.error = 'No se pudo iniciar el procesamiento en segundo plano.';
+                            c.enVista = undefined;
+                            c.candidatos = undefined;
+                            mapa.getContainer().classList.remove('sigpac-' + c.id + '-visible');
+                            c.error = 'No se pudo completar el procesamiento en segundo plano.';
                         }
+                        retirarRendererVacio();
+                        actualizarLeyenda();
                         informar();
                     };
                 }
