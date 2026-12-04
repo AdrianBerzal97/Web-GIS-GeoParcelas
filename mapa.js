@@ -9,6 +9,7 @@ import { anilloValido, segmentos } from './geometria-gis.js';
 import { iniciarGeoportal } from './geoportal.js';
 import { iniciarCapaForestal, usoMFE, coberturaCopasMFE } from './forestal-gis.js';
 import { iniciarComparacionForestal } from './forestal-comparativo.js';
+import { iniciarAnalisisIncendios } from './analisis-incendios.js';
 import { iniciarSigpac, atributosSigpac } from './sigpac-gis.js';
 import { iniciarControlTematico } from './control-tematico-gis.js';
 import { iniciarPerimetrosIncendios, avisoDatumIncendios, creditoIncendios } from './incendios-gis.js';
@@ -2181,6 +2182,7 @@ const seleccionSigpac = iniciarSigpac({ ...capasTematicas, abrirFichaSigpac, cer
 const seleccionIncendios = iniciarPerimetrosIncendios({
     ...capasTematicas, abrirFichaIncendio, cerrarFichaIncendio
 });
+iniciarAnalisisIncendios({ mapa, formatear: formatearNumeroGIS, procesarHerramientaMapa });
 const terrenoGIS = iniciarTerreno({
     mapa, registrarCapaTematica: controlTematico.registrar, abrirFichaRaster, cerrarFichaRaster,
     limpiarAvisoConsulta: limpiarAvisoConsultaRaster,

@@ -63,3 +63,17 @@
 !/datos/MFE_avila_zona_estudio.geojson
 !/datos/MFE_caceres_zona_estudio.geojson
 !/generar-recortes-mfe.py
+!/analisis-incendios.js
+!/generar-analisis-incendios.py
+!/datos/analisis-incendios/
+/datos/analisis-incendios/*
+!/datos/analisis-incendios/resumen.json
+!/datos/analisis-incendios/ciperez-perimetro.geojson.gz
+!/datos/analisis-incendios/ciperez-mfe.geojson.gz
+!/datos/analisis-incendios/ciperez-sigpac.geojson.gz
+!/datos/analisis-incendios/urraca-miguel-perimetro.geojson.gz
+!/datos/analisis-incendios/urraca-miguel-mfe.geojson.gz
+!/datos/analisis-incendios/urraca-miguel-sigpac.geojson.gz
+!/datos/analisis-incendios/jarilla-perimetro.geojson.gz
+!/datos/analisis-incendios/jarilla-mfe.geojson.gz
+!/datos/analisis-incendios/jarilla-sigpac.geojson.gz

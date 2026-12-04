@@ -960,6 +960,43 @@
                 </div>
             </details>
 
+            <details class="panel-desplegable-gis" id="panelAnalisisIncendiosGIS">
+                <summary>Análisis integrado de incendios</summary>
+                <div class="contenido-panel-gis">
+                    <p class="aviso aviso-incendio-provisional"><strong>PROVISIONAL · Estado B.</strong> El datum original EFFIS figura como GCS_unknown. La exportación EPSG:4326 se usa para superposición exploratoria. Los resultados no demuestran daños ni pérdida de vegetación.</p>
+                    <div class="fila-gis mfe-controles">
+                        <label for="zonaAnalisisIncendios">Incendio</label>
+                        <select id="zonaAnalisisIncendios" disabled><option>Seleccionar incendio</option></select>
+                        <button type="button" class="boton-secundario" id="exportarAnalisisIncendios" disabled>Exportar análisis a CSV</button>
+                        <button type="button" class="boton-secundario" id="reintentarAnalisisIncendios" hidden>Reintentar</button>
+                    </div>
+                    <p id="estadoAnalisisIncendios" class="estado-gis" role="status"></p>
+                    <div class="fila-gis mfe-controles">
+                        <label><input id="mostrarResultadosIncendios" type="checkbox" disabled> Mostrar resultado provisional</label>
+                        <label for="tipoResultadosIncendios">Geometría</label>
+                        <select id="tipoResultadosIncendios" disabled>
+                            <option value="perimetro">EFFIS × cuadrícula</option>
+                            <option value="mfe">Teselas MFE</option>
+                            <option value="sigpac">Recintos SIGPAC</option>
+                        </select>
+                    </div>
+                    <p id="estadoMapaIncendios" class="estado-gis" role="status"></p>
+                    <div id="resultadosAnalisisIncendios"></div>
+                    <details>
+                        <summary>Método, fuentes y estado del CRS</summary>
+                        <p class="aviso">Estado A indica CRS y transformación verificados. Estado B indica superposición provisional. Estado C bloquea las métricas por una referencia incompatible o sin georreferenciación utilizable. Las tres zonas están en estado B.</p>
+                        <p class="aviso">El cálculo vectorial usa EPSG:25830. La máscara es EFFIS ∩ cuadrícula. Los porcentajes de categorías usan esa máscara como denominador. Se considera solo contacto toda intersección sin área superior a 0,01 m². En SIGPAC se unen superficies por uso y la parte compartida entre usos queda separada.</p>
+                        <p class="aviso">En terreno se cuenta la celda de 5 × 5 m si su centro está en el interior de la máscara. Las celdas parcialmente cortadas se cuentan completas o se excluyen según el centro. NoData se informa aparte. El área representada por celdas puede diferir del área vectorial.</p>
+                        <ul>
+                            <li>Perímetros: © Unión Europea, Copernicus EFFIS (JRC), CC BY 4.0. Exportados a GeoJSON. <a href="https://forest-fire.emergency.copernicus.eu/about-effis/data-license">Condiciones de EFFIS</a>.</li>
+                            <li>Mapa forestal: © Ministerio para la Transición Ecológica y el Reto Demográfico. <a href="https://datos.gob.es/es/catalogo/e0dat0002-mapa-forestal-de-espana-de-maxima-actualidad1">Ficha MFE25</a>.</li>
+                            <li>Recintos: SIGPAC, FEGA y comunidades autónomas. Campañas de los recortes sin confirmar. <a href="https://datos.gob.es/es/catalogo/e0dat0002-recintos-del-sistema-de-informacion-geografica-de-parcelas-agricolas-sigpac-espana">Ficha SIGPAC</a>.</li>
+                            <li>Cuadrículas de investigación y derivados de terreno del proyecto. El modelo de elevación de origen y las equivalencias de clases siguen sin identificar.</li>
+                        </ul>
+                    </details>
+                </div>
+            </details>
+
             <details class="panel-desplegable-gis" id="panelComparacionMFE">
                 <summary>Análisis forestal comparativo</summary>
                 <div class="contenido-panel-gis">

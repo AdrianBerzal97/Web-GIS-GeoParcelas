@@ -939,3 +939,22 @@
     stroke: #f59e0b;
     stroke-width: 6;
 }
+
+.aviso-incendio-provisional {
+    padding: .6rem .8rem;
+    border-left: 4px solid #b54816;
+    background: #fff3e8;
+    color: #693611;
+}
+
+#resultadosAnalisisIncendios table {
+    min-width: 470px;
+}
+
+#resultadosAnalisisIncendios section {
+    margin-block: .9rem;
+}
+
+#resultadosAnalisisIncendios .mfe-barra {
+    cursor: default;
+}
