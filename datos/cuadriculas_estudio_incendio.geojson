@@ -1,0 +1,180 @@
+{
+  "type": "FeatureCollection",
+  "name": "GeoParcelas Estudios - 3 cuadrículas adicionales",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EST-004",
+        "nombre": "Cipérez (Salamanca)",
+        "nombre_zona": "Cipérez (Salamanca)",
+        "municipio": "Cipérez",
+        "provincia": "Salamanca",
+        "tipo": "cuadricula_estudio",
+        "archivo_origen": "Salamanca_Grid.shp",
+        "crs_origen": "EPSG:25830",
+        "lat": 40.97014264,
+        "lon": -6.28611445,
+        "area_geom_m2": 23334753.74,
+        "perimetro_geom_m": 19509.25,
+        "atributos_estudio_sin_validar": {
+          "area": 2333.48,
+          "PA": 2.89752,
+          "PR": 3.17604,
+          "PS": 10.17436,
+          "suma_pasto": 16.24792,
+          "F__PA": 12.3141521462,
+          "F__PR": 13.4978325542,
+          "F__PS": 43.2399490013,
+          "F__pasto": 69.0519337017,
+          "Shape_Leng": 19509.250297,
+          "Shape_Le_1": 19509.250297,
+          "Shape_Area": 23334753.7427
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.2621735168844745,
+              40.99568622093802
+            ],
+            [
+              -6.2601618125031395,
+              40.945753848862246
+            ],
+            [
+              -6.310055667344845,
+              40.944599649344156
+            ],
+            [
+              -6.312067183413129,
+              40.99453087436202
+            ],
+            [
+              -6.2621735168844745,
+              40.99568622093802
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EST-005",
+        "nombre": "Urraca-Miguel (Ávila)",
+        "nombre_zona": "Urraca-Miguel (Ávila)",
+        "municipio": "Urraca-Miguel",
+        "provincia": "Ávila",
+        "tipo": "cuadricula_estudio",
+        "archivo_origen": "Avila_Grid.shp",
+        "crs_origen": "EPSG:25830",
+        "lat": 40.67653372,
+        "lon": -4.49047686,
+        "area_geom_m2": 23474600.84,
+        "perimetro_geom_m": 19559.51,
+        "atributos_estudio_sin_validar": {
+          "area": 2347.46,
+          "PA": 1.3971,
+          "PR": 2.31283,
+          "PS": 13.05727,
+          "suma_pasto": 16.7672,
+          "F__PA": 5.93752656184,
+          "F__PR": 9.82928176796,
+          "F__PS": 55.4920101997,
+          "F__pasto": 71.2588185295,
+          "Shape_Leng": 19559.5052445,
+          "Shape_Le_1": 19559.5052445,
+          "Shape_Area": 23474600.8435
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4.465729673455133,
+              40.70168546345365
+            ],
+            [
+              -4.465190744799608,
+              40.65169463794859
+            ],
+            [
+              -4.515224076163025,
+              40.65138212435635
+            ],
+            [
+              -4.515763069696437,
+              40.70137263589551
+            ],
+            [
+              -4.465729673455133,
+              40.70168546345365
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "EST-006",
+        "nombre": "Jarilla (Cáceres)",
+        "nombre_zona": "Jarilla (Cáceres)",
+        "municipio": "Jarilla",
+        "provincia": "Cáceres",
+        "tipo": "cuadricula_estudio",
+        "archivo_origen": "Caceres_Grid_Final.shp",
+        "crs_origen": "EPSG:25830",
+        "lat": 40.15392891,
+        "lon": -6.00930008,
+        "area_geom_m2": 23610371.94,
+        "perimetro_geom_m": 19608.14,
+        "atributos_estudio_sin_validar": {
+          "area": 2361.04,
+          "PA": 0.01504,
+          "PR": 9.55126,
+          "PS": 0.24493,
+          "suma_pasto": 9.81123,
+          "F__PA": 0.0639184020399,
+          "F__PR": 40.591840204,
+          "F__PS": 1.04092647684,
+          "F__pasto": 41.6966850829,
+          "Shape_Leng": 19608.136655,
+          "Shape_Le_1": 19608.136655,
+          "Shape_Area": 23610371.9375
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -5.973196816632262,
+              40.16886953479783
+            ],
+            [
+              -5.999874041856119,
+              40.123295416135406
+            ],
+            [
+              -6.045406445811736,
+              40.13899045401465
+            ],
+            [
+              -6.018721313131268,
+              40.184562676133936
+            ],
+            [
+              -5.973196816632262,
+              40.16886953479783
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 
 [**Abrir aplicación web**](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/) · [**Explorar el código**](https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas)
 
-> **Estado de la publicación:** la web desplegada utiliza cuatro cuadrículas y un perímetro **sintéticos** para demostrar las herramientas. Los conjuntos científicos de las investigaciones (SIMPAST e incendios, SIGPAC, MFE y ráster) **no están incluidos en el repositorio** mientras se revisan procedencia, licencias y validación. El objetivo principal de esta publicación es mostrar las capacidades de desarrollo Web GIS.
+> **Estado de la publicación:** el visor carga seis cuadrículas de investigación autorizadas por su autor y conserva el gestor de capas temáticas. El gestor temático identifica los archivos pendientes de publicación.
 
 ## Visión general
 
@@ -18,16 +18,16 @@ El proyecto explora la integración de cartografía base, datos vectoriales y ca
 
 **[Acceder a GeoParcelas en GitHub Pages](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/)**
 
-En la demostración publicada puedes:
+En el visor publicado puedes:
 
 1. Cambiar entre **Mapa topográfico · IGN** y **Fotografía aérea · PNOA** desde el selector de capas.
-2. Encuadrar **Demo A** y **Demo B**, seleccionar una zona y consultar sus atributos, superficie y perímetro.
-3. Buscar por identificador: selecciona el modo de búsqueda de zonas y escribe `DEMO-A1`.
+2. Encuadrar las **zonas SIMPAST** (Tielmes, Colmenar Viejo y Piñuécar, Madrid) o las **zonas de Incendios** (Cipérez, Salamanca; Urraca-Miguel, Ávila; y Jarilla, Cáceres). Selecciona una cuadrícula para consultar sus atributos, superficie y perímetro.
+3. Buscar por identificador: selecciona el modo de búsqueda de zonas y escribe, por ejemplo, `EST-004`.
 4. Examinar los **vértices numerados**, sus coordenadas geográficas/UTM y las distancias entre lados; seleccionar un vértice como destino de navegación.
-5. Abrir **Capas temáticas**, activar el **perímetro ficticio** y consultar su información; usar **Esc** o doble clic en el fondo para quitar la selección.
+5. Abrir **Capas temáticas** para ver el estado de cada archivo. Usar **Esc** o doble clic en el fondo para quitar la selección de una cuadrícula.
 6. Medir, dibujar y editar geometrías creadas en el visor; probar exportación a **GeoJSON** y tablas **CSV** cuando corresponda.
 
-Los polígonos de demostración se generaron deliberadamente en una zona marítima. La vista inicial incluye la costa cantábrica como referencia; al acercarte a las cuadrículas puedes ver principalmente mar. **No representan parcelas ni resultados de una investigación real.**
+Los atributos científicos conservan sus unidades y advertencias de origen. La superficie y el perímetro calculados por el visor se presentan por separado.
 
 ## Capacidades técnicas
 
@@ -43,14 +43,14 @@ Los polígonos de demostración se generaron deliberadamente en una zona maríti
 
 ### Módulos para análisis temático
 
-El código también dispone de componentes especializados cuya **ejecución con datos científicos reales depende de archivos no distribuidos aquí**:
+El gestor temático incluye los siguientes módulos:
 
 - **Forestal:** visualización de polígonos y atributos MFE; soporte para análisis por categoría cuando se han verificado áreas y ausencia de solapamientos.
 - **SIGPAC:** recintos con consulta de atributos y procesamiento mediante *Web Worker* para reducir el bloqueo de la interfaz.
-- **Incendios:** perímetros vectoriales, visibilidad independiente y consulta de atributos.
+- **Incendios:** admite los perímetros de Cipérez, Urraca-Miguel y Jarilla con consulta de atributos y visibilidad independiente.
 - **Terreno:** visualización de derivados ráster georreferenciados y consulta de valores de celda, con proceso de preparación basado en GDAL y NumPy.
 
-**En la web pública no se pueden probar todavía todas estas capas con datos reales.** La presencia de un módulo en el repositorio no implica que sus datos estén incluidos o que todos los análisis científicos hayan sido validados.
+**Archivos pendientes:** los recortes de MFE_Madrid y SIGPAC (Salamanca, Ávila y Cáceres), los perímetros EFFIS de Cipérez, Urraca-Miguel y Jarilla, y los derivados de pendiente y orientación de las tres zonas. El gestor informa de su ausencia. La edición y la procedencia exactas de los recortes vectoriales, así como la fuente y el permiso del modelo de elevación, deben acreditarse antes de distribuirlos.
 
 ## Tecnologías
 
@@ -78,14 +78,14 @@ flowchart TD
     GIS --> BUS["busqueda-gis.js / capas-gis.js"]
     MAP --> THEM["control-tematico-gis.js"]
     THEM --> MOD["forestal-gis.js / incendios-gis.js / sigpac-gis.js / terreno-gis.js"]
-    CFG --> DATA["GeoJSON de demostración o fuentes autorizadas"]
+    CFG --> DATA["Cuadrículas de estudio y capas temáticas"]
 ```
 
 | Archivo o módulo | Responsabilidad principal |
 | --- | --- |
 | `index.html`, `geoportal.css` | Estructura visual, controles y adaptación a pantallas. |
 | `mapa.js`, `geoportal.js` | Inicio del mapa, integración de herramientas e interacción con la interfaz. |
-| `configuracion.js`, `demo/` | Configuración de la demostración y datos sintéticos. |
+| `configuracion.js`, `datos/` | Configuración y GeoJSON de las seis cuadrículas. |
 | `geometria-gis.js`, `parcelas-gis.js` | Métricas, simplificación, vértices y geometrías. |
 | `busqueda-gis.js`, `capas-gis.js` | Búsqueda, mapas base, visibilidad y comparador. |
 | `control-tematico-gis.js` | Panel independiente de capas temáticas. |
@@ -95,7 +95,7 @@ flowchart TD
 
 ## Instalación y ejecución
 
-No se requiere un servidor de aplicaciones ni una base de datos para ejecutar la demostración.
+No se requiere un servidor de aplicaciones ni una base de datos para ejecutar el visor.
 
 ```bash
 git clone https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas.git
@@ -111,7 +111,7 @@ No abras `index.html` mediante una URL `file://`: el proyecto utiliza módulos J
 
 El visor admite importación de GeoJSON `Polygon` y `MultiPolygon` desde el panel de datos territoriales. Para integrar fuentes temáticas y grupos de estudio mediante configuración, consulta los módulos del repositorio y las rutas de archivos que esperan.
 
-El código conserva soporte para una **configuración local opcional** (`configuracion.local.json` con `?modo=local`), pero ese archivo y los conjuntos científicos no forman parte de la publicación. Para una distribución pública de datos reales es necesario revisar primero procedencia, licencias, formatos, rutas y rendimiento.
+La misma configuración se utiliza en Live Server y en GitHub Pages. Para trabajar con archivos propios, revisa las rutas relativas de `configuracion.js` y de los módulos temáticos. MFE usa `datos/MFE_Madrid_zonas_estudio.geojson`, SIGPAC usa los archivos provinciales indicados en `sigpac-gis.js` y el terreno usa `datos/raster-web/`. Verifica procedencia, licencia, formato y sistema de coordenadas antes de redistribuirlos.
 
 ## Sistemas de coordenadas y precisión
 
@@ -129,11 +129,15 @@ Las áreas y distancias del visor son **aproximadas** y no sustituyen un levanta
 - **CartoCiudad:** servicio utilizado en búsquedas de lugares. [CartoCiudad](https://www.cartociudad.es/).
 - **Leaflet** y **Proj4js:** bibliotecas de terceros con licencias propias, consultables en sus repositorios.
 
-La publicación contiene **datos sintéticos** y no redistribuye los conjuntos científicos de SIGPAC, MFE, incendios o terreno cuya edición, procedencia y permiso de redistribución siguen pendientes de documentación. No se ha añadido una licencia de software general a este repositorio; su carácter público no implica por sí mismo autorización amplia para reutilizar el código.
+- **Cuadrículas SIMPAST e Incendios:** archivos de investigación compartidos con autorización de su autor.
+- **Fuente de los perímetros pendientes de publicación:** © Unión Europea, Copernicus EFFIS (JRC), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Archivos exportados a GeoJSON. [Condiciones de EFFIS](https://forest-fire.emergency.copernicus.eu/about-effis/data-license).
+- **Referencias para capas pendientes:** [MFE Madrid (MITECO)](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_madrid.html) y [recintos SIGPAC](https://datos.gob.es/es/catalogo/e0dat0002-recintos-del-sistema-de-informacion-geografica-de-parcelas-agricolas-sigpac-espana).
+
+La revisión de publicación dejó los perímetros EFFIS fuera del repositorio. La licencia general del software sigue pendiente. El acceso público al código permite consultarlo y por sí mismo no concede un permiso general de reutilización.
 
 ## Estado y evolución
 
-**Disponible ahora:** aplicación web pública, mapas base IGN/PNOA, geometrías sintéticas de demostración, herramientas de navegación, consulta, medición, dibujo, edición, coordenadas y exportación.
+**Disponible ahora:** aplicación web pública, mapas base IGN/PNOA, seis cuadrículas de estudio, herramientas de navegación, consulta, medición, dibujo, edición, coordenadas y exportación.
 
 **Líneas de desarrollo:** publicación documentada de datos científicos autorizados, pruebas automatizadas de regresión, optimización de capas voluminosas y posibles integraciones con servicios OGC y PostGIS. Estas líneas se presentan como evolución futura, no como funciones ya implementadas.
 

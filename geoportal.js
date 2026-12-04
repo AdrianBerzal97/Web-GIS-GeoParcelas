@@ -288,7 +288,7 @@ export function iniciarGeoportal(contexto) {
                 for (const { grupo, cargado } of proyectos) {
                     if (cargado && mapa.hasLayer(grupo)) limites.extend(grupo.getBounds());
                 }
-                if (!contexto.configuracion.vistaInicial && limites.isValid() && !seleccionada) {
+                if (limites.isValid() && !seleccionada) {
                     mapa.fitBounds(limites, { padding: [30, 30], maxZoom: 19 });
                 }
             });

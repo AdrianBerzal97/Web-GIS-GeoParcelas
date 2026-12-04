@@ -1,11 +1,25 @@
-const demostracion = {
-    modo: 'demo',
-    centro: [43.95, -4.62],
-    vistaInicial: [[43.05, -6.45], [44.86, -2.80]],
+export const configuracion = {
+    centro: [40.62, -3.58],
     proyectos: [
-        { id: 'simpast', nombre: 'Demo A', archivo: 'demo/zonas-a.geojson', cantidad: 2 },
-        { id: 'incendios', nombre: 'Demo B', archivo: 'demo/zonas-b.geojson', cantidad: 2 }
+        {
+            id: 'simpast', nombre: 'SIMPAST', archivo: 'datos/cuadriculas_estudio.geojson', cantidad: 3,
+            nombres: { 'Piñuecar': 'Piñuécar' }
+        },
+        { id: 'incendios', nombre: 'Incendios', archivo: 'datos/cuadriculas_estudio_incendio.geojson', cantidad: 3 }
     ],
+    mfe: {
+        archivo: 'datos/MFE_Madrid_zonas_estudio.geojson',
+        // Áreas originales calculadas en EPSG:25830 y huellas de los dos archivos auditados.
+        auditoria: {
+            shaForestal: '0de8e1bfb938a6be1088fbc49ba96d38447b00c33b67fa7793c35cf1152507bd',
+            shaCuadriculas: '3225cb0afeb62998115769556c09bb9852ea78a9d2f5aa63293bbcc7bf0e8da5',
+            zonas: {
+                'Tielmes': 23610371.631836265,
+                'Colmenar Viejo': 23474601.050836556,
+                'Piñuecar': 23334753.68633802
+            }
+        }
+    },
     mapasBase: {
         topografico: {
             nombre: 'Mapa topográfico · IGN',
@@ -18,26 +32,7 @@ const demostracion = {
             atribucion: 'PNOA y Sentinel-2 &copy; <a href="https://www.scne.es/">CC BY 4.0 scne.es</a>'
         }
     },
+    categoriasPendientes: ['Mapa forestal', 'SIGPAC', 'Perímetros de incendios', 'Pendiente', 'Orientación'],
     titulo: 'GeoParcelas Estudios',
-    etiqueta: 'Demostración con datos ficticios'
+    etiqueta: 'Cuadrículas de investigación'
 };
-
-export async function cargarConfiguracion() {
-    if (new URLSearchParams(location.search).get('modo') !== 'local') return demostracion;
-    try {
-        const respuesta = await fetch('configuracion.local.json');
-        if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
-        const { centro, proyectos, mfe, mapasBase } = await respuesta.json();
-        if (!Array.isArray(centro) || centro.length !== 2 || !centro.every(Number.isFinite) ||
-            !Array.isArray(proyectos) || proyectos.length !== 2 ||
-            ['simpast', 'incendios'].some(id => !proyectos.some(p =>
-                p.id === id && typeof p.nombre === 'string' &&
-                typeof p.archivo === 'string' && Number.isInteger(p.cantidad) && p.cantidad > 0
-            ))) {
-            throw new Error('Configuración local incompleta.');
-        }
-        return { ...demostracion, modo: 'local', centro, proyectos, mfe, vistaInicial: undefined, mapasBase: mapasBase ?? demostracion.mapasBase, etiqueta: 'Cuadrículas de investigación · modo local' };
-    } catch (error) {
-        return { ...demostracion, etiqueta: 'Configuración local no disponible. Demostración con datos ficticios.' };
-    }
-}

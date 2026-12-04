@@ -40,6 +40,7 @@ function prepararRecinto(feature, provincia) {
 
 async function cargar(provincia, url) {
     const respuesta = await fetch(url);
+    if (respuesta.status === 404) throw new Error('El archivo no está incluido en esta instalación.');
     if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status + ' al abrir el GeoJSON.');
     const datos = await respuesta.json();
     if (datos?.type !== 'FeatureCollection' || datos.crs || !Array.isArray(datos.features) || !datos.features.length) {

@@ -6,28 +6,28 @@
 
 [**Launch the live web application**](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/) · [**Explore the source code**](https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas)
 
-> **Current public release:** the live website contains four **synthetic study grids** and one **synthetic fire perimeter** to demonstrate the GIS tools. Research datasets (SIMPAST and wildfire study areas, SIGPAC, Spanish Forest Map/MFE, and terrain rasters) are **not distributed in this repository** pending source, licensing and scientific validation. This release primarily showcases Web GIS development capabilities.
+> **Current public release:** the viewer loads six research grids shared with their author’s permission and retains the thematic layer control. The thematic control identifies files that are still pending publication.
 
 ## Project overview
 
-GeoParcelas Estudios is a modular browser-based GIS application for exploring polygon features and attributes, comparing geometries, measuring distances and areas, and drawing or editing geometries on a map. It is a static website: no custom application server or database is required to run the public demonstration.
+GeoParcelas Estudios is a modular browser-based GIS application for exploring polygon features and attributes, comparing geometries, measuring distances and areas, and drawing or editing geometries on a map. It is a static website: no custom application server or database is required to run the viewer.
 
 The architecture separates reusable GIS tools from input datasets so that the viewer can be adapted to different territorial, forestry and wildfire research projects.
 
-## Live demonstration
+## Live viewer
 
 **[Try GeoParcelas on GitHub Pages](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/)**
 
-You can try the following in the published demo:
+You can try the following in the live viewer:
 
 1. Switch between the **IGN topographic basemap** and **PNOA aerial imagery** using the Leaflet layer control.
-2. Zoom to **Demo A** or **Demo B**, select a grid and examine its attributes, estimated area and perimeter.
-3. Search by study-area identifier: select the relevant search mode and enter `DEMO-A1`.
+2. Zoom to the **SIMPAST study areas** (Tielmes, Colmenar Viejo and Piñuécar, Madrid) or the **wildfire study areas** (Cipérez, Salamanca; Urraca-Miguel, Ávila; and Jarilla, Cáceres). Select a grid to view its attributes, area and perimeter.
+3. Search by study-area identifier: select the relevant search mode and enter `EST-004`, for example.
 4. Inspect **numbered vertices**, geographic/UTM coordinates and segment lengths. Choose a vertex as a navigation destination.
-5. Open **Thematic layers**, enable the **synthetic fire perimeter** and query its attributes. Press **Esc** or double-click the map background to clear the selection.
+5. Open **Thematic layers** to see each file’s status. Press **Esc** or double-click the map background to clear a grid selection.
 6. Measure distances, draw lines/polygons, edit user-created shapes and test **GeoJSON** and **CSV** exports where supported.
 
-The demo geometries were deliberately generated offshore and do **not** represent real properties or research results. The initial viewport includes Spain's northern coast for context; when zooming in closely on the demo grids, the basemap may show mostly sea.
+Scientific attributes retain their original units and warnings. Viewer-calculated areas and perimeters are displayed separately.
 
 ## GIS development capabilities
 
@@ -43,14 +43,14 @@ The demo geometries were deliberately generated offshore and do **not** represen
 
 ### Specialized thematic GIS modules
 
-The codebase also contains modules designed for research datasets that are **not included in the live public demo**:
+The thematic layer control includes these modules:
 
 - **Forestry:** polygon visualization and MFE attributes, with category-based analysis subject to verified projected areas and non-overlapping geometry.
 - **SIGPAC land parcels:** feature inspection and background processing using a **Web Worker** to support larger datasets.
-- **Wildfire perimeters:** independent vector overlays and attribute queries.
+- **Wildfire perimeters:** supports Cipérez, Urraca-Miguel and Jarilla vector overlays with independent visibility and attribute queries.
 - **Terrain:** georeferenced raster-derived visual layers and cell-value inspection, supported by preprocessing with GDAL and NumPy.
 
-**These research layers cannot all be tested with their real datasets on the current live website.** A module's presence in the repository does not imply that its source data are distributed or that its scientific outputs have been validated.
+**Files pending publication:** MFE_Madrid and SIGPAC clips (Salamanca, Ávila and Cáceres), the EFFIS perimeters for Cipérez, Urraca-Miguel and Jarilla, and slope and aspect derivatives for the three wildfire study areas. The thematic control indicates missing files. The exact vector editions and lineage, and the elevation model source and reuse rights, still need verification.
 
 ## Technology stack
 
@@ -78,14 +78,14 @@ flowchart TD
     GIS --> BUS["busqueda-gis.js / capas-gis.js"]
     MAP --> THEM["control-tematico-gis.js"]
     THEM --> MOD["forestal-gis.js / incendios-gis.js / sigpac-gis.js / terreno-gis.js"]
-    CFG --> DATA["Synthetic GeoJSON or authorized datasets"]
+    CFG --> DATA["Study grids and thematic layers"]
 ```
 
 | File or module | Main responsibility |
 | --- | --- |
 | `index.html`, `geoportal.css` | Page structure, controls and responsive styling. |
 | `mapa.js`, `geoportal.js` | Leaflet initialization and GIS interactions. |
-| `configuracion.js`, `demo/` | Public demo configuration and synthetic geometries. |
+| `configuracion.js`, `datos/` | Configuration and GeoJSON for the six study grids. |
 | `geometria-gis.js`, `parcelas-gis.js` | Geometry metrics, simplification and vertex tables. |
 | `busqueda-gis.js`, `capas-gis.js` | Search, basemaps, layer visibility and comparison. |
 | `control-tematico-gis.js` | Dedicated thematic-layer control. |
@@ -95,7 +95,7 @@ flowchart TD
 
 ## Installation and local execution
 
-A custom application server or database is **not required** for the public demo.
+A custom application server or database is **not required** for the viewer.
 
 ```bash
 git clone https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas.git
@@ -111,7 +111,7 @@ Do not open `index.html` through a `file://` URL: this application loads JavaScr
 
 The interface can import GeoJSON `Polygon` and `MultiPolygon` features through the territorial data panel. Additional project sources and thematic datasets can be configured through the modules and expected relative file paths.
 
-The current codebase still supports an **optional local configuration** (`configuracion.local.json` with `?modo=local`). This file and its research datasets are **not shipped** with the public repository. Before distributing real research datasets, verify their provenance, licenses, coordinate reference systems, data quality and rendering performance.
+Live Server and GitHub Pages use the same configuration. To add your own data, check the relative paths in `configuracion.js` and the thematic modules. MFE uses `datos/MFE_Madrid_zonas_estudio.geojson`, SIGPAC uses the province files listed in `sigpac-gis.js`, and terrain uses `datos/raster-web/`. Verify provenance, licensing, format and coordinate reference systems before redistribution.
 
 ## Coordinate reference systems and accuracy
 
@@ -129,11 +129,15 @@ Distances and areas calculated in the viewer are **approximate** and are not a s
 - **CartoCiudad:** used for geographic place searches. [CartoCiudad](https://www.cartociudad.es/).
 - **Leaflet** and **Proj4js:** third-party libraries, each governed by its own license.
 
-This repository contains **synthetic data**. The scientific SIGPAC, MFE, wildfire and terrain datasets have not been redistributed while the applicable editions, data provenance and permissions are being documented. The repository currently does **not** declare a general software license; public source availability alone does not grant broad reuse rights.
+- **SIMPAST and wildfire study grids:** research files shared with their author’s permission.
+- **Source of the wildfire perimeters pending publication:** © European Union, Copernicus EFFIS (JRC), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Files exported to GeoJSON. [EFFIS data license](https://forest-fire.emergency.copernicus.eu/about-effis/data-license).
+- **Catalogues for pending layers:** [MFE Madrid (MITECO)](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_madrid.html) and [SIGPAC parcels](https://datos.gob.es/es/catalogo/e0dat0002-recintos-del-sistema-de-informacion-geografica-de-parcelas-agricolas-sigpac-espana).
+
+Publication review kept the EFFIS perimeter files out of the repository. A general software license remains undecided. Public source access allows inspection and does not by itself grant broad reuse rights.
 
 ## Project status and future work
 
-**Available now:** publicly hosted map, IGN/PNOA basemaps, synthetic demo geometries, navigation, attributes, measurements, drawing/editing, coordinates and exports.
+**Available now:** publicly hosted map, IGN/PNOA basemaps, six study grids, navigation, attributes, measurements, drawing/editing, coordinates and exports.
 
 **Potential next steps:** publishing research data once redistribution is cleared, automated regression tests, performance improvements for large geospatial datasets, and potential OGC service and PostGIS integration. These are future directions, **not claims of completed features**.
 

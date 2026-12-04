@@ -16,6 +16,7 @@ const colorUso = nombre => estilosUso.get(nombre) ?? '#64748b';
 
 async function leerArchivo(ruta) {
     const respuesta = await fetch(ruta);
+    if (respuesta.status === 404) throw new Error('El archivo no está incluido en esta instalación.');
     if (!respuesta.ok) throw new Error(ruta + ' (HTTP ' + respuesta.status + ')');
     return respuesta.arrayBuffer();
 }
@@ -118,7 +119,7 @@ export function iniciarCapaForestal(contexto) {
                 estadoControl.textContent = 'Cargando MFE_Madrid…';
                 carga = cargarCapaForestal(contexto, seleccion, grupo).then(capa => {
                     estadoControl.textContent = capa ? '' :
-                        'No se pudo cargar. Desactiva y vuelve a activar la capa para reintentar.';
+                        document.getElementById('estadoMFE').textContent;
                     if (!capa) carga = undefined;
                 });
             }
@@ -201,7 +202,7 @@ async function cargarCapaForestal({
         const auditoria = mfe?.auditoria;
         if (!auditoria?.zonas || !auditoria.shaForestal || !auditoria.shaCuadriculas ||
             !Object.values(auditoria.zonas).every(area => Number.isFinite(area) && area > 0)) {
-            throw new Error('Falta la auditoría de las capas en la configuración local.');
+            throw new Error('Falta la auditoría de las capas en la configuración.');
         }
         const [mfeAuditado, cuadriculasAuditadas] = await Promise.all([
             coincideHuella(contenido, auditoria.shaForestal),

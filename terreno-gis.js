@@ -12,6 +12,7 @@ const opacidadInicial = 0.72;
 
 async function descargar(url) {
     const respuesta = await fetch(url);
+    if (respuesta.status === 404) throw new Error('El archivo no está incluido en esta instalación.');
     if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
     return respuesta;
 }
@@ -104,8 +105,8 @@ export function iniciarTerreno({
         capa.estado.textContent = 'Cargando ráster…';
         try {
             const base = './datos/raster-web/' + capa.id;
-            const [metadatos, valores, imagen] = await Promise.all([
-                descargar(new URL(base + '.json', import.meta.url)).then(respuesta => respuesta.json()),
+            const metadatos = await (await descargar(new URL(base + '.json', import.meta.url))).json();
+            const [valores, imagen] = await Promise.all([
                 descargar(new URL(base + '.bin', import.meta.url)).then(respuesta => respuesta.arrayBuffer()),
                 cargarImagen(new URL(base + '.png', import.meta.url))
             ]);
@@ -124,9 +125,9 @@ export function iniciarTerreno({
             leyenda.append(capa.leyenda);
             capa.botonConsulta.disabled = typeof proj4 !== 'function';
             capa.estado.textContent = '';
-        } catch {
+        } catch (error) {
             capa.carga = undefined;
-            capa.estado.textContent = 'No se pudo cargar el ráster. Comprueba los derivados y vuelve a activar la capa.';
+            capa.estado.textContent = 'No se pudo cargar el ráster. ' + error.message;
         }
     }
 

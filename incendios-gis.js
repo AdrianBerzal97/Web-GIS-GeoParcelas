@@ -7,18 +7,14 @@ const incendios = [
     { id: 'avila', nombre: 'Urraca-Miguel (Ávila)', archivo: 'Incendio_Urraca_Miguel_Avila.geojson' }
 ];
 export const avisoDatumIncendios = 'Datum original sin validar (GCS_unknown). Visualización provisional en EPSG:4326. Las superposiciones tienen carácter exploratorio.';
+export const creditoIncendios = 'Fuente: © Unión Europea, Copernicus EFFIS (JRC), CC BY 4.0. Exportado a GeoJSON.';
 const estilo = { color: '#c2410c', fillColor: '#f97316', weight: 2, opacity: 0.9, fillOpacity: 0.22 };
 const estiloActivo = { ...estilo, color: '#9a3412', weight: 4, fillOpacity: 0.36 };
 
 export function iniciarPerimetrosIncendios({
     mapa, registrarCapaTematica, renderer, retirarRendererVacio, abrirFichaIncendio,
-    cerrarFichaIncendio, procesarHerramientaMapa, demostracion = false
+    cerrarFichaIncendio, procesarHerramientaMapa
 }) {
-    const grupoControl = demostracion ? 'Demostración' : 'Perímetros de incendios';
-    const aviso = demostracion ? 'Geometría sintética para probar la visualización y selección.' : avisoDatumIncendios;
-    const registros = demostracion ?
-        [{ id: 'demo', nombre: 'Perímetro ficticio', archivo: './demo/perimetro-ficticio.geojson' }] :
-        incendios.map(incendio => ({ ...incendio, nombre: 'Incendio ' + incendio.nombre, archivo: directorio + incendio.archivo }));
     let seleccionada;
     const capas = [];
     const leyenda = document.createElement('div');
@@ -29,7 +25,7 @@ export function iniciarPerimetrosIncendios({
     const nombres = document.createElement('span');
     const nota = document.createElement('small');
     nota.className = 'aviso-datum-gis';
-    nota.textContent = aviso;
+    nota.textContent = avisoDatumIncendios + ' ' + creditoIncendios;
     leyenda.append(muestra, nombres, nota);
     document.getElementById('contenidoLeyendaGIS').append(leyenda);
 
@@ -44,7 +40,7 @@ export function iniciarPerimetrosIncendios({
     function actualizarVisibilidad() {
         const activos = capas.filter(({ grupo, capa }) => capa && mapa.hasLayer(grupo));
         leyenda.hidden = !activos.length;
-        nombres.textContent = activos.map(({ nombre }) => nombre).join(', ');
+        nombres.textContent = 'Incendios · ' + activos.map(({ nombre }) => nombre).join(', ');
         for (const { id, grupo, capa } of capas) {
             mapa.getContainer().classList.toggle('incendio-' + id + '-visible', !!capa && mapa.hasLayer(grupo));
         }
@@ -54,7 +50,8 @@ export function iniciarPerimetrosIncendios({
         const { nombre, grupo, archivo } = registro;
         estado.textContent = 'Cargando perímetro…';
         try {
-            const respuesta = await fetch(new URL(archivo, import.meta.url));
+            const respuesta = await fetch(new URL(directorio + archivo, import.meta.url));
+            if (respuesta.status === 404) throw new Error('El archivo no está incluido en esta instalación');
             if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
             const datos = await respuesta.json();
             if (datos?.type !== 'FeatureCollection' || datos.crs ||
@@ -72,10 +69,10 @@ export function iniciarPerimetrosIncendios({
                     deseleccionar();
                     seleccionada = { grupo, poligono };
                     poligono.setStyle(estiloActivo).bringToFront();
-                    abrirFichaIncendio(feature, nombre, evento.latlng);
+                    abrirFichaIncendio(feature, 'Incendio ' + nombre, evento.latlng);
                 })
             }).addTo(grupo);
-            estado.textContent = aviso;
+            estado.textContent = avisoDatumIncendios;
             actualizarVisibilidad();
         } catch (error) {
             registro.carga = undefined;
@@ -84,11 +81,11 @@ export function iniciarPerimetrosIncendios({
         }
     }
 
-    for (const incendio of registros) {
+    for (const incendio of incendios) {
         const grupo = L.featureGroup();
         const registro = { ...incendio, grupo };
         capas.push(registro);
-        const estado = registrarCapaTematica(grupoControl, (demostracion ? '' : '🔥 ') + incendio.nombre, grupo);
+        const estado = registrarCapaTematica('Perímetros de incendios', '🔥 Incendio ' + incendio.nombre, grupo);
         grupo.on('add', () => {
             registro.carga ??= cargar(registro, estado);
             actualizarVisibilidad();

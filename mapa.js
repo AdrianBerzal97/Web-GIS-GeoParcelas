@@ -10,34 +10,25 @@ import { iniciarGeoportal } from './geoportal.js';
 import { iniciarCapaForestal } from './forestal-gis.js';
 import { iniciarSigpac, atributosSigpac } from './sigpac-gis.js';
 import { iniciarControlTematico } from './control-tematico-gis.js';
-import { iniciarPerimetrosIncendios, avisoDatumIncendios } from './incendios-gis.js';
+import { iniciarPerimetrosIncendios, avisoDatumIncendios, creditoIncendios } from './incendios-gis.js';
 import { iniciarTerreno } from './terreno-gis.js';
 import { iniciarVerticesParcelas } from './parcelas-gis.js';
-import { cargarConfiguracion } from './configuracion.js';
+import { configuracion } from './configuracion.js';
 
 // ==========================================
 // 1. COORDENADAS
 // ==========================================
 
-const configuracion = await cargarConfiguracion();
-const modoLocal = configuracion.modo === 'local';
 document.getElementById('modoGeoportal').textContent = configuracion.etiqueta;
 document.title = configuracion.titulo + ' | Geoportal GIS';
 document.getElementById('tituloGeoportal').textContent = configuracion.titulo;
-document.getElementById('tipoDatosGeoportal').textContent =
-    modoLocal ? 'Zonas de estudio' : 'Cuadrículas ficticias';
-document.getElementById('panelAnalisisForestalGIS').hidden = !modoLocal;
+document.getElementById('tipoDatosGeoportal').textContent = 'Zonas de estudio';
 
 // ==========================================
 // 2. CREAR MAPA
 // ==========================================
 
-const mapa = L.map('mapa', { doubleClickZoom: false });
-if (configuracion.vistaInicial) {
-    mapa.fitBounds(configuracion.vistaInicial, { padding: [20, 20] });
-} else {
-    mapa.setView(configuracion.centro, 9);
-}
+const mapa = L.map('mapa', { doubleClickZoom: false }).setView(configuracion.centro, 9);
 
 // Actualizar dimensiones del mapa
 setTimeout(function () {
@@ -66,7 +57,7 @@ const mapasBase = {
     [nombresMapasBase[0]]: mapaTopografico,
     [nombresMapasBase[1]]: mapaSatelite
 };
-if (!modoLocal && satelite) mapasBase['Sin mapa base'] = L.layerGroup();
+if (satelite) mapasBase['Sin mapa base'] = L.layerGroup();
 
 const selectorCapasGIS = L.control.layers(
     mapasBase,
@@ -145,11 +136,11 @@ function cerrarFichaSigpac() {
 }
 
 function abrirFichaIncendio(feature, nombre, punto) {
-    abrirFichaEntidad({ feature, nombre, fuente: modoLocal ? 'incendio' : 'demo-tematica' }, punto);
+    abrirFichaEntidad({ feature, nombre, fuente: 'incendio' }, punto);
 }
 
 function cerrarFichaIncendio() {
-    if (!fichaEntidad.hidden && ['incendio', 'demo-tematica'].includes(fichaEntidad.dataset.fuente)) cerrarFichaEntidad();
+    if (!fichaEntidad.hidden && fichaEntidad.dataset.fuente === 'incendio') cerrarFichaEntidad();
 }
 
 function limpiarAvisoConsultaRaster() {
@@ -170,7 +161,7 @@ function abrirFichaEntidad({ feature, area, perimetro, nombre, celdaRaster, fuen
     if (fuente !== 'estudio') geoportal.deseleccionarEntidad();
     if (fuente !== 'mfe') seleccionForestal.deseleccionar();
     if (fuente !== 'sigpac') seleccionSigpac.deseleccionar();
-    if (fuente !== 'incendio' && fuente !== 'demo-tematica') seleccionIncendios.deseleccionar();
+    if (fuente !== 'incendio') seleccionIncendios.deseleccionar();
     if (fuente !== 'raster') terrenoGIS.deseleccionar();
     controlTematico.cerrar();
     cancelarClicsFondo();
@@ -188,7 +179,7 @@ function abrirFichaEntidad({ feature, area, perimetro, nombre, celdaRaster, fuen
     fichaEntidad.querySelector('#camposFichaRaster').hidden = fuente !== 'raster';
     const avisoDatum = fichaEntidad.querySelector('#avisoDatumFichaGIS');
     avisoDatum.hidden = fuente !== 'incendio';
-    avisoDatum.textContent = avisoDatumIncendios;
+    avisoDatum.textContent = avisoDatumIncendios + ' ' + creditoIncendios;
     const porcentaje = atributos.PORC_ARB;
     const areaRecortada = atributos.area_interseccion_m2;
     const fcc = atributos.FCCARB;
@@ -230,7 +221,7 @@ function abrirFichaEntidad({ feature, area, perimetro, nombre, celdaRaster, fuen
     propiedades.replaceChildren(resumen);
     const { atributos_estudio_sin_validar: pendientes, ...originales } = atributos;
     propiedades.hidden = !Object.keys(originales).length && !pendientes;
-    propiedades.open = fuente === 'estudio' || fuente === 'demo-tematica';
+    propiedades.open = fuente === 'estudio';
     const pintarAtributos = datos => {
         const lista = document.createElement('dl');
         lista.className = 'ficha-entidad-datos';
@@ -2010,7 +2001,7 @@ const controlTematico = iniciarControlTematico(mapa, () => {
     selectorCapasGIS.collapse();
     cerrarDesplegableMapa('sistemasCoordenadasGIS');
     cerrarDesplegableMapa('contenidoLeyendaGIS');
-});
+}, configuracion.categoriasPendientes);
 const controlCapasMapa = selectorCapasGIS.getContainer();
 const iconoCapasMapa = controlCapasMapa.querySelector('.leaflet-control-layers-toggle');
 iconoCapasMapa.title = 'Capas';
@@ -2173,16 +2164,15 @@ function retirarRendererVacio() {
 }
 
 const capasTematicas = { mapa, registrarCapaTematica: controlTematico.registrar, renderer, retirarRendererVacio, procesarHerramientaMapa };
-const sinSeleccion = { deseleccionar: () => false };
-const seleccionForestal = modoLocal ? iniciarCapaForestal({
+const { seleccion: seleccionForestal } = iniciarCapaForestal({
     ...capasTematicas, abrirFichaForestal, cerrarFichaForestal, formatearNumeroGIS, mfe: configuracion.mfe,
     archivoCuadriculas: configuracion.proyectos.find(proyecto => proyecto.id === 'simpast').archivo
-}).seleccion : sinSeleccion;
-const seleccionSigpac = modoLocal ? iniciarSigpac({ ...capasTematicas, abrirFichaSigpac, cerrarFichaSigpac }) : sinSeleccion;
-const seleccionIncendios = iniciarPerimetrosIncendios({
-    ...capasTematicas, abrirFichaIncendio, cerrarFichaIncendio, demostracion: !modoLocal
 });
-const terrenoGIS = modoLocal ? iniciarTerreno({
+const seleccionSigpac = iniciarSigpac({ ...capasTematicas, abrirFichaSigpac, cerrarFichaSigpac });
+const seleccionIncendios = iniciarPerimetrosIncendios({
+    ...capasTematicas, abrirFichaIncendio, cerrarFichaIncendio
+});
+const terrenoGIS = iniciarTerreno({
     mapa, registrarCapaTematica: controlTematico.registrar, abrirFichaRaster, cerrarFichaRaster,
     limpiarAvisoConsulta: limpiarAvisoConsultaRaster,
     prepararConsulta(nombre) {
@@ -2190,7 +2180,7 @@ const terrenoGIS = modoLocal ? iniciarTerreno({
         document.getElementById('estadoConsultaRasterGIS').textContent = 'Pulsa el mapa para consultar ' + nombre + '.';
         mapa.getContainer().focus({ preventScroll: true });
     }
-}) : { ...sinSeleccion, consultar: () => false };
+});
 
 mapa.on('layeradd layerremove', ({ layer }) => {
     const indice = geoportal.gruposProyecto.indexOf(layer);

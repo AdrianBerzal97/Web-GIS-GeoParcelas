@@ -1,0 +1,172 @@
+{
+  "type": "FeatureCollection",
+  "name": "GeoParcelas Estudios - cuadrículas de estudio",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "Cuadricula_Tielmes",
+      "properties": {
+        "nombre_zona": "Tielmes",
+        "tipo": "Cuadrícula de estudio",
+        "fuente": "Cuadricula_Tielmes.shp",
+        "sistema_origen": "EPSG:25830",
+        "id": "Tielmes",
+        "lat": "40.22",
+        "lon": "-3.32",
+        "area": 23.53,
+        "PA": 0.01504,
+        "PR": 9.55126,
+        "PS": 0.24493,
+        "suma_pasto": 9.81123,
+        "F__PA": 0.0639184020399,
+        "F__PR": 40.591840204,
+        "F__PS": 1.04092647684,
+        "F__pasto": 41.6966850829,
+        "Shape_Leng": 19608.136655,
+        "Shape_Area": 23.6103719375,
+        "ID_ARB": 0,
+        "AREA_HA": 2362.88071051,
+        "ARB_HA": 208.044525519,
+        "PORC_ARB": 8.80469862883
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -3.306885782,
+              40.251016487
+            ],
+            [
+              -3.306877019,
+              40.201016572
+            ],
+            [
+              -3.356881402,
+              40.201011423
+            ],
+            [
+              -3.356890172,
+              40.251011333
+            ],
+            [
+              -3.306885782,
+              40.251016487
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "Cuadricula_Colmenar_Viejo",
+      "properties": {
+        "nombre_zona": "Colmenar Viejo",
+        "tipo": "Cuadrícula de estudio",
+        "fuente": "Cuadricula_Colmenar_Viejo.shp",
+        "sistema_origen": "EPSG:25830",
+        "id": "Colmenar Viejo",
+        "lat": "40.62",
+        "lon": "-3.77",
+        "area": 2347.46,
+        "PA": 1.3971,
+        "PR": 2.31283,
+        "PS": 13.05727,
+        "suma_pasto": 16.7672,
+        "F__PA": 5.93752656184,
+        "F__PR": 9.82928176796,
+        "F__PS": 55.4920101997,
+        "F__pasto": 71.2588185295,
+        "Shape_Leng": 19559.5052445,
+        "Shape_Area": 23474600.8435,
+        "ID_ARB": 0,
+        "AREA_HA": 2349.09373496,
+        "SUM_ARB_HA": 133.770923761,
+        "ARB_HA": 133.770923761,
+        "PORC_ARB": 5.69457581749
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -3.745,
+              40.645000001
+            ],
+            [
+              -3.745,
+              40.595000001
+            ],
+            [
+              -3.795,
+              40.595000001
+            ],
+            [
+              -3.795,
+              40.645000001
+            ],
+            [
+              -3.745,
+              40.645000001
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "Cuadricula_Pinuecar",
+      "properties": {
+        "nombre_zona": "Piñuecar",
+        "tipo": "Cuadrícula de estudio",
+        "fuente": "Cuadricula_Pinuecar.shp",
+        "sistema_origen": "EPSG:25830",
+        "id": "Piñuecar",
+        "lat": "41.02",
+        "lon": "-3.62",
+        "area": 23.53,
+        "PA": 2.89752,
+        "PR": 3.17604,
+        "PS": 10.17436,
+        "suma_pasto": 16.24792,
+        "F__PA": 12.3141521462,
+        "F__PR": 13.4978325542,
+        "F__PS": 43.2399490013,
+        "F__pasto": 69.0519337017,
+        "Shape_Leng": 19509.250297,
+        "Shape_Area": 23334753.7427,
+        "ID_ARB": 0,
+        "AREA_HA": 2335.18697871,
+        "ARB_HA": 305.518939578,
+        "PORC_ARB": 13.0832752308
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -3.594999999,
+              41.045000001
+            ],
+            [
+              -3.595,
+              40.995000001
+            ],
+            [
+              -3.645,
+              40.995000001
+            ],
+            [
+              -3.645,
+              41.045000001
+            ],
+            [
+              -3.594999999,
+              41.045000001
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

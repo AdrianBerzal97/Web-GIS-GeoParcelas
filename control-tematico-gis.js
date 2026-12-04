@@ -1,4 +1,4 @@
-export function iniciarControlTematico(mapa, alAbrir) {
+export function iniciarControlTematico(mapa, alAbrir, categoriasPendientes = []) {
     const control = L.control({ position: 'topright' });
     const contenedor = L.DomUtil.create('div', 'leaflet-bar control-tematico-gis');
     const boton = document.createElement('button');
@@ -24,7 +24,10 @@ export function iniciarControlTematico(mapa, alAbrir) {
     cierre.textContent = '×';
     cierre.setAttribute('aria-label', 'Cerrar capas temáticas');
     cabecera.append(titulo, cierre);
-    panel.append(cabecera);
+    const nota = document.createElement('p');
+    nota.className = 'aviso';
+    nota.textContent = 'Las capas se cargan al activarlas. Las capas pendientes de redistribución requieren sus archivos autorizados.';
+    panel.append(cabecera, nota);
     contenedor.append(boton, panel);
 
     function cerrar(devolverFoco = false) {
@@ -76,7 +79,14 @@ export function iniciarControlTematico(mapa, alAbrir) {
         const estado = document.createElement('small');
         estado.className = 'estado-capa-tematica';
         estado.setAttribute('role', 'status');
-        etiqueta.append(casilla, texto, estado);
+        etiqueta.append(casilla, texto);
+        if (categoriasPendientes.includes(categoria)) {
+            const notaCapa = document.createElement('small');
+            notaCapa.className = 'estado-capa-tematica';
+            notaCapa.textContent = 'Archivo no incluido en la publicación.';
+            etiqueta.append(notaCapa);
+        }
+        etiqueta.append(estado);
         grupos.get(categoria).append(etiqueta);
         if (ajustes) grupos.get(categoria).append(ajustes);
         const sincronizar = () => {
