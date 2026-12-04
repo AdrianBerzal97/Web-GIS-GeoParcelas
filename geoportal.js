@@ -255,8 +255,12 @@ export function iniciarGeoportal(contexto) {
                 'Cargando zonas de ' + proyecto.nombre + '…')).join(' ');
     }
 
+    function registrarErrorProyecto(proyecto, error) {
+        proyecto.error = 'No se pudieron cargar las zonas de ' + proyecto.nombre + ' (' + proyecto.archivo + '). ' + error.message;
+    }
+
     async function cargarZonasProyecto(proyecto) {
-        const { archivo, grupo, cantidad, id, nombre } = proyecto;
+        const { archivo, grupo, cantidad } = proyecto;
         try {
             const respuesta = await fetch(archivo);
             if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
@@ -264,7 +268,17 @@ export function iniciarGeoportal(contexto) {
             if (datos?.type !== 'FeatureCollection' || datos.features?.length !== cantidad) {
                 throw new Error('Se esperaba una colección con ' + cantidad + ' cuadrículas.');
             }
-            const registros = prepararParcelas(datos, archivo, grupo, proyecto);
+            return prepararParcelas(datos, archivo, grupo, proyecto);
+        } catch (error) {
+            registrarErrorProyecto(proyecto, error);
+            mostrarEstadoProyectos();
+        }
+    }
+
+    function incorporarZonasProyecto(proyecto, registros) {
+        if (!registros) return;
+        const { grupo, cantidad, id, nombre } = proyecto;
+        try {
             const claves = registros.map(({ feature }) => referencia(feature.properties?.id ?? feature.id));
             if (claves.some(clave => !clave) || new Set(claves).size !== cantidad ||
                 registros.some(({ feature }) => !feature.properties?.nombre_zona) ||
@@ -275,7 +289,7 @@ export function iniciarGeoportal(contexto) {
             incorporarGrupo(grupo, registros, id, nombreCapa, nombreCapa, true);
             proyecto.cargado = true;
         } catch (error) {
-            proyecto.error = 'No se pudieron cargar las zonas de ' + nombre + ' (' + archivo + '). ' + error.message;
+            registrarErrorProyecto(proyecto, error);
         }
         mostrarEstadoProyectos();
     }
@@ -283,7 +297,11 @@ export function iniciarGeoportal(contexto) {
     function cargarProyecto() {
         if (!cargaProyectos) {
             mostrarEstadoProyectos();
-            cargaProyectos = Promise.all(proyectos.map(cargarZonasProyecto)).then(() => {
+            const descargas = proyectos.map(cargarZonasProyecto);
+            cargaProyectos = (async () => {
+                for (const [indice, proyecto] of proyectos.entries()) {
+                    incorporarZonasProyecto(proyecto, await descargas[indice]);
+                }
                 const limites = L.latLngBounds([]);
                 for (const { grupo, cargado } of proyectos) {
                     if (cargado && mapa.hasLayer(grupo)) limites.extend(grupo.getBounds());
@@ -291,7 +309,7 @@ export function iniciarGeoportal(contexto) {
                 if (limites.isValid() && !seleccionada) {
                     mapa.fitBounds(limites, { padding: [30, 30], maxZoom: 19 });
                 }
-            });
+            })();
         }
         return cargaProyectos;
     }

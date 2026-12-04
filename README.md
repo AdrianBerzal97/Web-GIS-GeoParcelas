@@ -50,7 +50,16 @@ The thematic layer control includes these modules:
 - **Wildfire perimeters:** supports Cipérez, Urraca-Miguel and Jarilla vector overlays with independent visibility and attribute queries.
 - **Terrain:** georeferenced raster-derived visual layers and cell-value inspection, supported by preprocessing with GDAL and NumPy.
 
-**Files pending publication:** MFE_Madrid and SIGPAC clips (Salamanca, Ávila and Cáceres), the EFFIS perimeters for Cipérez, Urraca-Miguel and Jarilla, and slope and aspect derivatives for the three wildfire study areas. The thematic control indicates missing files. The exact vector editions and lineage, and the elevation model source and reuse rights, still need verification.
+| Local layer | Format, size and publication status |
+| --- | --- |
+| MFE_Madrid | CRS84 GeoJSON, 511 fragments (5.7 MB), loaded on demand. The `ORIGEN` field identifies MFE25. MITECO documents its Madrid MFE25/IFN4 edition (31 December 2013) and requires attribution. The clip has yet to be linked to that edition. |
+| SIGPAC Salamanca, Ávila and Cáceres | GeoJSON, 1,288, 402 and 11,254 parcels (6.6, 1.3 and 29.5 MB), respectively. A Web Worker processes them. The campaign year and provenance remain unverified for each province. If released, spatially scoped loading would reduce transfers while retaining geometries and attributes. |
+| Cipérez, Urraca-Miguel and Jarilla perimeters | Three GeoJSON files ready for on-demand loading (272 kB combined). EFFIS identifiers are 278498, 278753 and 279768. Official records match on identifier, municipality, start date and reported area, and the boundaries agree within export precision. EU-owned content is reusable under CC BY 4.0. The perimeter files remain outside the public release. |
+| Slope and aspect | Six GeoTIFFs and their local web derivatives. The source elevation model and edition are unidentified, and the meaning of the class codes remains unverified. |
+
+The six original rasters contain one Byte band in EPSG:25830 with 5 × 5 m cells and NoData set to 255. Slope codes are 1, 3, 5 and 7 in Cipérez and 1, 3, 5, 7, 9 and 10 in Urraca-Miguel and Jarilla. Aspect codes are 2, 3, 4, 5, 6, 8 and 10 across all three areas. The stored codes have no documented mapping to degrees, percentages or compass directions.
+
+The preprocessing script uses nearest-neighbour resampling to reproject the display to EPSG:3857 and generate PNGs with transparent NoData. For cell queries, the viewer transforms the point to EPSG:25830 and reads the value from the original grid's binary copy using the JSON georeferencing. The 18 web files total 7.4 MB and load per layer.
 
 ## Technology stack
 
@@ -133,7 +142,8 @@ Distances and areas calculated in the viewer are **approximate** and are not a s
 - **Source of the wildfire perimeters pending publication:** © European Union, Copernicus EFFIS (JRC), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Files exported to GeoJSON. [EFFIS data license](https://forest-fire.emergency.copernicus.eu/about-effis/data-license).
 - **Catalogues for pending layers:** [MFE Madrid (MITECO)](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/mfe_madrid.html) and [SIGPAC parcels](https://datos.gob.es/es/catalogo/e0dat0002-recintos-del-sistema-de-informacion-geografica-de-parcelas-agricolas-sigpac-espana).
 
-Publication review kept the EFFIS perimeter files out of the repository. A general software license remains undecided. Public source access allows inspection and does not by itself grant broad reuse rights.
+EFFIS documents a satellite-derived estimate. The match with the service does not recover the datum of the original export. [EFFIS Rapid Damage Assessment](https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/rapid-damage-assessment).
+ A general software license remains undecided. Public source access allows inspection and does not by itself grant broad reuse rights.
 
 ## Project status and future work
 
