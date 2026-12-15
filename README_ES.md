@@ -198,3 +198,27 @@ Para revisar los resultados, abre el visor por HTTP o HTTPS, compara los dos fon
 **GeoParcelas Estudios** · Proyecto de desarrollo Web GIS aplicado a información territorial y análisis geoespacial.
 
 [**Probar el visor**](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/) · [**Repositorio**](https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas)
+
+## Importar las seis zonas en PostGIS local (Windows)
+
+En cada equipo necesitas Python 3.10 o posterior, PostgreSQL en localhost, puerto 5432, y PostGIS activo en Geoparcelas_Estudios. La tabla public.zonas_estudio debe existir con id autogenerado, nombre y proyecto de texto y geom geometry(MultiPolygon,4326). Cada ordenador tiene su propia base local.
+
+1. Abre PowerShell en la raíz de tu copia del repositorio. Usa su ruta real en cada PC. Instala el controlador una vez por entorno y ensaya la lectura.
+
+~~~powershell
+python -m pip install "psycopg[binary]>=3.1,<4"
+python .\database\importar.py
+~~~
+
+2. Comprueba los seis nombres. El ensayo solo lee los archivos y revisa estructura, anillos y rangos. En pgAdmin puedes revisar primero las filas existentes con SELECT id, nombre, proyecto, ST_SRID(geom) FROM public.zonas_estudio; Si hay variantes de escritura, revísalas antes de importar. La clave es la pareja exacta (nombre, proyecto).
+3. Para escribir, ejecuta en PowerShell el siguiente comando. Escribe la contraseña de postgres cuando la terminal la pida y pulsa Intro. Se oculta al escribir y el script no la guarda.
+
+~~~powershell
+python .\database\importar.py --importar
+~~~
+
+4. Abre [comprobar.sql](database/comprobar.sql) en la herramienta de consultas de pgAdmin en esa base. Ejecuta cada SELECT con su bloque completo por separado. Espera seis filas, cantidad 1, total 6 y correcta verdadera en la primera consulta. La segunda muestra SRID 4326, diagnóstico y hectáreas. Una segunda importación correcta debe añadir cero filas.
+
+El campo nombre_zona conserva la grafía original (Piñuecar). El proyecto se deduce del grupo del visor, SIMPAST para cuadriculas_estudio.geojson e Incendios para cuadriculas_estudio_incendio.geojson. Los campos sistema_origen y crs_origen describen EPSG:25830 en origen. Los GeoJSON sin CRS explícito contienen longitud y latitud interpretadas como EPSG:4326. ST_SetSRID etiqueta esas coordenadas y ST_Multi convierte Polygon en MultiPolygon.
+
+La transacción bloquea brevemente otras escrituras, valida el lote temporal e inserta solo claves ausentes. Si una clave está duplicada o su geometría no es válida o equivalente, se revierte el lote. ST_Transform proyecta a EPSG:25830, ST_Area calcula m² y dividir entre 10 000 da hectáreas. Se ignoran las superficies originales sin validar.
