@@ -1,0 +1,47 @@
+"""Servidor local limitado a los recursos web permitidos explícitamente."""
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+RAIZ = Path(__file__).resolve().parent
+# Solo entradas literales ya aprobadas para el visor. No recorrer directorios.
+PUBLICOS = {
+    linea[2:] for linea in (RAIZ / ".gitignore").read_text(encoding="utf-8").splitlines()
+    if linea.startswith("!/") and "*" not in linea and (
+        ("/" not in linea[2:] and linea.endswith((".js", ".css", ".html"))) or
+        (linea.startswith(("!/datos/", "!/Exportacion_GeoParcelas/")) and
+         linea.endswith((".geojson", ".json", ".png", ".bin", ".geojson.gz"))))
+}
+
+
+class Servidor(ThreadingHTTPServer):
+    request_queue_size = 64
+
+
+class Visor(SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    def send_head(self):
+        try:
+            ruta = unquote(urlsplit(self.path).path, errors="strict")
+            nombre = "index.html" if ruta == "/" else ruta[1:]
+            archivo = RAIZ / nombre
+            if (not ruta.startswith("/") or nombre not in PUBLICOS or
+                    archivo.resolve(strict=True) != archivo or not archivo.is_file()):
+                raise ValueError()
+        except (ValueError, OSError):
+            self.send_error(404)
+            return None
+        self.archivo = archivo
+        return super().send_head()
+
+    def translate_path(self, path):
+        return str(self.archivo)
+
+    def list_directory(self, path):
+        self.send_error(404)
+        return None
+
+
+if __name__ == "__main__":
+    with Servidor(("127.0.0.1", 8010), Visor) as servidor:
+        servidor.serve_forever()

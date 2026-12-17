@@ -9,6 +9,8 @@
 !/index.html
 !/geoportal.css
 !/mapa.js
+!/sodes-gis.js
+!/servidor_local.py
 !/configuracion.js
 !/geoportal.js
 !/busqueda-gis.js
@@ -25,6 +27,9 @@
 !/generar-raster-terreno.py
 !/datos/
 /datos/*
+!/datos/sodes/
+/datos/sodes/*
+!/datos/sodes/perfiles.geojson
 !/datos/cuadriculas_estudio.geojson
 !/datos/cuadriculas_estudio_incendio.geojson
 !/datos/MFE_Madrid_zonas_estudio.geojson
@@ -87,6 +92,8 @@
 !/database/sodes_access.py
 !/database/SODES.md
 !/database/test_sodes.py
+!/database/exportar_sodes.py
+!/database/test_exportar_sodes.py
 
 # Copias locales, bases Access y bloqueos.
 /Calicatas/

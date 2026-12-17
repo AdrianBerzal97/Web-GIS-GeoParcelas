@@ -27,7 +27,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-start "GeoParcelas Estudios - Servidor local" python -m http.server 8010 --bind 127.0.0.1
+start "GeoParcelas Estudios - Servidor local" python servidor_local.py
 powershell -NoProfile -Command "for ($attempt=0; $attempt -lt 20; $attempt++) { try { $null=Invoke-WebRequest -UseBasicParsing -Uri $env:GEOPARCELAS_URL -TimeoutSec 1; exit 0 } catch { Start-Sleep -Milliseconds 250 } }; exit 1"
 if errorlevel 1 (
     echo No se pudo iniciar el servidor local.

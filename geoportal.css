@@ -2,6 +2,42 @@
     container-type: size;
 }
 
+/* Calicatas SODES */
+.sodes-marca { display:grid; place-items:center; }
+.sodes-marca span, .sodes-leyenda::before, .sodes-control span::before {
+    content:""; display:inline-block; box-sizing:border-box; width:15px; height:15px;
+    background:#bc511d; border:2px solid white; box-shadow:0 0 0 1.5px #663019,0 2px 4px #0005;
+    border-radius:50% 50% 50% 3px; transform:rotate(-45deg);
+}
+.sodes-leyenda::before, .sodes-control span::before { width:11px; height:11px; margin:0 7px 0 3px; }
+.sodes-marca.sodes-activo span {
+    width:23px; height:23px; background:#12604d; box-shadow:0 0 0 3px #f7bd4c,0 2px 8px #0008;
+}
+.sodes-ajustes small { display:block; line-height:1.45; margin:5px 0; }
+.sodes-ajustes button, .sodes-abrir {
+    display:block; margin-top:6px; border:0; border-radius:5px; background:#175941;
+    color:white; padding:8px 12px; cursor:pointer; font:inherit;
+}
+#camposFichaSodes { padding:10px 12px; line-height:1.45; overflow-wrap:anywhere; }
+#fichaEntidad[data-fuente="sodes"] .ficha-entidad-cabecera { position:sticky; top:0; z-index:1; }
+@container (max-width: 800px) {
+    #mapa .paneles-mapa-gis > #fichaEntidad[data-fuente="sodes"] {
+        align-self:end; max-height:50%; width:calc(100% - var(--margen-derecho-gis) - 12px);
+    }
+    #camposFichaSodes .ficha-entidad-datos { padding:0; }
+    #camposFichaSodes .ficha-entidad-datos > div { display:flex; flex-wrap:wrap; gap:4px; justify-content:space-between; }
+    .sodes-popup .leaflet-popup-content { margin:8px 26px 8px 10px; }
+    .sodes-popup .sodes-abrir { padding:4px 8px; margin-top:3px; }
+}
+#camposFichaSodes h4 { margin:10px 0 5px; font-size:14px; }
+#camposFichaSodes summary { cursor:pointer; padding:8px 0; font-weight:600; }
+#camposFichaSodes .sodes-origen { color:#785125; font-weight:600; margin-top:6px; }
+#camposFichaSodes .sodes-pendiente, #camposFichaSodes .sodes-aviso {
+    padding:9px 10px; border-left:3px solid #347a62; background:#ecf6f1; margin:9px 0;
+}
+#camposFichaSodes .sodes-aviso { border-color:#bb6d17; background:#fff5df; }
+#camposFichaSodes button { width:100%; min-height:38px; }
+
 .herramientas-geoportal {
     margin-top: 20px;
 }

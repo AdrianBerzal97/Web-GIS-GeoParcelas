@@ -6,7 +6,7 @@
 
 [**Launch the live web application**](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/) · [**Explore the source code**](https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas)
 
-> **Current public release:** the viewer loads six research grids shared with their author’s permission and provides 16 thematic layers loaded on demand.
+> **Current public release:** six research grids, the 16 original thematic layers and the SODES point layer, loaded on demand.
 
 ## Project overview
 
@@ -145,10 +145,10 @@ A custom application server or database is **not required** for the viewer.
 ```bash
 git clone https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas.git
 cd Web-GIS-GeoParcelas
-python -m http.server 8010 --bind 127.0.0.1
+python servidor_local.py
 ```
 
-Open **http://127.0.0.1:8010/**. Alternatively, open the repository in VS Code and select **Open with Live Server** on `index.html`. On Windows, `Iniciar_GeoParcelas_Estudios.bat` is provided as a convenience launcher.
+Open **http://127.0.0.1:8010/** or use `Iniciar_GeoParcelas_Estudios.bat` on Windows. The launcher serves only explicitly listed web resources. Never serve a project root containing private data with a general-purpose file server.
 
 Do not open `index.html` through a `file://` URL: this application loads JavaScript modules and GeoJSON through HTTP requests. Basemaps and some search functions require an Internet connection. Browser geolocation requires permission and a secure context such as HTTPS or `localhost`.
 
@@ -156,7 +156,7 @@ Do not open `index.html` through a `file://` URL: this application loads JavaScr
 
 The interface can import GeoJSON `Polygon` and `MultiPolygon` features through the territorial data panel. Additional project sources and thematic datasets can be configured through the modules and expected relative file paths.
 
-Live Server and GitHub Pages use the same configuration. To add your own data, check the relative paths in `configuracion.js` and the thematic modules. MFE uses `datos/MFE_Madrid_zonas_estudio.geojson`, SIGPAC uses the province files listed in `sigpac-gis.js`, and terrain uses `datos/raster-web/`. Verify provenance, licensing, format and coordinate reference systems before redistribution.
+The local server and GitHub Pages use the same configuration. To add your own data, check the relative paths in `configuracion.js` and the thematic modules. MFE uses `datos/MFE_Madrid_zonas_estudio.geojson`, SIGPAC uses the province files listed in `sigpac-gis.js`, and terrain uses `datos/raster-web/`. Verify provenance, licensing, format and coordinate reference systems before redistribution.
 
 ## Coordinate reference systems and accuracy
 
@@ -256,6 +256,8 @@ python .\database\importar_estudios.py todo --comprobar --teselas
 
 Each import prompts privately, inserts missing keys in batches and rolls back that stage on disagreement. [Checks](database/03_comprobar.sql) cover 6 grids, 807 MFE fragments, 12,944 SIGPAC parcels (1,288 Salamanca, 402 Ávila, 11,254 Cáceres), 3 EFFIS perimeters and 6 terrain files with [132 tiles](database/04_comprobar_teselas.sql). SIGPAC uses seven administrative and parcel codes for this snapshot. Campaigns and source area units remain unconfirmed. For Cáceres id 15496 the first component has only two distinct points. geom_original retains the complete geometry and geom uses the unchanged second component. EFFIS study names differ from source communes. GCS_unknown remains unresolved and EPSG:4326 provisional. The six single-band EPSG:25830 grids have 5 m cells, uint8 codes and NoData 255. No slope or aspect conversion is assumed. The nine compressed provisional intersections and web rasters remain derived products outside the database. Technical checks cannot validate the source science.
 
-## Private SODES soil profiles
+## SODES soil profiles
 
-The [Windows workflow](database/SODES.md) audits local Access and spreadsheet copies in read-only mode and checks profile keys, related horizons and coordinate consistency. Run `python database/sodes.py` for an offline rehearsal. The optional [PostGIS schema](database/sodes.sql) is isolated from public layers. Keep Calicatas outside any served directory. No source database, profile data, coordinates, images or private reports are distributed with this code. Publication requires explicit record and field approval.
+Open **Capas temáticas → CALICATAS — PERFILES SODES** to frame the 50 points or select **Calicatas SODES** in the search bar and enter a code or locality. The layer starts off. A selection shows a popup, location and publication status. The warning for the 21 points east of the usual zone 30 boundary is derived from longitude. The original zone remains unchanged.
+
+The [public GeoJSON](datos/sodes/perfiles.geojson) contains only code, locality, layer name and validated EPSG:4326 Point geometry in longitude, latitude order. The first release uses the verified import batch. GitHub Pages never accesses PostgreSQL. [The workflow](database/SODES.md) covers local auditing, read-only re-export and future approval. Run `python database/exportar_sodes.py` to validate the file offline or append `--exportar` to reproduce it from local PostGIS with an interactive password. The original files, reports, scientific records and attachments stay private.

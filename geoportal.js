@@ -167,7 +167,7 @@ export function iniciarGeoportal(contexto) {
         ));
     }
 
-    iniciarBusqueda({ mapa, buscarParcela, mostrarEntidad });
+    iniciarBusqueda({ mapa, buscarParcela, mostrarEntidad, buscarSodes: contexto.buscarSodes });
 
     function prepararParcelas(datos, archivo, grupo, proyecto = null) {
         const features = datos?.type === 'FeatureCollection' ? datos.features :

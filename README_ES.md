@@ -6,7 +6,7 @@
 
 [**Abrir aplicación web**](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/) · [**Explorar el código**](https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas)
 
-> **Estado de la publicación:** el visor carga seis cuadrículas de investigación autorizadas por su autor y 16 capas temáticas, que se descargan al activarlas.
+> **Estado de la publicación:** seis cuadrículas, las 16 capas temáticas originales y la capa de puntos SODES, disponibles bajo demanda.
 
 ## Visión general
 
@@ -145,10 +145,10 @@ No se requiere un servidor de aplicaciones ni una base de datos para ejecutar el
 ```bash
 git clone https://github.com/AdrianBerzal97/Web-GIS-GeoParcelas.git
 cd Web-GIS-GeoParcelas
-python -m http.server 8010 --bind 127.0.0.1
+python servidor_local.py
 ```
 
-Después abre **http://127.0.0.1:8010/**. También puedes abrir la carpeta en VS Code y usar **Open with Live Server** sobre `index.html`. En Windows está disponible `Iniciar_GeoParcelas_Estudios.bat`.
+Abre **http://127.0.0.1:8010/** o utiliza `Iniciar_GeoParcelas_Estudios.bat` en Windows. El servidor solo entrega recursos web permitidos de forma expresa. No sirvas la carpeta del proyecto con un servidor de archivos general si contiene datos privados.
 
 No abras `index.html` mediante una URL `file://`: el proyecto utiliza módulos JavaScript y carga recursos mediante peticiones HTTP. Los mapas base y algunos servicios de búsqueda requieren Internet. El GPS del navegador necesita autorización y un origen seguro, como HTTPS o `localhost`.
 
@@ -156,7 +156,7 @@ No abras `index.html` mediante una URL `file://`: el proyecto utiliza módulos J
 
 El visor admite importación de GeoJSON `Polygon` y `MultiPolygon` desde el panel de datos territoriales. Para integrar fuentes temáticas y grupos de estudio mediante configuración, consulta los módulos del repositorio y las rutas de archivos que esperan.
 
-La misma configuración se utiliza en Live Server y en GitHub Pages. Para trabajar con archivos propios, revisa las rutas relativas de `configuracion.js` y de los módulos temáticos. MFE usa `datos/MFE_Madrid_zonas_estudio.geojson`, SIGPAC usa los archivos provinciales indicados en `sigpac-gis.js` y el terreno usa `datos/raster-web/`. Verifica procedencia, licencia, formato y sistema de coordenadas antes de redistribuirlos.
+La misma configuración se utiliza en el servidor local y en GitHub Pages. Para trabajar con archivos propios, revisa las rutas relativas de `configuracion.js` y de los módulos temáticos. MFE usa `datos/MFE_Madrid_zonas_estudio.geojson`, SIGPAC usa los archivos provinciales indicados en `sigpac-gis.js` y el terreno usa `datos/raster-web/`. Verifica procedencia, licencia, formato y sistema de coordenadas antes de redistribuirlos.
 
 ## Sistemas de coordenadas y precisión
 
@@ -251,6 +251,8 @@ En pgAdmin usa [01_tablas.sql](database/01_tablas.sql) y, si vas a incorporar p�
 
 El recinto de Cáceres id 15496 conserva el original en geom_original y usa solo la segunda parte válida en geom. Las campañas SIGPAC y las unidades de superficie de origen siguen sin confirmar. EFFIS conserva GCS_unknown y EPSG:4326 provisional. Las seis capas de 5 m en EPSG:25830 contienen códigos uint8 con NoData 255 sin equivalencia documentada en grados, porcentajes o rumbos. Las nueve intersecciones provisionales y los rásteres web siguen como derivados externos. La verificación técnica no valida las interpretaciones científicas.
 
-## Perfiles de suelo SODES en local
+## Calicatas — Perfiles SODES
 
-La [guía para Windows](database/SODES.md) describe la auditoría de solo lectura de Access y Excel, el enlace entre perfiles y horizontes y la validación de coordenadas. Ejecuta `python database/sodes.py` para ensayar sin conexión. El [esquema PostGIS opcional](database/sodes.sql) está separado de las capas públicas. Mantén Calicatas fuera de cualquier directorio servido por web. Las fuentes, posiciones, fichas, imágenes e informes privados quedan fuera de GitHub. La publicación exige aprobación explícita por registro y campo.
+Abre **Capas temáticas → CALICATAS — PERFILES SODES** para encuadrar los 50 puntos o elige **Calicatas SODES** en el buscador y escribe un código o localidad. La capa empieza desactivada. Al seleccionar un perfil se muestran su ventana emergente, ubicación y estado de publicación. La advertencia de los 21 puntos al este del límite habitual del huso 30 se deduce de la longitud. Se conserva el huso original.
+
+El [GeoJSON público](datos/sodes/perfiles.geojson) incluye únicamente código, localidad, identificación de capa y geometría Point validada en EPSG:4326, en orden longitud, latitud. La primera edición procede del lote verificado de importación. GitHub Pages nunca accede a PostgreSQL. La [guía](database/SODES.md) explica la auditoría privada, la reexportación de solo lectura y las futuras autorizaciones. Ejecuta `python database/exportar_sodes.py` para comprobar el archivo sin conexión o añade `--exportar` para reproducirlo desde PostGIS local con contraseña interactiva. Los originales, informes, fichas científicas y adjuntos siguen siendo privados.

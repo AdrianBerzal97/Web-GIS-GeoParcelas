@@ -12,6 +12,7 @@ import { iniciarComparacionForestal } from './forestal-comparativo.js';
 import { iniciarAnalisisIncendios } from './analisis-incendios.js';
 import { iniciarSigpac, atributosSigpac } from './sigpac-gis.js';
 import { iniciarControlTematico } from './control-tematico-gis.js';
+import { iniciarSodes } from './sodes-gis.js';
 import { iniciarPerimetrosIncendios, avisoDatumIncendios, creditoIncendios } from './incendios-gis.js';
 import { iniciarTerreno } from './terreno-gis.js';
 import { iniciarVerticesParcelas } from './parcelas-gis.js';
@@ -103,6 +104,7 @@ L.DomEvent.disableClickPropagation(fichaEntidad);
 L.DomEvent.disableScrollPropagation(fichaEntidad);
 
 function cerrarFichaEntidad() {
+    if (fichaEntidad.dataset.fuente === 'sodes') sodes.deseleccionar();
     fichaEntidad.hidden = true;
     mapa.getContainer().focus({ preventScroll: true });
 }
@@ -160,6 +162,7 @@ function cerrarFichaRaster() {
 }
 
 function abrirFichaEntidad({ feature, area, perimetro, nombre, celdaRaster, fuente = 'estudio' }, punto) {
+    if (fuente !== 'sodes') sodes.deseleccionar();
     if (fuente !== 'estudio') geoportal.deseleccionarEntidad();
     if (fuente !== 'mfe') seleccionForestal.deseleccionar();
     if (fuente !== 'sigpac') seleccionSigpac.deseleccionar();
@@ -2140,7 +2143,9 @@ const mostrarVertices = iniciarVerticesParcelas({
     formatearNumeroGIS, seleccionarVertice, procesarHerramientaMapa, limpiarDestino: limpiarDestinoParcela
 });
 let comparacionForestal;
+const sodes = iniciarSodes({ mapa, control: controlTematico, abrirFichaEntidad, procesarHerramientaMapa });
 const geoportal = iniciarGeoportal({
+    buscarSodes: sodes.buscar,
     alSeleccionarZona: nombre => comparacionForestal?.sincronizar(nombre),
     mapa, mapaTopografico, mapaSatelite, urlTopografico, urlSatelite, nombresMapasBase,
     selectorCapasGIS, capaSimplificada, capaEtiquetasDistancia,
@@ -2202,11 +2207,12 @@ mapa.on('layeradd layerremove', ({ layer }) => {
 geoportal.cargarProyecto();
 
 function quitarSeleccionMapa() {
+    const perfil = sodes.deseleccionar();
     const estudio = geoportal.deseleccionarEntidad();
     const forestal = seleccionForestal.deseleccionar();
     const sigpac = seleccionSigpac.deseleccionar();
     const incendio = seleccionIncendios.deseleccionar();
-    return terrenoGIS.deseleccionar() || incendio || sigpac || forestal || estudio;
+    return terrenoGIS.deseleccionar() || perfil || incendio || sigpac || forestal || estudio;
 }
 
 mapa.on('dblclick', evento => {

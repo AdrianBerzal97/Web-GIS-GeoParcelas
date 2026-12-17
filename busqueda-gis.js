@@ -45,7 +45,7 @@ function puntoCartociudad(resultado) {
     return coordenadasValidas(lat, lng) && (lat !== 0 || lng !== 0) ? { lat, lng } : null;
 }
 
-export function iniciarBusqueda({ mapa, buscarParcela, mostrarEntidad }) {
+export function iniciarBusqueda({ mapa, buscarParcela, mostrarEntidad, buscarSodes }) {
     const buscador = document.getElementById('buscadorMapaGIS');
     const formulario = document.getElementById('busquedaGIS');
     const tipo = document.getElementById('tipoBusquedaGIS');
@@ -54,7 +54,10 @@ export function iniciarBusqueda({ mapa, buscarParcela, mostrarEntidad }) {
     const estado = document.getElementById('estadoBusquedaGIS');
     const lista = document.getElementById('resultadosBusquedaGIS');
     const cerrar = document.getElementById('cerrarResultadosBusquedaGIS');
+    tipo.add(new Option('Calicatas SODES', 'sodes'));
+    const placeholder = consulta.placeholder;
     const ayudas = {
+        sodes: 'Busca por código de perfil o localidad. Consulta local de los 50 puntos SODES.',
         lugar: 'Busca una zona de estudio o un lugar público de España. Las búsquedas de lugares se envían al IGN (CartoCiudad).',
         geografica: 'Latitud y longitud en grados. Ejemplo: 40,62 -3,77.',
         utm: 'Este y Norte en metros, separados por un espacio. Sistema EPSG:25830.',
@@ -104,6 +107,7 @@ export function iniciarBusqueda({ mapa, buscarParcela, mostrarEntidad }) {
         limpiarResultados();
         consulta.value = '';
         ayuda.textContent = ayudas[tipo.value];
+        consulta.placeholder = tipo.value === 'sodes' ? 'Código o localidad…' : placeholder;
     });
 
     formulario.addEventListener('submit', async evento => {
@@ -111,6 +115,34 @@ export function iniciarBusqueda({ mapa, buscarParcela, mostrarEntidad }) {
         limpiarResultados();
         const texto = consulta.value.trim();
         if (!texto) return;
+        if (tipo.value === 'sodes' ||
+            (['lugar', 'referencia'].includes(tipo.value) && /^(SS|NA|HU|L)\d{3}$/i.test(texto))) {
+            const actual = new AbortController();
+            peticion = actual;
+            estado.textContent = 'Buscando perfiles…';
+            try {
+                const resultados = await buscarSodes(texto);
+                if (actual.signal.aborted) return;
+                if (resultados.length === 1) {
+                    vaciarRespuesta();
+                    resultados[0].abrir();
+                    return;
+                }
+                estado.textContent = resultados.length ? resultados.length + ' perfiles SODES' : 'Sin perfiles coincidentes.';
+                for (const resultado of resultados) {
+                    const fila = document.createElement('li');
+                    const boton = document.createElement('button');
+                    boton.type = 'button';
+                    boton.textContent = resultado.nombre;
+                    boton.onclick = () => { vaciarRespuesta(); resultado.abrir(); };
+                    fila.append(boton);
+                    lista.append(fila);
+                }
+            } catch {
+                if (!actual.signal.aborted) estado.textContent = 'No se pudo consultar la capa SODES.';
+            }
+            return;
+        }
         if (tipo.value === 'referencia' || tipo.value === 'lugar') {
             const encontrada = buscarParcela(texto);
             if (encontrada) {
