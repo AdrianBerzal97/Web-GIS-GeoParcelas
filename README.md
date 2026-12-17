@@ -219,3 +219,18 @@ The importer keeps nombre_zona (including Piñuecar) and assigns the viewer grou
 One transaction briefly locks out concurrent writes, validates a temporary batch and inserts missing keys only. Duplicate keys, invalid or conflicting geometries roll back the batch. Repeating a successful import adds zero rows.
 
 Run each complete statement in [comprobar.sql](database/comprobar.sql) separately in pgAdmin. Expect six rows with cantidad 1, total 6 and correcta true. The second query shows SRID, validity and hectares calculated from geometry alone. ST_Transform projects to EPSG:25830 and ST_Area returns square metres divided by 10,000 for hectares. Original area attributes remain unverified and unused.
+
+## Local MFE import with PostGIS
+
+On each computer use Python 3.13 and PostGIS 3+ with the existing public.mfe table (identity id, zona, uso_forestal, especie, fccarb, atributos JSONB and geom geometry(MultiPolygon,4326)). Run one line at a time from the repository root. Stop after line two for an offline test. Line three writes to Geoparcelas_Estudios as postgres on localhost:5432. Line four checks the source rows in a read-only transaction. Both prompt privately for the local password.
+
+~~~powershell
+python -m pip install "shapely==2.2.0" "psycopg[binary]==3.3.10"
+python .\database\importar_mfe.py
+python .\database\importar_mfe.py --importar
+python .\database\importar_mfe.py --comprobar
+~~~
+
+[The importer](database/importar_mfe.py) reads zona_estudio and maps UsoMFE, Especie1 and FCCARB in Madrid (511), or descr_clamfe, nom_sp1 and nm_fccarb in Salamanca (90), Ávila (61) and Cáceres (145). It preserves all properties in JSONB, including nulls and source labels. Madrid declares CRS84. The other files omit CRS, so longitude/latitude is interpreted as EPSG:4326. Range checks cannot establish the datum. PostGIS 3 defaults GeoJSON to SRID 4326. ST_Multi wraps polygons without repairing or reprojecting them.
+
+The offline check validates geometry with Shapely and checks counts and unique zone plus Poligon/poligon keys. One transaction locks out other writers and inserts missing keys only. Duplicate keys, differing attributes or coordinates, invalid geometries or incorrect SRIDs abort the batch. Expect 807 verified rows and zero additions on repeat. [SQL summaries](database/comprobar_mfe.sql) include other table rows too. Areas sum fragment geometry in EPSG:25830 divided by 10,000 for hectares, counting overlaps separately. Source area fields are unused. MFE provenance and edition limitations still apply.

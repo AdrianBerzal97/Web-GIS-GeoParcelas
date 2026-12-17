@@ -222,3 +222,18 @@ python .\database\importar.py --importar
 El campo nombre_zona conserva la grafía original (Piñuecar). El proyecto se deduce del grupo del visor, SIMPAST para cuadriculas_estudio.geojson e Incendios para cuadriculas_estudio_incendio.geojson. Los campos sistema_origen y crs_origen describen EPSG:25830 en origen. Los GeoJSON sin CRS explícito contienen longitud y latitud interpretadas como EPSG:4326. ST_SetSRID etiqueta esas coordenadas y ST_Multi convierte Polygon en MultiPolygon.
 
 La transacción bloquea brevemente otras escrituras, valida el lote temporal e inserta solo claves ausentes. Si una clave está duplicada o su geometría no es válida o equivalente, se revierte el lote. ST_Transform proyecta a EPSG:25830, ST_Area calcula m² y dividir entre 10 000 da hectáreas. Se ignoran las superficies originales sin validar.
+
+## Importación local del MFE con PostGIS
+
+En cada ordenador usa Python 3.13 y PostGIS 3+ con la tabla public.mfe existente (id de identidad, zona, uso_forestal, especie, fccarb, atributos JSONB y geom geometry(MultiPolygon,4326)). Ejecuta una línea cada vez desde la raíz del proyecto. Detente tras la segunda para probar sin conexión. La tercera escribe en Geoparcelas_Estudios como postgres en localhost:5432. La cuarta comprueba los registros de origen en una transacción de solo lectura. Ambas solicitan la contraseña local sin mostrarla ni guardarla.
+
+~~~powershell
+python -m pip install "shapely==2.2.0" "psycopg[binary]==3.3.10"
+python .\database\importar_mfe.py
+python .\database\importar_mfe.py --importar
+python .\database\importar_mfe.py --comprobar
+~~~
+
+[El importador](database/importar_mfe.py) lee zona_estudio y asigna UsoMFE, Especie1 y FCCARB en Madrid (511), o descr_clamfe, nom_sp1 y nm_fccarb en Salamanca (90), Ávila (61) y Cáceres (145). Conserva todas las propiedades en JSONB, incluidos nulos y etiquetas originales. Madrid declara CRS84. Los demás archivos omiten el CRS y se interpreta longitud y latitud como EPSG:4326. El rango de coordenadas no demuestra el datum. PostGIS 3 asigna por defecto SRID 4326 al GeoJSON. ST_Multi convierte los polígonos sin repararlos ni reproyectarlos.
+
+La prueba local valida geometrías con Shapely, conteos y claves únicas de zona y Poligon/poligon. Una transacción bloquea otras escrituras e inserta solo las claves ausentes. Si hay duplicados, diferencias de atributos o coordenadas, geometrías inválidas o SRID incorrectos, se revierte el lote. Se esperan 807 filas verificadas y cero inserciones al repetir. Los [resúmenes SQL](database/comprobar_mfe.sql) incluyen también las demás filas de la tabla. Las superficies suman las áreas de los fragmentos en EPSG:25830 y dividen entre 10 000 para obtener hectáreas. Se cuentan los solapes por separado y se omiten los campos de superficie originales. Se mantienen las limitaciones de procedencia y edición del MFE.
