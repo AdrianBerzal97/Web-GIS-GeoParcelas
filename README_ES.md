@@ -237,3 +237,16 @@ python .\database\importar_mfe.py --comprobar
 [El importador](database/importar_mfe.py) lee zona_estudio y asigna UsoMFE, Especie1 y FCCARB en Madrid (511), o descr_clamfe, nom_sp1 y nm_fccarb en Salamanca (90), Ávila (61) y Cáceres (145). Conserva todas las propiedades en JSONB, incluidos nulos y etiquetas originales. Madrid declara CRS84. Los demás archivos omiten el CRS y se interpreta longitud y latitud como EPSG:4326. El rango de coordenadas no demuestra el datum. PostGIS 3 asigna por defecto SRID 4326 al GeoJSON. ST_Multi convierte los polígonos sin repararlos ni reproyectarlos.
 
 La prueba local valida geometrías con Shapely, conteos y claves únicas de zona y Poligon/poligon. Una transacción bloquea otras escrituras e inserta solo las claves ausentes. Si hay duplicados, diferencias de atributos o coordenadas, geometrías inválidas o SRID incorrectos, se revierte el lote. Se esperan 807 filas verificadas y cero inserciones al repetir. Los [resúmenes SQL](database/comprobar_mfe.sql) incluyen también las demás filas de la tabla. Las superficies suman las áreas de los fragmentos en EPSG:25830 y dividen entre 10 000 para obtener hectáreas. Se cuentan los solapes por separado y se omiten los campos de superficie originales. Se mantienen las limitaciones de procedencia y edición del MFE.
+
+## SIGPAC, EFFIS y terreno en PostGIS local
+
+La [guía de importación e inventario](database/GUIA.md) explica cómo preparar cada ordenador, conservar las tablas existentes, ensayar sin conexión y cargar cada conjunto manualmente. GitHub no sincroniza PostgreSQL ni los GeoTIFF locales. Con Python 3.13 instala las [dependencias](database/requirements.txt) y ejecuta desde la raíz del proyecto el ensayo del catálogo y los vectores.
+
+~~~powershell
+python -m pip install -r .\database\requirements.txt
+python .\database\importar_estudios.py todo
+~~~
+
+En pgAdmin usa [01_tablas.sql](database/01_tablas.sql) y, si vas a incorporar píxeles y está disponible postgis_raster, [02_teselas.sql](database/02_teselas.sql). El importador usa lotes transaccionales y comprueba claves, atributos y geometrías. Las [consultas generales](database/03_comprobar.sql) y [de teselas](database/04_comprobar_teselas.sql) permiten verificar 6 cuadrículas, 807 MFE, 12 944 recintos, 3 perímetros, 6 rásteres y 132 teselas. Hay otros tres GeoTIFF de elevación opcionales.
+
+El recinto de Cáceres id 15496 conserva el original en geom_original y usa solo la segunda parte válida en geom. Las campañas SIGPAC y las unidades de superficie de origen siguen sin confirmar. EFFIS conserva GCS_unknown y EPSG:4326 provisional. Las seis capas de 5 m en EPSG:25830 contienen códigos uint8 con NoData 255 sin equivalencia documentada en grados, porcentajes o rumbos. Las nueve intersecciones provisionales y los rásteres web siguen como derivados externos. La verificación técnica no valida las interpretaciones científicas.

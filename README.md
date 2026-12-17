@@ -234,3 +234,24 @@ python .\database\importar_mfe.py --comprobar
 [The importer](database/importar_mfe.py) reads zona_estudio and maps UsoMFE, Especie1 and FCCARB in Madrid (511), or descr_clamfe, nom_sp1 and nm_fccarb in Salamanca (90), Ávila (61) and Cáceres (145). It preserves all properties in JSONB, including nulls and source labels. Madrid declares CRS84. The other files omit CRS, so longitude/latitude is interpreted as EPSG:4326. Range checks cannot establish the datum. PostGIS 3 defaults GeoJSON to SRID 4326. ST_Multi wraps polygons without repairing or reprojecting them.
 
 The offline check validates geometry with Shapely and checks counts and unique zone plus Poligon/poligon keys. One transaction locks out other writers and inserts missing keys only. Duplicate keys, differing attributes or coordinates, invalid geometries or incorrect SRIDs abort the batch. Expect 807 verified rows and zero additions on repeat. [SQL summaries](database/comprobar_mfe.sql) include other table rows too. Areas sum fragment geometry in EPSG:25830 divided by 10,000 for hectares, counting overlaps separately. Source area fields are unused. MFE provenance and edition limitations still apply.
+
+## Local SIGPAC, EFFIS and terrain data
+
+Follow the [step-by-step guide and inventory](database/GUIA.md) from the project root on each computer. PostgreSQL databases and local GeoTIFFs are separate from GitHub. Copy the original TIFFs to Exportacion_GeoParcelas/Raster_Terreno on each machine. Use Python 3.13 and PostgreSQL 18 with PostGIS 3. For an empty database only, run database/00_base_opcional.sql and the two earlier imports first.
+
+~~~powershell
+python -m pip install -r .\database\requirements.txt
+$env:Path = "$env:ProgramFiles\PostgreSQL\18\bin;$env:Path"
+python .\database\importar_estudios.py todo --teselas
+~~~
+
+This test runs offline. In pgAdmin run [01_tablas.sql](database/01_tablas.sql) and, when postgis_raster is available, [02_teselas.sql](database/02_teselas.sql). Run each step separately. Omit --teselas throughout for a metadata and footprint catalogue only. Add --elevacion to terrain and full checks for the three optional elevation files.
+
+~~~powershell
+python .\database\importar_estudios.py sigpac --importar
+python .\database\importar_estudios.py effis --importar
+python .\database\importar_estudios.py raster --importar --teselas
+python .\database\importar_estudios.py todo --comprobar --teselas
+~~~
+
+Each import prompts privately, inserts missing keys in batches and rolls back that stage on disagreement. [Checks](database/03_comprobar.sql) cover 6 grids, 807 MFE fragments, 12,944 SIGPAC parcels (1,288 Salamanca, 402 Ávila, 11,254 Cáceres), 3 EFFIS perimeters and 6 terrain files with [132 tiles](database/04_comprobar_teselas.sql). SIGPAC uses seven administrative and parcel codes for this snapshot. Campaigns and source area units remain unconfirmed. For Cáceres id 15496 the first component has only two distinct points. geom_original retains the complete geometry and geom uses the unchanged second component. EFFIS study names differ from source communes. GCS_unknown remains unresolved and EPSG:4326 provisional. The six single-band EPSG:25830 grids have 5 m cells, uint8 codes and NoData 255. No slope or aspect conversion is assumed. The nine compressed provisional intersections and web rasters remain derived products outside the database. Technical checks cannot validate the source science.

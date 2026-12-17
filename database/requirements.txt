@@ -1,0 +1,4 @@
+psycopg[binary]==3.3.10
+shapely==2.2.0
+numpy==2.3.5
+tifffile==2025.10.4
