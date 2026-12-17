@@ -262,4 +262,6 @@ Open **Capas temáticas → CALICATAS — PERFILES SODES** to frame the 50 point
 
 The [public GeoJSON](datos/sodes/perfiles.geojson) contains only code, locality, layer name and validated EPSG:4326 Point geometry in longitude, latitude order. The first release uses the verified import batch. GitHub Pages never accesses PostgreSQL. [The workflow](database/SODES.md) covers local auditing, read-only re-export and future approval. Run `python database/exportar_sodes.py` to validate the file offline or append `--exportar` to reproduce it from local PostGIS with an interactive password. The original files, reports, scientific records and attachments stay private.
 
+The private viewer links each depth segment to an external label and a collapsible horizon panel. Use Enter or Space to inspect the original values and field codes. Only continuous intervals with positive thickness use a relative scale. Other profiles show the recorded sequence with a warning. Colors are decorative.
+
 For private profile review after importing PostGIS data, see the [local review guide](database/SODES.md). Run `python servidor_local.py --sodes-local` and select the generated folder on your device. The public site only shows approved points and publication status.

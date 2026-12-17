@@ -18,6 +18,10 @@ Si ya hay un servidor en el puerto 8010, ciérralo antes de iniciar la versión 
 
 El gráfico usa longitudes relativas y colores decorativos. Solo aparece con espesores positivos y sucesión continua de límites. El extremo inferior calculado se obtiene sumando el espesor al límite superior para la representación, bajo la hipótesis de escala común. No se añade al JSON como dato medido. No se asignan unidades a los análisis ni se normalizan códigos. Si el espesor falta, no es positivo o hay discontinuidades, la ficha presenta una secuencia sin escala.
 
+Selecciona un tramo o su etiqueta exterior con el ratón, Intro o Espacio. El foco pasa al horizonte y su panel muestra identificación, morfología, propiedades físicas y químicas, otras mediciones y observaciones. Al abrir un panel se marca también su etiqueta. Usa **Volver al perfil vertical** para regresar al gráfico y Escape para cerrar la ficha. En escritorio las columnas se desplazan por separado. En móvil se recorren de arriba abajo.
+
+Cada etiqueta conserva el código de campo original. «Sin dato» distingue la ausencia de un cero. Los códigos sin correspondencia literal y los intervalos por validar llevan avisos. En modo esquemático las etiquetas muestran el inicio y el espesor registrados, sin calcular límites inferiores.
+
 La validación técnica se puede ensayar con `python database/test_fichas_sodes.py`. Las fichas privadas no son una entrada válida para la publicación. Se necesita una proyección independiente con registros y campos expresamente autorizados.
 
 Los scripts leen exclusivamente las copias autorizadas en Calicatas. Git ignora esa carpeta, pero un servidor HTTP iniciado en la raíz podría servirla. Mantén el proyecto privado fuera de directorios compartidos y sirve solo un árbol web sin Calicatas. No incluyas esa carpeta en despliegues, sincronizaciones públicas ni paquetes.

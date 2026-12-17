@@ -257,4 +257,6 @@ Abre **Capas temáticas → CALICATAS — PERFILES SODES** para encuadrar los 50
 
 El [GeoJSON público](datos/sodes/perfiles.geojson) incluye únicamente código, localidad, identificación de capa y geometría Point validada en EPSG:4326, en orden longitud, latitud. La primera edición procede del lote verificado de importación. GitHub Pages nunca accede a PostgreSQL. La [guía](database/SODES.md) explica la auditoría privada, la reexportación de solo lectura y las futuras autorizaciones. Ejecuta `python database/exportar_sodes.py` para comprobar el archivo sin conexión o añade `--exportar` para reproducirlo desde PostGIS local con contraseña interactiva. Los originales, informes, fichas científicas y adjuntos siguen siendo privados.
 
+El visor privado conecta cada tramo con una etiqueta exterior y un panel desplegable. Usa Intro o Espacio para consultar los valores y códigos originales. Solo los intervalos continuos con espesores positivos se muestran a escala relativa. Los demás perfiles muestran la secuencia registrada con una advertencia. Los colores son decorativos.
+
 Para revisar fichas privadas desde PostGIS, consulta la [guía local](database/SODES.md). Ejecuta `python servidor_local.py --sodes-local` y selecciona la carpeta generada en tu equipo. El sitio público solo muestra los puntos autorizados y el estado de publicación.

@@ -1,12 +1,40 @@
 // Las fichas privadas solo se leen tras una selección explícita de archivos locales.
+const etiquetas = {
+    PROF_CODE:'Código de perfil', DB_PROF_ID_NB:'Identificador original', PROF_PROV_NB:'Número provincial',
+    PROV_CODE:'Código de provincia', PROV_NAME:'Provincia', NB_OF_HORIZON:'Número de horizontes',
+    PROF_ID_NB_REF:'Identificador en la referencia', MUN_NAME:'Municipio', LOCATION:'Descripción geográfica',
+    MTN_SHEET:'Hoja MTN', X_UTM_ETRS:'Coordenada este UTM', Y_UTM_ETRS:'Coordenada norte UTM',
+    LANDUSE:'Uso del suelo', SLOPE:'Pendiente', ALTITUDE:'Altitud', PROF_COMMENTS:'Observaciones del perfil',
+    FAO74_NAME_ES:'Clasificación FAO74', FAO74_CODE:'Código FAO74', FAO74_NAME_EN:'Nombre FAO74 en inglés',
+    USDA75_NAME:'Clasificación USDA75', USDA75_ORDER:'Orden USDA75', USDA75_SUBORDER:'Suborden USDA75',
+    USDA75_GGROUP:'Gran grupo USDA75', HOR_ID_NB:'Identificador original del horizonte',
+    HOR_CODE:'Código del horizonte', HOR_NAME:'Designación', HOR_ORDER_NB:'Orden del horizonte',
+    M_DEPTH_UPP:'Profundidad superior', M_THICKNESS:'Espesor', M_COLOUR:'Color registrado',
+    M_BOUNDARY:'Límite del horizonte', M_TEXTURE:'Textura', M_STRUCT:'Estructura', M_Structure:'Código de estructura',
+    M_CONSIST:'Consistencia', M_ROOTS:'Raíces', M_INFILT:'Infiltración', HOR_COMMENTS:'Observaciones',
+    A_PH:'pH', A_EC:'Conductividad eléctrica', A_CACO3:'Carbonato cálcico', A_BDENSITY:'Densidad aparente',
+    A_COARSEEL:'Elementos gruesos', A_COARSE_SAND:'Arena gruesa', A_FINE_SAND:'Arena fina',
+    A_SAND_TOT:'Arena total', A_SILT:'Limo', A_CLAY:'Arcilla', 'A_C/N':'Relación carbono/nitrógeno',
+    A_OM:'Materia orgánica', A_EXCH_CA:'Calcio de intercambio', A_EXCH_MG:'Magnesio de intercambio',
+    A_EXCH_NA:'Sodio de intercambio', A_EXCH_K:'Potasio de intercambio', A_SUM_BASES_S:'Suma de bases',
+    A_CEC:'Capacidad de intercambio catiónico', A_BASE_SAT_V:'Saturación de bases',
+    HARMONI_CODES:'Código de armonización', HARMONI_DESCRIPTION:'Descripción de armonización',
+    REFERENCE:'Referencia original', REF_CODE:'Código de referencia', REF_SOURCE_TXT:'Fuente bibliográfica',
+    'ISO 3166-2_ES':'Identificador territorial ISO 3166-2'
+};
 const grupos = [
-    ['Profundidad y morfología', ['M_DEPTH_UPP','M_THICKNESS','M_COLOUR','M_BOUNDARY','M_TEXTURE',
-        'M_STRUCT','M_CONSIST','M_ROOTS','M_INFILT']],
+    ['Identificación y profundidad', ['HOR_CODE','HOR_NAME','HOR_ORDER_NB','M_DEPTH_UPP','M_THICKNESS','HOR_ID_NB','PROF_CODE']],
+    ['Morfología', ['M_COLOUR','M_BOUNDARY','M_TEXTURE','M_STRUCT','M_CONSIST','M_ROOTS']],
     ['Propiedades físicas', ['A_BDENSITY','A_COARSEEL','A_COARSE_SAND','A_FINE_SAND','A_SAND_TOT','A_SILT','A_CLAY']],
     ['Propiedades químicas', ['A_PH','A_EC','A_CACO3','A_C/N','A_OM','A_EXCH_CA','A_EXCH_MG','A_EXCH_NA',
         'A_EXCH_K','A_SUM_BASES_S','A_CEC','A_BASE_SAT_V']],
-    ['Identificadores y observaciones', ['HOR_ID_NB','HOR_CODE','PROF_CODE','HOR_ORDER_NB','HOR_NAME','HOR_COMMENTS']]
+    ['Otras mediciones', ['M_INFILT']],
+    ['Observaciones', ['HOR_COMMENTS']]
 ];
+const catalogos = {M_COLOUR:'M_COLOUR', M_BOUNDARY:'M_BOUNDARY', M_TEXTURE:'M_TEXTURE',
+    M_STRUCT:'M_STRUCTURE', M_CONSIST:'M_CONSIST', M_ROOTS:'M_ROOTS', HARMONI_CODES:'HARMONI DESCRIP',
+    FAO74_CODE:'FAO74 LEGEND', PROV_CODE:'PROV_CODE'};
+const simples = new Set(['Localidad','Latitud','Longitud','Sistema','Procedencia']);
 const texto = v => v == null || String(v).trim() === '' ? 'Sin dato' : String(v);
 
 function el(padre, tipo, valor, clase) {
@@ -17,13 +45,29 @@ function el(padre, tipo, valor, clase) {
     return n;
 }
 
-function campos(padre, registro, claves) {
+function campos(padre, registro, claves, ficha, revisar = false) {
     const dl = el(padre, 'dl', '', 'suelo-datos');
     for (const k of claves) {
         const fila = el(dl, 'div');
-        el(fila, 'dt', k);
+        const simple = simples.has(k);
+        const nombre = etiquetas[k];
+        const termino = el(fila, 'dt', simple ? k : nombre || k);
+        if (nombre) el(termino, 'code', '(' + k + ')');
         const v = texto(registro[k]);
-        el(fila, 'dd', v, v === 'Sin dato' ? 'suelo-nulo' : '');
+        const vacio = v === 'Sin dato';
+        const valor = el(fila, 'dd', null, vacio ? 'suelo-nulo' : '');
+        el(valor, 'span', v);
+        if (vacio) continue;
+        const tabla = catalogos[k];
+        if (!simple && !nombre) {
+            el(valor, 'small', 'Descripción pendiente de interpretación');
+        } else if (tabla && !ficha?.catalogos.some(c => c.tabla === tabla && c.codigo === v && c.atributos)) {
+            el(valor, 'small', 'Código sin interpretar');
+        } else if (revisar && ['M_DEPTH_UPP','M_THICKNESS'].includes(k)) {
+            el(valor, 'small', 'Intervalo por validar');
+        } else if (['SLOPE','ALTITUDE'].includes(k)) {
+            el(valor, 'small', 'Unidad sin confirmar');
+        }
     }
 }
 
@@ -95,16 +139,123 @@ export function prepararRevision(cargar, limpiar) {
     return fichas;
 }
 
+// Comparar decimales originales sin redondear una discontinuidad para ajustar la escala.
+function unidades(v) {
+    const [base, exponente = '0'] = String(v).split('e');
+    const [entero, fraccion = ''] = base.split('.');
+    return { n: BigInt(entero + fraccion), escala: fraccion.length - Number(exponente) };
+}
+
 function intervalos(hs) {
-    if (hs.length < 2) return null;
+    if (hs.length < 2 || hs.some(h => !Number.isFinite(h.M_DEPTH_UPP) || h.M_DEPTH_UPP < 0 ||
+        !Number.isFinite(h.M_THICKNESS) || h.M_THICKNESS <= 0)) return null;
+    const pares = hs.map(h => [unidades(h.M_DEPTH_UPP), unidades(h.M_THICKNESS)]);
+    const escala = Math.max(0, ...pares.flat().map(d => d.escala));
+    const entero = d => d.n * 10n ** BigInt(escala - d.escala);
     const tramos = [];
-    for (const h of hs) {
-        const x = h.M_DEPTH_UPP, e = h.M_THICKNESS;
-        if (!Number.isFinite(x) || !Number.isFinite(e) || x < 0 || e <= 0 ||
-            (tramos.length && Math.abs(tramos.at(-1).fin - x) > 1e-10)) return null;
-        tramos.push({inicio:x, espesor:e, fin:Number((x+e).toPrecision(15))});
+    let fin;
+    for (const [x, e] of pares) {
+        const inicio = entero(x);
+        if (fin !== undefined && inicio !== fin) return null;
+        fin = inicio + entero(e);
+        const inferior = Number(fin + 'e-' + escala);
+        if (!Number.isFinite(inferior)) return null;
+        tramos.push({ fin: inferior });
     }
     return tramos;
+}
+
+function boton(padre, clase, etiqueta) {
+    const b = el(padre, 'button', null, clase);
+    b.type = 'button';
+    b.setAttribute('aria-label', etiqueta);
+    return b;
+}
+
+function perfilVertical(lateral, hs, tramos) {
+    el(lateral, 'h3', 'Perfil vertical');
+    el(lateral, 'p', tramos ? 'Escala relativa al espesor' : 'Secuencia sin escala', 'suelo-modo');
+    if (!tramos) el(lateral, 'p',
+        'Representación esquemática: las profundidades o los espesores requieren revisión.', 'suelo-alerta');
+    const grafico = el(lateral, 'div', '', 'suelo-grafico');
+    const barra = el(grafico, 'div', '', tramos ? 'suelo-barra' : 'suelo-secuencia');
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    grafico.append(svg);
+    const indice = el(grafico, 'div', '', 'suelo-indice');
+    const total = tramos ? hs.reduce((s,h) => s + h.M_THICKNESS, 0) : hs.length;
+    let inicio = 0;
+    const controles = hs.map((h,i) => {
+        const peso = tramos ? h.M_THICKNESS : 1;
+        const centro = 100 * (inicio + peso / 2) / total;
+        const destino = 100 * (i + 0.5) / hs.length;
+        const nombre = texto(h.HOR_NAME);
+        const intervalo = tramos ? h.M_DEPTH_UPP + ' – ' + tramos[i].fin :
+            'Inicio: ' + texto(h.M_DEPTH_UPP) + ' · Espesor: ' + texto(h.M_THICKNESS);
+        const etiqueta = 'Horizonte ' + h.HOR_ORDER_NB + ' · ' + nombre + ' · ' + intervalo;
+        const segmento = boton(barra, 'suelo-tramo', etiqueta);
+        segmento.style.top = (100 * inicio / total) + '%';
+        segmento.style.height = (100 * peso / total) + '%';
+        segmento.title = etiqueta;
+        inicio += peso;
+        const linea = document.createElementNS(ns, 'path');
+        linea.setAttribute('d', 'M0 ' + centro + ' C40 ' + centro + ' 60 ' + destino + ' 100 ' + destino);
+        linea.setAttribute('vector-effect', 'non-scaling-stroke');
+        svg.append(linea);
+        const rotulo = boton(indice, 'suelo-rotulo', etiqueta);
+        el(rotulo, 'strong', h.HOR_ORDER_NB + ' · ' + nombre);
+        el(rotulo, 'span', intervalo);
+        for (const b of [segmento,rotulo]) {
+            b.setAttribute('aria-controls', 'suelo-h-' + i);
+            b.setAttribute('aria-expanded', 'false');
+            b.setAttribute('aria-pressed', 'false');
+        }
+        return { segmento, rotulo, linea };
+    });
+    el(lateral, 'p', (tramos ? 'Límite inferior calculado con profundidad superior y espesor. ' : '') +
+        'Unidad sin confirmar. Colores decorativos, sin significado edafológico.', 'suelo-nota');
+    return controles;
+}
+
+function enlazar(controles, bloques, lateral) {
+    let activo = -1;
+    const estado = el(lateral, 'p', 'Elige un horizonte para consultar sus propiedades.', 'suelo-estado');
+    estado.setAttribute('role','status');
+    function marcar(indice) {
+        activo = indice;
+        controles.forEach(({ segmento, rotulo, linea }, i) => {
+            const seleccionado = i === indice;
+            for (const b of [segmento,rotulo]) {
+                b.setAttribute('aria-pressed', String(seleccionado));
+                b.setAttribute('aria-expanded', String(bloques[i].open));
+            }
+            linea.classList.toggle('suelo-marcado', seleccionado);
+            bloques[i].classList.toggle('suelo-marcado', seleccionado);
+        });
+        estado.textContent = indice < 0 ? 'Elige un horizonte para consultar sus propiedades.' :
+            'Seleccionado: ' + controles[indice].rotulo.querySelector('strong').textContent;
+    }
+    bloques.forEach((bloque,i) => {
+        const { segmento, rotulo } = controles[i];
+        const resumen = bloque.querySelector('summary');
+        function abrir() {
+            bloque.open = true;
+            marcar(i);
+            resumen.focus({preventScroll:true});
+            bloque.scrollIntoView({block:'start',inline:'nearest'});
+        }
+        segmento.onclick = rotulo.onclick = abrir;
+        bloque.ontoggle = () => {
+            if (bloque.open) marcar(i);
+            else marcar(activo === i ? bloques.findIndex(b => b.open) : activo);
+        };
+        const volver = boton(bloque, 'suelo-volver', 'Volver al perfil vertical');
+        volver.textContent = '↑ Volver al perfil vertical';
+        volver.onclick = () => { marcar(i); rotulo.focus(); };
+    });
 }
 
 export function mostrarFicha(f, punto) {
@@ -116,77 +267,58 @@ export function mostrarFicha(f, punto) {
     const titulo = el(cab,'div');
     el(titulo,'small','SODES   /   REVISIÓN PRIVADA');
     el(titulo,'h2',f.codigo+' · '+f.localidad).id = 'tituloSuelo';
-    const cerrar = el(cab,'button','Cerrar ×');
-    cerrar.type = 'button';
+    const cerrar = boton(cab, 'suelo-cerrar', 'Cerrar ficha');
+    cerrar.textContent = 'Cerrar ×';
     cerrar.onclick = () => modal.close();
     const cuerpo = el(modal,'div','','suelo-cuerpo');
-    const lateral = el(cuerpo,'div','','suelo-lateral');
+    const lateral = el(cuerpo,'aside','','suelo-lateral');
     const hs = f.horizontes;
     const tramos = intervalos(hs);
-    el(lateral,'h3','Perfil vertical');
-    el(lateral,'p',hs.length+' horizontes · Orden de origen');
-    const barra = el(lateral,'div','',tramos ? 'suelo-barra' : 'suelo-secuencia');
-    const indice = tramos ? el(lateral,'div','','suelo-indice') : null;
-    const botones = hs.map((h,i) => {
-        const b = el(barra,'button');
-        b.type = 'button';
-        if (tramos) {
-            b.style.flexGrow = String(tramos[i].espesor);
-            b.title = texto(h.HOR_NAME)+' · '+tramos[i].inicio+' – '+tramos[i].fin;
-        }
-        b.setAttribute('aria-label','Abrir horizonte '+h.HOR_CODE);
-        const etiqueta = h.HOR_ORDER_NB+' · '+texto(h.HOR_NAME);
-        if (tramos) {
-            const proporcion = tramos[i].espesor / (tramos.at(-1).fin - tramos[0].inicio);
-            if (proporcion >= 0.1) el(b,'strong',etiqueta);
-            const enlace = el(indice,'button');
-            enlace.type = 'button';
-            el(enlace,'span',etiqueta);
-            el(enlace,'span',tramos[i].inicio+' – '+tramos[i].fin);
-            enlace.onclick = () => b.click();
-        } else el(b,'strong',etiqueta);
-        return b;
-    });
-    el(lateral,'p',tramos ?
-        'Escala relativa. Límite inferior calculado como inicio + espesor. Unidad sin confirmar. Colores decorativos.' :
-        'Lista sin escala. Faltan intervalos completos o las profundidades no son continuas.');
+    const controles = perfilVertical(lateral, hs, tramos);
     const principal = el(cuerpo,'div','','suelo-principal');
+    principal.tabIndex = 0;
+    principal.setAttribute('role','region');
+    principal.setAttribute('aria-label','Información científica del perfil');
+    const provincia = f.catalogos.find(c => c.tabla === 'PROV_CODE' && c.codigo === f.perfil.PROV_CODE);
     el(principal,'h3','Identificación');
-    campos(principal,f.perfil,['PROF_CODE','DB_PROF_ID_NB','PROV_CODE','PROF_PROV_NB','PROF_ID_NB_REF','NB_OF_HORIZON']);
+    campos(principal,{...f.perfil, Localidad:f.localidad, PROV_NAME:provincia?.atributos?.PROV_NAME},
+        ['PROF_CODE','Localidad','PROV_NAME','PROV_CODE','NB_OF_HORIZON','DB_PROF_ID_NB','PROF_PROV_NB','PROF_ID_NB_REF'],f);
     el(principal,'h3','Localización');
-    campos(principal,{'Localidad':f.localidad,'Latitud':punto.lat,'Longitud':punto.lng,'Sistema':'EPSG:4326'},
-        ['Localidad','Latitud','Longitud','Sistema']);
-    if (punto.lng>0) el(principal,'p','Al este del ámbito habitual del huso 30. Se mantiene el origen.');
-    campos(principal,f.perfil,['MUN_NAME','LOCATION','MTN_SHEET','X_UTM_ETRS','Y_UTM_ETRS']);
-    el(principal,'h3','Descripción del perfil');
-    campos(principal,f.perfil,['LANDUSE','SLOPE','ALTITUDE','FAO74_CODE','FAO74_NAME_ES','USDA75_NAME',
-        'USDA75_ORDER','USDA75_SUBORDER','USDA75_GGROUP','PROF_COMMENTS']);
-    el(principal,'h3','Horizontes');
-    el(principal,'p','Datos originales. Las unidades y los métodos analíticos no están confirmados.');
-    hs.forEach((h,i) => {
+    campos(principal,{...f.perfil, Latitud:punto.lat, Longitud:punto.lng, Sistema:'EPSG:4326'},
+        ['Latitud','Longitud','Sistema','MUN_NAME','LOCATION','MTN_SHEET'],f);
+    el(principal,'h4','ETRS89 / UTM 30N · EPSG:25830 · metros');
+    campos(principal,f.perfil,['X_UTM_ETRS','Y_UTM_ETRS'],f);
+    if (punto.lng > 0) el(principal,'p','Al este del ámbito habitual del huso 30. Se mantiene el origen.', 'suelo-alerta');
+    el(principal,'h3','Descripción general');
+    campos(principal,f.perfil,['LANDUSE','FAO74_CODE','FAO74_NAME_ES','USDA75_NAME',
+        'USDA75_ORDER','USDA75_SUBORDER','USDA75_GGROUP','ALTITUDE','SLOPE','PROF_COMMENTS'],f);
+    el(principal,'h3','Horizontes · '+hs.length);
+    el(principal,'p','Valores originales. Las unidades y los métodos analíticos están pendientes de confirmación.');
+    const bloques = hs.map((h,i) => {
         const bloque = el(principal,'details','','suelo-horizonte');
-        el(bloque,'summary',h.HOR_ORDER_NB+' · '+texto(h.HOR_NAME)+'   /   '+h.HOR_CODE);
+        bloque.id = 'suelo-h-' + i;
+        const resumen = el(bloque,'summary');
+        el(resumen,'strong',h.HOR_ORDER_NB+' · '+texto(h.HOR_NAME));
+        el(resumen,'span',h.HOR_CODE);
         for (const [titulo,claves] of grupos) {
             el(bloque,'h4',titulo);
-            campos(bloque,h,claves);
+            campos(bloque,h,claves,f,!tramos);
+            if (tramos && claves.includes('M_DEPTH_UPP')) {
+                el(bloque,'p','Profundidad inferior calculada: ' + tramos[i].fin + ' · Unidad sin confirmar');
+            }
         }
-        botones[i].onclick = () => {
-            bloque.open = true;
-            bloque.scrollIntoView({block:'start'});
-            bloque.querySelector('summary').focus({preventScroll:true});
-        };
-        bloque.ontoggle = () => botones[i].setAttribute('aria-expanded',String(bloque.open));
+        return bloque;
     });
+    enlazar(controles,bloques,lateral);
     el(principal,'h3','Referencias y procedencia');
-    el(principal,'p','SODES · Copia local de PostgreSQL. Revisión privada, sin permiso de redistribución.');
-    campos(principal,f.perfil,['REFERENCE']);
-    campos(principal,f.referencia,['REF_CODE']);
-    campos(principal,f.armonizacion,['HARMONI_CODES']);
+    campos(principal,{...f.perfil,...f.referencia,...f.armonizacion, Procedencia:'SODES · PostgreSQL local'},
+        ['Procedencia','REFERENCE','REF_CODE','HARMONI_CODES'],f);
     for (const c of f.catalogos) {
         const bloque = el(principal,'details');
-        el(bloque,'summary',c.tabla+' · '+c.codigo);
-        if (c.atributos) campos(bloque,c.atributos,Object.keys(c.atributos));
+        el(bloque,'summary',(c.tabla === 'REFERENCE SOURCE' ? 'Fuente bibliográfica' : c.tabla)+' · '+c.codigo);
+        if (c.atributos) campos(bloque,c.atributos,Object.keys(c.atributos),f);
         else el(bloque,'p','Sin coincidencia literal en el catálogo.');
     }
+    el(principal,'p','Revisión privada. Sin permiso de redistribución.');
     modal.showModal();
 }
