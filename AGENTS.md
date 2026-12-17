@@ -35,3 +35,9 @@ Si falla una prueba, diagnostica e intenta corregirla. Deja fuera de publicació
 ## H. Informe final
 
 Indica brevemente los cambios, las pruebas realizadas, los archivos publicados, el SHA del commit, el estado de GitHub y GitHub Pages, y los errores o limitaciones pendientes.
+
+## I. Access y calicatas SODES
+
+Estas reglas se aplican en todas las copias del proyecto. Mantén /Calicatas/ y los patrones *.accdb, *.mdb, *.laccdb y *.ldb excluidos. Lee Access solo en modo de lectura, sin ejecutar macros, formularios ni vínculos externos. Guarda auditorías, posiciones, adjuntos y exportaciones locales dentro de Calicatas. Nunca publiques bases Access, bloqueos, secretos, .env, copias, informes sensibles ni fichas sin revisar. Las autorizaciones generales de publicación científica no incluyen SODES. Para difundir datos se requiere aprobación expresa de registros y lista positiva de campos, y para imágenes o adjuntos también revisión de derechos y contenido. No modifiques las coordenadas originales.
+
+Antes de cada commit y envío comprueba git check-ignore -v Calicatas/SODES_v1_Final.accdb, git ls-files Calicatas y git ls-files "*.accdb" "*.mdb" "*.laccdb" "*.ldb". Revisa historial, rutas y diff del índice. Usa rutas explícitas, nunca git add -f ni git add . Si hay archivos privados seguidos retíralos solo del índice conservando el original. Si hubo exposición detén la publicación relacionada y avisa. Gitignore no elimina el historial. No lo reescribas sin autorización.

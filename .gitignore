@@ -78,3 +78,19 @@
 !/datos/analisis-incendios/jarilla-perimetro.geojson.gz
 !/datos/analisis-incendios/jarilla-mfe.geojson.gz
 !/datos/analisis-incendios/jarilla-sigpac.geojson.gz
+
+# Mantener cerrada la carpeta de scripts salvo archivos revisados.
+!/database/
+/database/*
+!/database/sodes.py
+!/database/sodes.sql
+!/database/sodes_access.py
+!/database/SODES.md
+!/database/test_sodes.py
+
+# Copias locales, bases Access y bloqueos.
+/Calicatas/
+*.accdb
+*.mdb
+*.laccdb
+*.ldb
