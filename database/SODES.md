@@ -1,5 +1,25 @@
 # Calicatas SODES en local
 
+## Fichas privadas desde PostGIS
+
+Este flujo presupone que los perfiles ya están importados en Geoparcelas_Estudios. No requiere abrir Access ni Excel. Desde la raíz en PowerShell, usa Python 3.13 y psycopg 3. Ejecuta la primera línea solo para regenerar desde PostgreSQL y la segunda para cotejar un lote ya generado.
+
+~~~powershell
+python database/fichas_sodes.py
+python database/fichas_sodes.py --comprobar
+python servidor_local.py --sodes-local
+~~~
+
+La exportación solicita la contraseña de postgres por terminal o mediante --ventana. La transacción es de solo lectura y usa una instantánea consistente. Se comprueban los códigos y las posiciones frente al GeoJSON autorizado. Se conservan las filas originales, nulos, identificadores y tipos documentados. Se ordenan los horizontes por el valor numérico de HOR_ORDER_NB sin modificar la cadena original. Las referencias y los diccionarios se recuperan solo por coincidencia literal en los registros seleccionados. Los casos sin correspondencia quedan señalados.
+
+La carpeta ignorada Calicatas/fichas_generadas contiene los JSON por perfil, manifiesto.json con recuentos y huellas SHA-256, y esquema.json con el diccionario de estructura. La revisión local genera Calicatas/diccionario_sodes.csv y Calicatas/revision_publicacion_sodes.md. El análisis automático de texto no acredita anonimización ni derechos de uso. Revisa antes de reemplazar un lote local. No compartas la carpeta, informes, capturas ni archivos privados.
+
+Si ya hay un servidor en el puerto 8010, ciérralo antes de iniciar la versión actual. En http://127.0.0.1:8010/#sodes-local pulsa **Seleccionar fichas_generadas** encima del mapa y elige exclusivamente esa subcarpeta. El diálogo del navegador puede indicar «Subir» al conceder acceso a los archivos. El selector usa la API local de archivos y comprueba el manifiesto en memoria. El servidor no entrega esos JSON. No se guardan en el almacenamiento web. Abre una calicata desde el mapa o el buscador y usa **Cerrar sesión privada** al terminar. Las teselas externas pueden revelar el área del mapa consultada. El selector queda desactivado en GitHub Pages y fuera del origen y fragmento locales indicados.
+
+El gráfico usa longitudes relativas y colores decorativos. Solo aparece con espesores positivos y sucesión continua de límites. El extremo inferior calculado se obtiene sumando el espesor al límite superior para la representación, bajo la hipótesis de escala común. No se añade al JSON como dato medido. No se asignan unidades a los análisis ni se normalizan códigos. Si el espesor falta, no es positivo o hay discontinuidades, la ficha presenta una secuencia sin escala.
+
+La validación técnica se puede ensayar con `python database/test_fichas_sodes.py`. Las fichas privadas no son una entrada válida para la publicación. Se necesita una proyección independiente con registros y campos expresamente autorizados.
+
 Los scripts leen exclusivamente las copias autorizadas en Calicatas. Git ignora esa carpeta, pero un servidor HTTP iniciado en la raíz podría servirla. Mantén el proyecto privado fuera de directorios compartidos y sirve solo un árbol web sin Calicatas. No incluyas esa carpeta en despliegues, sincronizaciones públicas ni paquetes.
 
 ## Ensayo en Windows

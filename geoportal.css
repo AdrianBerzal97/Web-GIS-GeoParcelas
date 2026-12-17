@@ -38,6 +38,74 @@
 #camposFichaSodes .sodes-aviso { border-color:#bb6d17; background:#fff5df; }
 #camposFichaSodes button { width:100%; min-height:38px; }
 
+.suelo-local {
+    display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:14px;
+    background:#e9f4ed; border:1px solid #a3c4b0; border-radius:10px; margin-bottom:12px;
+}
+.suelo-local label, .suelo-local button, .suelo-dialogo header button {
+    background:#15523f; border:1px solid #ffffff66; border-radius:7px; color:white;
+    padding:10px 14px; cursor:pointer; font:inherit;
+}
+.suelo-local label { position:relative; overflow:hidden; }
+.suelo-local input { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; }
+.suelo-local label:focus-within { outline:3px solid #b67518; }
+.suelo-local button:disabled { opacity:.5; cursor:default; }
+.suelo-dialogo {
+    width:min(940px,94vw); max-width:94vw; max-height:92dvh; padding:0;
+    border:0; border-radius:14px; color:#203e34; background:#fff; overflow:hidden;
+    box-shadow:0 12px 64px #0e241e55; font:15px/1.45 system-ui,sans-serif;
+}
+.suelo-dialogo[open] { display:flex; flex-direction:column; }
+.suelo-dialogo::backdrop { background:#0b241dcc; }
+.suelo-dialogo header {
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:#123e31; color:white; padding:16px 22px;
+}
+.suelo-dialogo header small { color:#bfe4d2; letter-spacing:.12em; font-size:11px; }
+.suelo-dialogo h2 { font-size:clamp(18px,3vw,25px); margin:3px 0 0; color:white; }
+.suelo-dialogo header button { flex-shrink:0; }
+.suelo-cuerpo { display:grid; grid-template-columns: minmax(210px,30%) minmax(0,1fr); overflow:auto; overscroll-behavior:contain; }
+.suelo-lateral { background:#f0f5f2; padding:20px; align-self:start; position:sticky; top:0; max-height:67dvh; overflow:auto; }
+.suelo-dialogo h3 { font-size:18px; margin:0 0 10px; color:#164e3c; }
+.suelo-dialogo h4 { margin:18px 0 6px; color:#32564b; font-size:15px; }
+.suelo-dialogo p { font-size:13px; margin:8px 0 14px; color:#4a6259; }
+.suelo-principal { padding:20px 24px; min-width:0; overflow-wrap:anywhere; }
+.suelo-principal h3:not(:first-child) { margin-top:24px; }
+.suelo-datos { margin:0; }
+.suelo-datos > div { display:grid; grid-template-columns: minmax(0,42%) minmax(0,1fr); gap:8px; padding:7px 0; border-bottom:1px solid #dde7e0; }
+.suelo-datos dt { font:12px/1.6 ui-monospace,monospace; color:#4e675b; }
+.suelo-datos dd { margin:0; white-space:pre-wrap; font-variant-numeric:tabular-nums; }
+.suelo-nulo { color:#68736e; font-style:italic; }
+.suelo-dialogo details { border:1px solid #cddcd4; margin:6px 0; border-radius:7px; padding:0 12px; }
+.suelo-dialogo summary { cursor:pointer; font-weight:600; padding:12px 0; }
+.suelo-dialogo details[open] { padding-bottom:12px; }
+.suelo-barra, .suelo-secuencia { display:flex; flex-direction:column; }
+.suelo-barra { height:clamp(270px,40dvh,410px); }
+.suelo-barra button, .suelo-secuencia button {
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+    border:0; margin:0; background:#285a58; box-shadow:inset 0 0 0 1px #fff;
+    color:white; cursor:pointer; padding:0 10px; font:14px system-ui; overflow:hidden;
+}
+.suelo-barra button { flex-basis:0; min-height:0; }
+.suelo-indice button {
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px;
+    background:white; color:#164e3c; text-align:left; font:13px system-ui; padding:9px;
+    border:1px solid #d3ded7; width:100%; min-height:40px; align-items:center;
+    cursor:pointer; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+.suelo-indice span { min-width:0; }
+.suelo-secuencia button { min-height:42px; }
+.suelo-barra button:nth-child(even), .suelo-secuencia button:nth-child(even) { background:#48638a; }
+.suelo-lateral button:is(:hover,:focus-visible,[aria-expanded=true]) { box-shadow:inset 0 0 0 3px #ffd17a; }
+@media (max-width:680px) {
+    .suelo-cuerpo { display:block; }
+    .suelo-lateral { position:static; max-height:none; padding:14px; }
+    .suelo-principal, .suelo-dialogo header { padding:14px; }
+    .suelo-datos > div { display:block; }
+    .suelo-datos dd { margin-top:3px; }
+    .suelo-dialogo header small { font-size:10px; }
+}
+
 .herramientas-geoportal {
     margin-top: 20px;
 }

@@ -43,5 +43,14 @@ class Visor(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    import argparse
+    import webbrowser
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sodes-local", action="store_true", help="Abrir el selector privado en el navegador")
+    args = parser.parse_args()
     with Servidor(("127.0.0.1", 8010), Visor) as servidor:
+        if args.sodes_local:
+            url = "http://127.0.0.1:8010/#sodes-local"
+            print(url)
+            webbrowser.open(url)
         servidor.serve_forever()

@@ -10,6 +10,7 @@
 !/geoportal.css
 !/mapa.js
 !/sodes-gis.js
+!/ficha-sodes.js
 !/servidor_local.py
 !/configuracion.js
 !/geoportal.js
@@ -94,6 +95,9 @@
 !/database/test_sodes.py
 !/database/exportar_sodes.py
 !/database/test_exportar_sodes.py
+!/database/fichas_sodes.py
+!/database/revision_sodes.py
+!/database/test_fichas_sodes.py
 
 # Copias locales, bases Access y bloqueos.
 /Calicatas/

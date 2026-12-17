@@ -1,3 +1,4 @@
+import { prepararRevision, mostrarFicha } from './ficha-sodes.js';
 const normal = texto => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 const analisis = ['A_PH', 'A_EC', 'A_CACO3', 'A_BDENSITY', 'A_SAND_TOT', 'A_SILT', 'A_CLAY',
     'A_OM', 'A_CEC', 'A_BASE_SAT_V'];
@@ -24,7 +25,14 @@ function campos(padre, pares) {
     }
 }
 
-async function fichaCientifica(panel, codigo) {
+async function fichaCientifica(panel, codigo, privada, punto) {
+    if (privada) {
+        const abrir = nodo(panel, 'button', 'Consultar ficha privada', 'boton-secundario');
+        abrir.type = 'button';
+        abrir.onclick = () => mostrarFicha(privada, punto);
+        abrir.click();
+        return;
+    }
     if (!fichasPublicadas.has(codigo)) {
         nodo(panel, 'p', 'Ficha científica pendiente de publicación.', 'sodes-pendiente');
         return;
@@ -111,7 +119,7 @@ export function iniciarSodes({ mapa, control, abrirFichaEntidad, procesarHerrami
         panel.hidden = false;
         ficha.scrollTop = 0;
         nodo(panel, 'div', 'Calicatas · Perfiles SODES', 'sodes-origen');
-        if (!fichasPublicadas.has(codigo)) fichaCientifica(panel, codigo);
+        if (!fichasPublicadas.has(codigo)) fichaCientifica(panel, codigo, privadas.get(codigo), punto);
         nodo(panel, 'h4', 'Localización');
         campos(panel, [['Latitud', punto.lat.toFixed(7) + '°'], ['Longitud', punto.lng.toFixed(7) + '°'],
             ['Sistema', 'EPSG:4326']]);
@@ -193,5 +201,6 @@ export function iniciarSodes({ mapa, control, abrirFichaEntidad, procesarHerrami
         return items.filter(i => normal(i.codigo).includes(q) || normal(i.localidad).includes(q))
             .map(i => ({ nombre: i.codigo + ' · ' + i.localidad, abrir: () => seleccionar(i) }));
     }
+    const privadas = prepararRevision(cargar, deseleccionar);
     return { buscar, deseleccionar };
 }
