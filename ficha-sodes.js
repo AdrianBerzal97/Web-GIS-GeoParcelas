@@ -304,10 +304,7 @@ function enlazar(controles, bloques, lateral) {
 }
 
 async function inventarios(codigo) {
-    // El inventario aún no tiene autorización de publicación.
-    if (!['127.0.0.1','localhost','[::1]'].includes(location.hostname)) return [];
-    const respuesta = await fetch('./datos/vegetacion/especies_localidades.json', {cache:'no-store'});
-    if (respuesta.status === 204 || respuesta.status === 404) return [];
+    const respuesta = await fetch(new URL('./datos/vegetacion/especies_localidades.json', import.meta.url));
     if (!respuesta.ok) throw Error();
     const {registros} = await respuesta.json();
     return registros.filter(r => [r.codigos, r.contextoLocalidad].some(

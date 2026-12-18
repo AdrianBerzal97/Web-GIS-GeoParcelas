@@ -277,8 +277,12 @@ The **Calicatas destacadas** legend symbol marks HU009 (Saqués), NA017 (Arce) a
 
 ## Vegetation in SODES profile sheets
 
-Run `python servidor_local.py`, open http://127.0.0.1:8010/ and search for a SODES profile. **Consultar especies vegetales** expands the section within the sheet. GitHub Pages displays the empty state. The dominance tables in `Especies_Localizacion.docx` have been checked locally. The document lists general sources without row-level citations or a licence for the tables. Data publication awaits permission. Optional `nombresCompletos` entries display expanded names alongside the original abbreviations. Codes in `contextoLocalidad` only display alternative groups without assigning them to a profile. The SODES licence does not establish permission for this independent source.
+Search for a profile and select **Consultar especies vegetales**. GitHub Pages serves the [static inventory](datos/vegetacion/especies_localidades.json) directly. **Volver a la ficha edafológica** closes the section.
 
-The local server accepts the Git-ignored `datos/vegetacion/especies_localidades.json`. Its root contains a `registros` array. Each entry has a stable `id`, original `localidad`, optional `grupo`, `G1`, `G2`, `L1`, `L2`, explicit `codigos` array, `precision` (localidad, grupo or perfil), `fuente` and `notas`. Preserve spelling and order, using null for missing values. G and L indicate grasses and legumes, 1 and 2 indicate primary and secondary without percentages. Names are never used as join keys. Leave unsupported links uncoded. Keep priority and richness data and their notes separate.
+Tables 1–4 of *Especies_Localizacion.docx* provide 31 inventories for 30 localities. G1 and G2 (grasses) and L1 and L2 (legumes) preserve spelling and order. The numbers indicate primary and secondary ranks without percentages. Original abbreviations appear alongside expanded names from `nombresCompletos`. Priority lists and richness data are excluded.
+
+The explicit `codigos` list links 45 profiles by locality. Arce covers both points. The Linás/Linas de Broto spelling difference was reviewed. In Torla, `contextoLocalidad` displays two groups without assigning either to any of the five profiles. The tables do not identify SODES codes or establish observations at specific coordinates.
+
+The document provider authorised JSON publication. No additional licence is stated for the tables and the SODES licence is not applied to them. The JSON includes the document’s general references, including Gobierno de Navarra, MITECO, Gobierno de Aragón, Generalitat de Catalunya, GBIF España and CSIC. The document gives no row-specific citations. Each record retains its source table and row.
 
 For PostgreSQL, use an inventory table and a junction table keyed by inventory ID and SODES code, with foreign keys, scope and evidence per link. Reuse profile geometry without treating locality data as point observations.

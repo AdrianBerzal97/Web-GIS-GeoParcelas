@@ -30,6 +30,9 @@
 !/generar-raster-terreno.py
 !/datos/
 /datos/*
+!/datos/vegetacion/
+/datos/vegetacion/*
+!/datos/vegetacion/especies_localidades.json
 !/datos/sodes/
 /datos/sodes/*
 !/datos/sodes/perfiles.geojson
@@ -147,6 +150,7 @@
 !/database/sodes_access.py
 !/database/SODES.md
 !/database/test_sodes.py
+!/database/test_vegetacion.py
 !/database/exportar_sodes.py
 !/database/test_exportar_sodes.py
 !/database/fichas_sodes.py

@@ -1,0 +1,658 @@
+{
+  "fuente": "Especies_Localizacion.docx · Gramíneas y leguminosas dominantes · tablas 1 a 4",
+  "derechos": "Publicación del JSON autorizada por quien aportó el documento. Sin licencia adicional de reutilización declarada. Fuente independiente de SODES.",
+  "referenciasGenerales": [
+    "https://www.aragon.es/biodiversidad/especies-protegidas/atlas-de-flora-vascular-de-aragon",
+    "https://polired.upm.es/index.php/pastos",
+    "https://www.miteco.gob.es/es/biodiversidad/temas/espacios-protegidos/red-natura-2000/rn_tip_hab_esp_tipos_habitat_ic.html",
+    "https://www.miteco.gob.es/es/biodiversidad/servicios/banco-datos-naturaleza/informacion-disponible/atlas_manual_habitats_espanioles.html",
+    "https://geoportal.navarra.es/es/visores",
+    "https://datos.gbif.es/",
+    "https://digital.csic.es/",
+    "https://www.miteco.gob.es/es/biodiversidad/temas/espacios-protegidos/red-natura-2000/rn_fichas_be_formaciones_herbosas.html",
+    "https://colecciones.rjb.csic.es/",
+    "https://www.navarra.es/NR/rdonlyres/00075f2b/bhogqdcfsidiwsjyrmjinibpexhetmxt/Fichaspastoscomp.pdf",
+    "https://dialnet.unirioja.es/",
+    "https://www.navarra.es/NR/rdonlyres/18C84DF5-136B-4345-BE14-82424DF38269/0/PastosCatalogoweb.pdf",
+    "https://mediambient.gencat.cat/es/05_ambits_dactuacio/patrimoni_natural/sistemes_dinformacio/banc_de_dades_de_biodiversitat/",
+    "https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/biodiversidad/regiones-biogeograficas.html"
+  ],
+  "registros": [
+    {
+      "id": "veg-01-01",
+      "localidadOriginal": "San Sebastián",
+      "localidad": "San Sebastián",
+      "grupo": null,
+      "codigos": [
+        "SS010"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 1, fila 1 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L2": "Trifolium pratense"
+      },
+      "G1": "Lolium perenne",
+      "G2": "Cynosurus cristatus",
+      "L1": "Trifolium repens",
+      "L2": "T. pratense"
+    },
+    {
+      "id": "veg-01-02",
+      "localidadOriginal": "Endara",
+      "localidad": "Endara",
+      "grupo": null,
+      "codigos": [
+        "SS012"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 1, fila 2 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L1": "Trifolium repens"
+      },
+      "G1": "Agrostis capillaris",
+      "G2": "Festuca rubra",
+      "L1": "T. repens",
+      "L2": "Lotus corniculatus"
+    },
+    {
+      "id": "veg-01-03",
+      "localidadOriginal": "Oronoz",
+      "localidad": "Oronoz",
+      "grupo": null,
+      "codigos": [
+        "NA003"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 1, fila 3 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L1": "Trifolium repens",
+        "L2": "Trifolium pratense"
+      },
+      "G1": "Agrostis capillaris",
+      "G2": "Cynosurus cristatus",
+      "L1": "T. repens",
+      "L2": "T. pratense"
+    },
+    {
+      "id": "veg-01-04",
+      "localidadOriginal": "Arano",
+      "localidad": "Arano",
+      "grupo": null,
+      "codigos": [
+        "NA007"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 1, fila 4 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L1": "Trifolium repens"
+      },
+      "G1": "Agrostis capillaris",
+      "G2": "Festuca rubra",
+      "L1": "T. repens",
+      "L2": "Lotus corniculatus"
+    },
+    {
+      "id": "veg-01-05",
+      "localidadOriginal": "Larraun",
+      "localidad": "Larraun",
+      "grupo": null,
+      "codigos": [
+        "NA005",
+        "NA006",
+        "NA008",
+        "NA014"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 1, fila 5 de datos",
+      "notas": "La tabla no distingue los perfiles de esta localidad. No acredita inventarios individuales idénticos.",
+      "nombresCompletos": {
+        "L1": "Trifolium repens",
+        "L2": "Trifolium pratense"
+      },
+      "G1": "Festuca rubra",
+      "G2": "Agrostis capillaris",
+      "L1": "T. repens",
+      "L2": "T. pratense"
+    },
+    {
+      "id": "veg-01-06",
+      "localidadOriginal": "Urrobi",
+      "localidad": "Urrobi",
+      "grupo": null,
+      "codigos": [
+        "NA018"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 1, fila 6 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L1": "Trifolium repens"
+      },
+      "G1": "Festuca rubra",
+      "G2": "Agrostis capillaris",
+      "L1": "T. repens",
+      "L2": "Lotus corniculatus"
+    },
+    {
+      "id": "veg-01-07",
+      "localidadOriginal": "Arce (ambos puntos)",
+      "localidad": "Arce",
+      "grupo": null,
+      "codigos": [
+        "NA017",
+        "NA019"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 1, fila 7 de datos",
+      "notas": "El documento indica «ambos puntos», sin identificar códigos ni coordenadas.",
+      "nombresCompletos": {
+        "L2": "Trifolium montanum"
+      },
+      "G1": "Festuca rubra",
+      "G2": "Bromopsis erecta",
+      "L1": "Lotus corniculatus",
+      "L2": "T. montanum"
+    },
+    {
+      "id": "veg-01-08",
+      "localidadOriginal": "Ergoiena",
+      "localidad": "Ergoiena",
+      "grupo": null,
+      "codigos": [
+        "NA012"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 1, fila 8 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L1": "Trifolium repens"
+      },
+      "G1": "Agrostis capillaris",
+      "G2": "Festuca rubra",
+      "L1": "T. repens",
+      "L2": "Lotus corniculatus"
+    },
+    {
+      "id": "veg-01-09",
+      "localidadOriginal": "Mélida",
+      "localidad": "Mélida",
+      "grupo": null,
+      "codigos": [
+        "NA043"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 1, fila 9 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {},
+      "G1": "Brachypodium retusum",
+      "G2": "Lygeum spartum",
+      "L1": "Medicago spp.",
+      "L2": "Ononis spp."
+    },
+    {
+      "id": "veg-02-01",
+      "localidadOriginal": "Aísa",
+      "localidad": "Aísa",
+      "grupo": null,
+      "codigos": [
+        "HU116"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 2, fila 1 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {},
+      "G1": "Bromopsis erecta",
+      "G2": "Festuca rubra",
+      "L1": "Lotus corniculatus",
+      "L2": "Trifolium montanum"
+    },
+    {
+      "id": "veg-02-02",
+      "localidadOriginal": "Sallent de Gállego",
+      "localidad": "Sallent de Gállego",
+      "grupo": null,
+      "codigos": [
+        "HU006",
+        "HU008"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 2, fila 2 de datos",
+      "notas": "La tabla no distingue los perfiles de esta localidad. No acredita inventarios individuales idénticos.",
+      "nombresCompletos": {
+        "L1": "Trifolium alpinum"
+      },
+      "G1": "Nardus stricta",
+      "G2": "Festuca eskia",
+      "L1": "T. alpinum",
+      "L2": "Lotus corniculatus"
+    },
+    {
+      "id": "veg-02-03",
+      "localidadOriginal": "El Portalet",
+      "localidad": "El Portalet",
+      "grupo": null,
+      "codigos": [
+        "HU007"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 2, fila 3 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L1": "Trifolium alpinum",
+        "L2": "Trifolium thalii"
+      },
+      "G1": "Nardus stricta",
+      "G2": "Festuca eskia",
+      "L1": "T. alpinum",
+      "L2": "T. thalii"
+    },
+    {
+      "id": "veg-02-04",
+      "localidadOriginal": "Panticosa",
+      "localidad": "Panticosa",
+      "grupo": null,
+      "codigos": [
+        "HU010"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 2, fila 4 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L1": "Trifolium alpinum"
+      },
+      "G1": "Nardus stricta",
+      "G2": "Festuca eskia",
+      "L1": "T. alpinum",
+      "L2": "Lotus corniculatus"
+    },
+    {
+      "id": "veg-02-05",
+      "localidadOriginal": "Torla (puntos alpinos)",
+      "localidad": "Torla",
+      "grupo": "puntos alpinos",
+      "codigos": [],
+      "contextoLocalidad": [
+        "HU108",
+        "HU109",
+        "HU110",
+        "HU111",
+        "HU117"
+      ],
+      "precision": "grupo",
+      "fuente": "Especies_Localizacion.docx · tabla 2, fila 5 de datos",
+      "notas": "La tabla distingue puntos alpinos y prados montanos sin identificar qué códigos pertenecen a cada grupo.",
+      "nombresCompletos": {
+        "L1": "Trifolium alpinum",
+        "L2": "Trifolium repens"
+      },
+      "G1": "Nardus stricta",
+      "G2": "Festuca nigrescens",
+      "L1": "T. alpinum",
+      "L2": "T. repens"
+    },
+    {
+      "id": "veg-02-06",
+      "localidadOriginal": "Torla (prados montanos)",
+      "localidad": "Torla",
+      "grupo": "prados montanos",
+      "codigos": [],
+      "contextoLocalidad": [
+        "HU108",
+        "HU109",
+        "HU110",
+        "HU111",
+        "HU117"
+      ],
+      "precision": "grupo",
+      "fuente": "Especies_Localizacion.docx · tabla 2, fila 6 de datos",
+      "notas": "La tabla distingue puntos alpinos y prados montanos sin identificar qué códigos pertenecen a cada grupo.",
+      "nombresCompletos": {
+        "L1": "Trifolium repens"
+      },
+      "G1": "Festuca rubra",
+      "G2": "Agrostis capillaris",
+      "L1": "T. repens",
+      "L2": "Lotus corniculatus"
+    },
+    {
+      "id": "veg-02-07",
+      "localidadOriginal": "Linás de Broto",
+      "localidad": "Linás de Broto",
+      "grupo": null,
+      "codigos": [
+        "HU056"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 2, fila 7 de datos",
+      "notas": "Variante ortográfica revisada. En SODES figura «Linas de Broto».",
+      "nombresCompletos": {
+        "L2": "Trifolium montanum"
+      },
+      "G1": "Bromopsis erecta",
+      "G2": "Festuca rubra",
+      "L1": "Lotus corniculatus",
+      "L2": "T. montanum"
+    },
+    {
+      "id": "veg-02-08",
+      "localidadOriginal": "Fanlo",
+      "localidad": "Fanlo",
+      "grupo": null,
+      "codigos": [
+        "HU018",
+        "HU019",
+        "HU058",
+        "HU065",
+        "HU066",
+        "HU118"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 2, fila 8 de datos",
+      "notas": "La tabla no distingue los perfiles de esta localidad. No acredita inventarios individuales idénticos.",
+      "nombresCompletos": {
+        "L2": "Trifolium montanum"
+      },
+      "G1": "Bromopsis erecta",
+      "G2": "Festuca rubra",
+      "L1": "Lotus corniculatus",
+      "L2": "T. montanum"
+    },
+    {
+      "id": "veg-02-09",
+      "localidadOriginal": "Saqués",
+      "localidad": "Saqués",
+      "grupo": null,
+      "codigos": [
+        "HU009"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 2, fila 9 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L2": "Trifolium repens"
+      },
+      "G1": "Bromopsis erecta",
+      "G2": "Festuca rubra",
+      "L1": "Lotus corniculatus",
+      "L2": "T. repens"
+    },
+    {
+      "id": "veg-03-01",
+      "localidadOriginal": "Bielsa",
+      "localidad": "Bielsa",
+      "grupo": null,
+      "codigos": [
+        "HU061"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 3, fila 1 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {},
+      "G1": "Festuca rubra",
+      "G2": "Bromopsis erecta",
+      "L1": "Lotus corniculatus",
+      "L2": "Trifolium montanum"
+    },
+    {
+      "id": "veg-03-02",
+      "localidadOriginal": "Serveto",
+      "localidad": "Serveto",
+      "grupo": null,
+      "codigos": [
+        "HU060"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 3, fila 2 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L2": "Trifolium montanum"
+      },
+      "G1": "Bromopsis erecta",
+      "G2": "Festuca rubra",
+      "L1": "Lotus corniculatus",
+      "L2": "T. montanum"
+    },
+    {
+      "id": "veg-03-03",
+      "localidadOriginal": "Plan",
+      "localidad": "Plan",
+      "grupo": null,
+      "codigos": [
+        "HU062",
+        "HU063"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 3, fila 3 de datos",
+      "notas": "La tabla no distingue los perfiles de esta localidad. No acredita inventarios individuales idénticos.",
+      "nombresCompletos": {
+        "L1": "Trifolium pratense",
+        "L2": "Trifolium repens"
+      },
+      "G1": "Dactylis glomerata",
+      "G2": "Arrhenatherum elatius",
+      "L1": "T. pratense",
+      "L2": "T. repens"
+    },
+    {
+      "id": "veg-03-04",
+      "localidadOriginal": "Benasque",
+      "localidad": "Benasque",
+      "grupo": null,
+      "codigos": [
+        "HU022",
+        "HU023"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 3, fila 4 de datos",
+      "notas": "La tabla no distingue los perfiles de esta localidad. No acredita inventarios individuales idénticos.",
+      "nombresCompletos": {
+        "L1": "Trifolium repens"
+      },
+      "G1": "Festuca rubra",
+      "G2": "Agrostis capillaris",
+      "L1": "T. repens",
+      "L2": "Lotus corniculatus"
+    },
+    {
+      "id": "veg-03-05",
+      "localidadOriginal": "Bisaurri",
+      "localidad": "Bisaurri",
+      "grupo": null,
+      "codigos": [
+        "HU030"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 3, fila 5 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L2": "Trifolium montanum"
+      },
+      "G1": "Bromopsis erecta",
+      "G2": "Festuca rubra",
+      "L1": "Lotus corniculatus",
+      "L2": "T. montanum"
+    },
+    {
+      "id": "veg-03-06",
+      "localidadOriginal": "Bestué",
+      "localidad": "Bestué",
+      "grupo": null,
+      "codigos": [
+        "HU057"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 3, fila 6 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {},
+      "G1": "Bromopsis erecta",
+      "G2": "Festuca rubra",
+      "L1": "Anthyllis vulneraria",
+      "L2": "Lotus corniculatus"
+    },
+    {
+      "id": "veg-03-07",
+      "localidadOriginal": "Seira",
+      "localidad": "Seira",
+      "grupo": null,
+      "codigos": [
+        "HU029"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 3, fila 7 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L2": "Trifolium montanum"
+      },
+      "G1": "Bromopsis erecta",
+      "G2": "Brachypodium rupestre",
+      "L1": "Lotus corniculatus",
+      "L2": "T. montanum"
+    },
+    {
+      "id": "veg-03-08",
+      "localidadOriginal": "Bonansa",
+      "localidad": "Bonansa",
+      "grupo": null,
+      "codigos": [
+        "HU031"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 3, fila 8 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L1": "Trifolium repens"
+      },
+      "G1": "Festuca rubra",
+      "G2": "Bromopsis erecta",
+      "L1": "T. repens",
+      "L2": "Lotus corniculatus"
+    },
+    {
+      "id": "veg-03-09",
+      "localidadOriginal": "Ballobar",
+      "localidad": "Ballobar",
+      "grupo": null,
+      "codigos": [
+        "HU103"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 3, fila 9 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {},
+      "G1": "Brachypodium retusum",
+      "G2": "Lygeum spartum",
+      "L1": "Medicago spp.",
+      "L2": "Ononis spp."
+    },
+    {
+      "id": "veg-03-10",
+      "localidadOriginal": "Fraella",
+      "localidad": "Fraella",
+      "grupo": null,
+      "codigos": [
+        "HU041",
+        "HU042"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 3, fila 10 de datos",
+      "notas": "La tabla no distingue los perfiles de esta localidad. No acredita inventarios individuales idénticos.",
+      "nombresCompletos": {},
+      "G1": "Brachypodium retusum",
+      "G2": "Koeleria vallesiana",
+      "L1": "Medicago spp.",
+      "L2": "Ononis spp."
+    },
+    {
+      "id": "veg-04-01",
+      "localidadOriginal": "Alto Arán",
+      "localidad": "Alto Arán",
+      "grupo": null,
+      "codigos": [
+        "L001"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 4, fila 1 de datos",
+      "notas": "Correspondencia por localidad. El documento no indica códigos SODES.",
+      "nombresCompletos": {
+        "L2": "Trifolium repens"
+      },
+      "G1": "Nardus stricta",
+      "G2": "Festuca nigrescens",
+      "L1": "Trifolium alpinum",
+      "L2": "T. repens"
+    },
+    {
+      "id": "veg-04-02",
+      "localidadOriginal": "Espot",
+      "localidad": "Espot",
+      "grupo": null,
+      "codigos": [
+        "L002",
+        "L003",
+        "L004"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 4, fila 2 de datos",
+      "notas": "La tabla no distingue los perfiles de esta localidad. No acredita inventarios individuales idénticos.",
+      "nombresCompletos": {
+        "L1": "Trifolium alpinum",
+        "L2": "Trifolium thalii"
+      },
+      "G1": "Nardus stricta",
+      "G2": "Festuca eskia",
+      "L1": "T. alpinum",
+      "L2": "T. thalii"
+    },
+    {
+      "id": "veg-04-03",
+      "localidadOriginal": "Sunyer",
+      "localidad": "Sunyer",
+      "grupo": null,
+      "codigos": [
+        "L026",
+        "L050"
+      ],
+      "contextoLocalidad": [],
+      "precision": "localidad",
+      "fuente": "Especies_Localizacion.docx · tabla 4, fila 3 de datos",
+      "notas": "La tabla no distingue los perfiles de esta localidad. No acredita inventarios individuales idénticos.",
+      "nombresCompletos": {},
+      "G1": "Brachypodium retusum",
+      "G2": "Lygeum spartum",
+      "L1": "Medicago spp.",
+      "L2": "Ononis spp."
+    }
+  ]
+}
