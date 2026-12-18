@@ -268,3 +268,12 @@ Las [50 fichas públicas](datos/sodes/fichas) incluyen 165 horizontes y 74 campo
 Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). [Georeferenced Spanish Soil Profile Database (SODES), v1.0](https://doi.org/10.5281/zenodo.5094759). Zenodo. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [PDF](https://doi.org/10.5281/zenodo.5094729).
 
 La leyenda **Calicatas destacadas** identifica HU009 (Saqués), NA017 (Arce) y NA043 (Mélida) con una estrella sobre un círculo verde. Los 50 perfiles permanecen en la misma capa.
+
+
+## Vegetación en las fichas SODES
+
+Ejecuta `python servidor_local.py`, abre http://127.0.0.1:8010/ y busca una calicata SODES. **Consultar especies vegetales** despliega la consulta sin cerrar la ficha. En GitHub Pages aparece el estado sin datos. El documento solicitado, `Especies_Localizacion.docx`, está pendiente de recepción, cotejo bibliográfico y revisión de derechos. La licencia de SODES no acredita permisos para esta fuente independiente.
+
+El servidor local admite `datos/vegetacion/especies_localidades.json`, excluido de Git. La raíz contiene una lista `registros`. Cada entrada lleva `id` estable, `localidad` original, `grupo` opcional, `G1`, `G2`, `L1`, `L2`, `codigos` (lista explícita), `precision` (localidad, grupo o perfil), `fuente` y `notas`. Conserva grafías y orden, con null para valores ausentes. G y L indican gramíneas y leguminosas, 1 y 2 indican principal y secundaria sin porcentajes. No se cruza por nombre. Deja sin códigos las asociaciones injustificadas. Conserva separados los datos de prioridad y riqueza y sus notas.
+
+Para PostgreSQL se recomienda una tabla de inventarios y una tabla puente con clave compuesta de inventario y código SODES, claves externas, alcance y evidencia de cada vínculo. Reutiliza la geometría del perfil sin atribuir observaciones puntuales a datos locales.

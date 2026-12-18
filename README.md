@@ -273,3 +273,12 @@ The [50 public profiles](datos/sodes/fichas) contain 165 horizons and 74 distinc
 Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). [Georeferenced Spanish Soil Profile Database (SODES), v1.0](https://doi.org/10.5281/zenodo.5094759). Zenodo. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [PDF](https://doi.org/10.5281/zenodo.5094729).
 
 The **Calicatas destacadas** legend symbol marks HU009 (Saqués), NA017 (Arce) and NA043 (Mélida) with a star on a green circle. All 50 profiles remain in the same layer.
+
+
+## Vegetation in SODES profile sheets
+
+Run `python servidor_local.py`, open http://127.0.0.1:8010/ and search for a SODES profile. **Consultar especies vegetales** expands the section within the sheet. GitHub Pages displays the empty state. The requested `Especies_Localizacion.docx` awaits receipt, bibliographic checks and rights review. The SODES licence does not establish permission for this independent source.
+
+The local server accepts the Git-ignored `datos/vegetacion/especies_localidades.json`. Its root contains a `registros` array. Each entry has a stable `id`, original `localidad`, optional `grupo`, `G1`, `G2`, `L1`, `L2`, explicit `codigos` array, `precision` (localidad, grupo or perfil), `fuente` and `notas`. Preserve spelling and order, using null for missing values. G and L indicate grasses and legumes, 1 and 2 indicate primary and secondary without percentages. Names are never used as join keys. Leave unsupported links uncoded. Keep priority and richness data and their notes separate.
+
+For PostgreSQL, use an inventory table and a junction table keyed by inventory ID and SODES code, with foreign keys, scope and evidence per link. Reuse profile geometry without treating locality data as point observations.

@@ -14,6 +14,9 @@ PUBLICOS = {
 }
 
 
+VEGETACION = "datos/vegetacion/especies_localidades.json"
+
+
 class Servidor(ThreadingHTTPServer):
     request_queue_size = 64
 
@@ -25,7 +28,11 @@ class Visor(SimpleHTTPRequestHandler):
             ruta = unquote(urlsplit(self.path).path, errors="strict")
             nombre = "index.html" if ruta == "/" else ruta[1:]
             archivo = RAIZ / nombre
-            if (not ruta.startswith("/") or nombre not in PUBLICOS or
+            if nombre == VEGETACION and not archivo.exists():
+                self.send_response(204)
+                self.end_headers()
+                return None
+            if (not ruta.startswith("/") or (nombre not in PUBLICOS and nombre != VEGETACION) or
                     archivo.resolve(strict=True) != archivo or not archivo.is_file()):
                 raise ValueError()
         except (ValueError, OSError):

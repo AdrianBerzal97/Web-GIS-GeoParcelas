@@ -303,6 +303,74 @@ function enlazar(controles, bloques, lateral) {
     });
 }
 
+async function inventarios(codigo) {
+    // El inventario aún no tiene autorización de publicación.
+    if (!['127.0.0.1','localhost','[::1]'].includes(location.hostname)) return [];
+    const respuesta = await fetch('./datos/vegetacion/especies_localidades.json', {cache:'no-store'});
+    if (respuesta.status === 204 || respuesta.status === 404) return [];
+    if (!respuesta.ok) throw Error();
+    const {registros} = await respuesta.json();
+    return registros.filter(r => Array.isArray(r.codigos) && r.codigos.includes(codigo));
+}
+
+function consultaVegetal(principal, ficha) {
+    const zona = el(principal,'div','','suelo-vegetacion');
+    const etiqueta = 'Consultar especies vegetales';
+    const abrir = boton(zona,'',etiqueta);
+    abrir.textContent = etiqueta;
+    const panel = el(zona,'section');
+    panel.id = 'especiesSuelo';
+    panel.hidden = true;
+    abrir.setAttribute('aria-controls',panel.id);
+    abrir.setAttribute('aria-expanded','false');
+    const titulo = el(panel,'h3','Especies vegetales · '+ficha.localidad);
+    titulo.tabIndex = -1;
+    const contenido = el(panel,'div');
+    contenido.setAttribute('aria-live','polite');
+    const volver = boton(panel,'','Volver a la ficha edafológica');
+    volver.textContent = 'Volver a la ficha edafológica';
+    function cerrar() {
+        panel.hidden = true;
+        abrir.setAttribute('aria-expanded','false');
+        abrir.focus();
+    }
+    volver.onclick = cerrar;
+    abrir.onclick = async () => {
+        if (!panel.hidden) return cerrar();
+        panel.hidden = false;
+        abrir.setAttribute('aria-expanded','true');
+        titulo.focus();
+        contenido.textContent = 'Consultando…';
+        try {
+            const filas = await inventarios(ficha.codigo);
+            contenido.replaceChildren();
+            if (!filas.length) {
+                contenido.textContent = 'No hay información de especies asociada a este perfil.';
+                return;
+            }
+            el(contenido,'p','Las especies se atribuyen a la localidad o al grupo indicado en el documento. No se confirma su presencia en la coordenada exacta de esta calicata.','suelo-alerta');
+            for (const r of filas) {
+                el(contenido,'h4',[r.localidad,r.grupo].filter(Boolean).join(' · '));
+                const lista = el(contenido,'dl','','suelo-datos');
+                for (const [nombre,prefijo] of [['Gramíneas','G'],['Leguminosas','L']]) {
+                    const fila = el(lista,'div');
+                    el(fila,'dt',nombre);
+                    const valores = el(fila,'dd');
+                    for (const clave of [prefijo+'1',prefijo+'2']) {
+                        const linea = el(valores,'div',clave+' · ');
+                        el(linea,'i',r[clave] || 'Sin dato');
+                    }
+                }
+                el(contenido,'p','Fuente de vegetación · '+r.fuente+' · Alcance de la asociación · '+r.precision);
+                if (r.notas) el(contenido,'p',r.notas);
+            }
+            el(contenido,'p','1 indica la especie principal y 2 la secundaria. El orden no expresa porcentajes.');
+        } catch {
+            contenido.textContent = 'No se pudo consultar la vegetación. Cierra la sección y vuelve a intentarlo.';
+        }
+    };
+}
+
 export function mostrarFicha(f, punto) {
     document.querySelector('.suelo-dialogo')?.remove();
     const modal = el(document.fullscreenElement || document.body, 'dialog', '', 'suelo-dialogo');
@@ -328,6 +396,7 @@ export function mostrarFicha(f, punto) {
     principal.tabIndex = 0;
     principal.setAttribute('role','region');
     principal.setAttribute('aria-label','Información científica del perfil');
+    consultaVegetal(principal,f);
     const provincia = f.catalogos.find(c => c.tabla === 'PROV_CODE' && c.codigo === f.perfil.PROV_CODE);
     el(principal,'h3','Identificación del perfil');
     campos(principal,{...f.perfil, Localidad:f.localidad, PROV_NAME:provincia?.atributos?.PROV_NAME},
