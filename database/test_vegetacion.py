@@ -34,6 +34,7 @@ class Vegetacion(unittest.TestCase):
         self.assertIs(por_codigo['NA017'], por_codigo['NA019'])
         for codigo, nombres in {
             'HU009': ['Bromopsis erecta', 'Festuca rubra', 'Lotus corniculatus', 'Trifolium repens'],
+            'HU029': ['Bromopsis erecta', 'Brachypodium rupestre', 'Lotus corniculatus', 'Trifolium montanum'],
             'NA017': ['Festuca rubra', 'Bromopsis erecta', 'Lotus corniculatus', 'Trifolium montanum'],
             'NA043': ['Brachypodium retusum', 'Lygeum spartum', 'Medicago spp.', 'Ononis spp.'],
         }.items():

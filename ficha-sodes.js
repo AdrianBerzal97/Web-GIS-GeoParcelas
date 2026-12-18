@@ -303,12 +303,28 @@ function enlazar(controles, bloques, lateral) {
     });
 }
 
-async function inventarios(codigo) {
-    const respuesta = await fetch(new URL('./datos/vegetacion/especies_localidades.json', import.meta.url));
+function codigoVegetacion(valor) {
+    if (typeof valor !== 'string') throw Error();
+    const codigo = valor.trim().toUpperCase();
+    if (!/^[A-Z]{1,2}\d{3}$/.test(codigo)) throw Error();
+    return codigo;
+}
+
+async function inventarios(valor) {
+    const codigo = codigoVegetacion(valor);
+    const url = new URL('./datos/vegetacion/especies_localidades.json', import.meta.url);
+    const respuesta = await fetch(url, {cache:'no-cache'});
     if (!respuesta.ok) throw Error();
     const {registros} = await respuesta.json();
-    return registros.filter(r => [r.codigos, r.contextoLocalidad].some(
-        lista => Array.isArray(lista) && lista.includes(codigo)));
+    if (!Array.isArray(registros)) throw Error();
+    const filas = [];
+    for (const r of registros) {
+        if (!Array.isArray(r.codigos) || !Array.isArray(r.contextoLocalidad)) throw Error();
+        const asociado = r.codigos.map(codigoVegetacion).includes(codigo);
+        const contexto = r.contextoLocalidad.map(codigoVegetacion).includes(codigo);
+        if (asociado || contexto) filas.push({registro:r, contexto});
+    }
+    return filas;
 }
 
 function consultaVegetal(principal, ficha) {
@@ -347,8 +363,7 @@ function consultaVegetal(principal, ficha) {
                 return;
             }
             el(contenido,'p','Las especies se atribuyen a la localidad o al grupo indicado en el documento. No se confirma su presencia en la coordenada exacta de esta calicata.','suelo-alerta');
-            for (const r of filas) {
-                const contexto = r.contextoLocalidad?.includes(ficha.codigo);
+            for (const {registro:r, contexto} of filas) {
                 el(contenido,'h4',[r.localidad,r.grupo].filter(Boolean).join(' · '));
                 if (contexto) el(contenido,'p','Grupo sin asignar a este perfil. Se muestra solo como contexto de la localidad.','suelo-alerta');
                 const lista = el(contenido,'dl','','suelo-datos');
@@ -369,7 +384,7 @@ function consultaVegetal(principal, ficha) {
             }
             el(contenido,'p','1 indica la especie principal y 2 la secundaria. El orden no expresa porcentajes.');
         } catch {
-            contenido.textContent = 'No se pudo consultar la vegetación. Cierra la sección y vuelve a intentarlo.';
+            contenido.textContent = 'No se pudo cargar o validar el inventario de especies. Cierra la sección y vuelve a intentarlo.';
         }
     };
 }

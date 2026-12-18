@@ -274,6 +274,8 @@ La leyenda **Calicatas destacadas** identifica HU009 (Saqués), NA017 (Arce) y N
 
 Busca una calicata y pulsa **Consultar especies vegetales**. GitHub Pages sirve el [inventario estático](datos/vegetacion/especies_localidades.json) desde el propio visor. **Volver a la ficha edafológica** cierra la sección.
 
+La consulta revalida el JSON y compara solo los códigos explícitos, ignorando mayúsculas y espacios exteriores. Si falla la carga o la estructura de las asociaciones es inválida, aparece un aviso distinto del mensaje de perfil sin coincidencias.
+
 Las tablas 1 a 4 de *Especies_Localizacion.docx* aportan 31 inventarios de 30 localidades. Se conservan el orden y las grafías de G1 y G2 (gramíneas) y L1 y L2 (leguminosas). Los índices indican principal y secundaria, sin porcentajes. El panel muestra las abreviaturas originales junto a sus desarrollos en `nombresCompletos`. Se excluyen las listas de prioridad y riqueza.
 
 La lista explícita `codigos` vincula 45 perfiles por localidad. Arce incluye ambos puntos. Se revisó la variante Linás/Linas de Broto. En Torla, `contextoLocalidad` permite consultar dos grupos sin asignarlos a ninguno de los cinco perfiles. Las tablas no identifican códigos SODES ni acreditan observaciones en coordenadas concretas.

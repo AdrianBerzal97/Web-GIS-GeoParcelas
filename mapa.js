@@ -12,7 +12,7 @@ import { iniciarComparacionForestal } from './forestal-comparativo.js';
 import { iniciarAnalisisIncendios } from './analisis-incendios.js';
 import { iniciarSigpac, atributosSigpac } from './sigpac-gis.js';
 import { iniciarControlTematico } from './control-tematico-gis.js';
-import { iniciarSodes } from './sodes-gis.js';
+import { iniciarSodes } from './sodes-gis.js?v=veg2';
 import { iniciarPerimetrosIncendios, avisoDatumIncendios, creditoIncendios } from './incendios-gis.js';
 import { iniciarTerreno } from './terreno-gis.js';
 import { iniciarVerticesParcelas } from './parcelas-gis.js';

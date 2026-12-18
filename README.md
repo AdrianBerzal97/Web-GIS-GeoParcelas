@@ -279,6 +279,8 @@ The **Calicatas destacadas** legend symbol marks HU009 (Saqués), NA017 (Arce) a
 
 Search for a profile and select **Consultar especies vegetales**. GitHub Pages serves the [static inventory](datos/vegetacion/especies_localidades.json) directly. **Volver a la ficha edafológica** closes the section.
 
+The viewer revalidates the JSON and compares only explicit codes, ignoring case and surrounding whitespace. A load failure or malformed association list produces a different message from a profile with no matches.
+
 Tables 1–4 of *Especies_Localizacion.docx* provide 31 inventories for 30 localities. G1 and G2 (grasses) and L1 and L2 (legumes) preserve spelling and order. The numbers indicate primary and secondary ranks without percentages. Original abbreviations appear alongside expanded names from `nombresCompletos`. Priority lists and richness data are excluded.
 
 The explicit `codigos` list links 45 profiles by locality. Arce covers both points. The Linás/Linas de Broto spelling difference was reviewed. In Torla, `contextoLocalidad` displays two groups without assigning either to any of the five profiles. The tables do not identify SODES codes or establish observations at specific coordinates.

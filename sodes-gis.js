@@ -1,4 +1,4 @@
-import { prepararRevision, mostrarFicha } from './ficha-sodes.js';
+import { prepararRevision, mostrarFicha } from './ficha-sodes.js?v=veg2';
 const destacadas = new Set(['HU009','NA017','NA043']);
 const normal = texto => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 // SHA-256 de los bytes aprobados para cada perfil.
