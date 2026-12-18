@@ -310,7 +310,8 @@ async function inventarios(codigo) {
     if (respuesta.status === 204 || respuesta.status === 404) return [];
     if (!respuesta.ok) throw Error();
     const {registros} = await respuesta.json();
-    return registros.filter(r => Array.isArray(r.codigos) && r.codigos.includes(codigo));
+    return registros.filter(r => [r.codigos, r.contextoLocalidad].some(
+        lista => Array.isArray(lista) && lista.includes(codigo)));
 }
 
 function consultaVegetal(principal, ficha) {
@@ -350,7 +351,9 @@ function consultaVegetal(principal, ficha) {
             }
             el(contenido,'p','Las especies se atribuyen a la localidad o al grupo indicado en el documento. No se confirma su presencia en la coordenada exacta de esta calicata.','suelo-alerta');
             for (const r of filas) {
+                const contexto = r.contextoLocalidad?.includes(ficha.codigo);
                 el(contenido,'h4',[r.localidad,r.grupo].filter(Boolean).join(' · '));
+                if (contexto) el(contenido,'p','Grupo sin asignar a este perfil. Se muestra solo como contexto de la localidad.','suelo-alerta');
                 const lista = el(contenido,'dl','','suelo-datos');
                 for (const [nombre,prefijo] of [['Gramíneas','G'],['Leguminosas','L']]) {
                     const fila = el(lista,'div');
@@ -358,7 +361,10 @@ function consultaVegetal(principal, ficha) {
                     const valores = el(fila,'dd');
                     for (const clave of [prefijo+'1',prefijo+'2']) {
                         const linea = el(valores,'div',clave+' · ');
-                        el(linea,'i',r[clave] || 'Sin dato');
+                        const nombre = r.nombresCompletos?.[clave];
+                        el(linea,'i',nombre || r[clave] || 'Sin dato');
+                        if (nombre && r[clave] && nombre !== r[clave])
+                            el(linea,'small','Original: '+r[clave]);
                     }
                 }
                 el(contenido,'p','Fuente de vegetación · '+r.fuente+' · Alcance de la asociación · '+r.precision);
