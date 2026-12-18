@@ -258,7 +258,7 @@ Each import prompts privately, inserts missing keys in batches and rolls back th
 
 ## SODES soil profiles
 
-Open **Capas temáticas → CALICATAS — PERFILES SODES** to frame the 50 points or select **Calicatas SODES** in the search bar and enter a code or locality. The layer starts off. Selecting a point opens its scientific profile automatically. The warning for the 21 points east of the usual zone 30 boundary is derived from longitude. The original zone remains unchanged.
+Open **Capas temáticas → CALICATAS — PERFILES SODES** and use **Encuadrar 50 perfiles** to frame the 50 points or select **Calicatas SODES** in the search bar and enter a code or locality. The layer starts off. Selecting a point opens its scientific profile automatically. The warning for the 21 points east of the usual zone 30 boundary is derived from longitude. The original zone remains unchanged.
 
 The [public GeoJSON](datos/sodes/perfiles.geojson) contains only code, locality, layer name and validated EPSG:4326 Point geometry in longitude, latitude order. The first release uses the verified import batch. GitHub Pages never accesses PostgreSQL. [The workflow](database/SODES.md) covers local auditing, read-only re-export and future approval. Run `python database/exportar_sodes.py` to validate the file offline or append `--exportar` to reproduce it from local PostGIS with an interactive password. The original files, reports, unfiltered records and attachments stay private.
 
@@ -271,3 +271,9 @@ Try the [synthetic profiles](prueba-sodes.html) without a database. Use the arro
 The [50 public profiles](datos/sodes/fichas) contain 165 horizons and 74 distinct original fields including technical catalogs. The viewer checks each file against its approved SHA-256 hash before opening it. [Open HU029](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/#sodes=HU029). The [procedure](database/SODES.md) covers the field allowlist, units and integration tests. Original SODES data (2020). GeoParcelas Estudios selected 50 profiles and adapted their structure for interactive display.
 
 Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). [Georeferenced Spanish Soil Profile Database (SODES), v1.0](https://doi.org/10.5281/zenodo.5094759). Zenodo. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [PDF](https://doi.org/10.5281/zenodo.5094729).
+
+### SIMPAST candidate sites
+
+Enable **Calicatas — Perfiles SODES** in the thematic layer control. Stars distinguish the three candidates among the existing 50 markers. Toggle highlighting without hiding profiles. Use **Encuadrar los tres** to fit the three sites, **Centrar** to center one or **Ficha** to open its scientific record. Enabling the layer preserves the current view. Search by code or locality.
+
+The *Candidate grassland locations* summary proposes grassland or pasture with slope below 10% and elevation below 1,300 m. For HU009 (Saqués) it lists 1,140 m and 1% versus 1,140 m and 0% in SODES. For NA017 (Arce) it lists 600 m and 5% versus 700 m and 25% in SODES. Arce exceeds the slope threshold in SODES and needs review. Both sources list 330 m and 5% for NA043 (Mélida). Selection does not establish that sampling has taken place.

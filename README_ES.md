@@ -253,7 +253,7 @@ El recinto de Cáceres id 15496 conserva el original en geom_original y usa solo
 
 ## Calicatas — Perfiles SODES
 
-Abre **Capas temáticas → CALICATAS — PERFILES SODES** para encuadrar los 50 puntos o elige **Calicatas SODES** en el buscador y escribe un código o localidad. La capa empieza desactivada. Al seleccionar un perfil se abre automáticamente la ficha científica completa. La advertencia de los 21 puntos al este del límite habitual del huso 30 se deduce de la longitud. Se conserva el huso original.
+Abre **Capas temáticas → CALICATAS — PERFILES SODES** y pulsa **Encuadrar 50 perfiles** o elige **Calicatas SODES** en el buscador y escribe un código o localidad. La capa empieza desactivada. Al seleccionar un perfil se abre automáticamente la ficha científica completa. La advertencia de los 21 puntos al este del límite habitual del huso 30 se deduce de la longitud. Se conserva el huso original.
 
 El [GeoJSON público](datos/sodes/perfiles.geojson) incluye únicamente código, localidad, identificación de capa y geometría Point validada en EPSG:4326, en orden longitud, latitud. La primera edición procede del lote verificado de importación. GitHub Pages nunca accede a PostgreSQL. La [guía](database/SODES.md) explica la auditoría privada, la reexportación de solo lectura y las futuras autorizaciones. Ejecuta `python database/exportar_sodes.py` para comprobar el archivo sin conexión o añade `--exportar` para reproducirlo desde PostGIS local con contraseña interactiva. Los originales, informes, fichas privadas sin filtrar y adjuntos siguen siendo privados.
 
@@ -266,3 +266,9 @@ Prueba los [perfiles sintéticos](prueba-sodes.html) sin base de datos. Usa ↑,
 Las [50 fichas públicas](datos/sodes/fichas) incluyen 165 horizontes y 74 campos originales distintos, incluidos los catálogos técnicos. El visor comprueba la huella SHA-256 de cada ficha antes de abrirla. [Abrir HU029](https://adrianberzal97.github.io/Web-GIS-GeoParcelas/#sodes=HU029). El [procedimiento](database/SODES.md) documenta la lista positiva, las unidades y las pruebas de integración. Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios.
 
 Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). [Georeferenced Spanish Soil Profile Database (SODES), v1.0](https://doi.org/10.5281/zenodo.5094759). Zenodo. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [PDF](https://doi.org/10.5281/zenodo.5094729).
+
+### Emplazamientos SIMPAST
+
+Activa **Calicatas — Perfiles SODES** en Capas temáticas. La estrella distingue a los tres candidatos entre los 50 marcadores existentes. Puedes quitar el resaltado sin ocultar perfiles. Usa **Encuadrar los tres**, **Centrar** o **Ficha** para abrir el perfil científico. Activar la capa conserva la vista. El buscador admite código o localidad.
+
+El resumen de *Candidate grassland locations* propone praderas o pastizales con pendiente inferior al 10 % y altitud inferior a 1.300 m. Para HU009 (Saqués) indica 1.140 m y 1 %, frente a 1.140 m y 0 % en SODES. Para NA017 (Arce) indica 600 m y 5 %, frente a 700 m y 25 % en SODES. Arce supera el límite según SODES y requiere revisión. Para NA043 (Mélida) ambas fuentes indican 330 m y 5 %. La selección no acredita muestreo.

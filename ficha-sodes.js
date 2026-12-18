@@ -303,6 +303,8 @@ function enlazar(controles, bloques, lateral) {
     });
 }
 
+export const emplazamientosSimpast = Object.freeze(['HU009','NA017','NA043']);
+
 export function mostrarFicha(f, punto) {
     document.querySelector('.suelo-dialogo')?.remove();
     const modal = el(document.fullscreenElement || document.body, 'dialog', '', 'suelo-dialogo');
@@ -312,6 +314,7 @@ export function mostrarFicha(f, punto) {
     const titulo = el(cab,'div');
     el(titulo,'small',f.fuente ? 'SODES   /   FICHA CIENTÍFICA' : 'SODES   /   REVISIÓN PRIVADA');
     el(titulo,'h2',f.codigo+' · '+f.localidad).id = 'tituloSuelo';
+    if (emplazamientosSimpast.includes(f.codigo)) el(titulo,'small','Emplazamiento SIMPAST');
     const cerrar = boton(cab, 'suelo-cerrar', 'Cerrar ficha');
     cerrar.textContent = 'Cerrar ×';
     cerrar.onclick = () => modal.close();
