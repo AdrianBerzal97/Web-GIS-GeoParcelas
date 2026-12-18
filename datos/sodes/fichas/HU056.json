@@ -1,0 +1,279 @@
+{
+  "codigo": "HU056",
+  "localidad": "Linas de Broto",
+  "perfil": {
+    "PROF_CODE": "HU056",
+    "DB_PROF_ID_NB": 734,
+    "PROF_PROV_NB": 56,
+    "PROF_ID_NB_REF": "1",
+    "NB_OF_HORIZON": 3,
+    "PROV_CODE": "HU",
+    "MUN_NAME": "LINAS DE BROTO",
+    "LOCATION": "COLMATACION LACUSTRE",
+    "MTN_SHEET": 178,
+    "X_UTM_ETRS": 730915.16,
+    "Y_UTM_ETRS": 4721968.649,
+    "SLOPE": 3,
+    "ALTITUDE": 1250,
+    "LANDUSE": "PRADERA",
+    "PROF_COMMENTS": "CLASIFICACION AUTOR: FLUVAQUENT\r\nSUELO SOBRE MARGAS Y ARENISCAS\r\n\r",
+    "FAO74_CODE": "Gc",
+    "FAO74_NAME_ES": "GLEYSOL CALCAREO",
+    "USDA75_NAME": "ENTISOL AQUENT FLUVAQUENT",
+    "USDA75_ORDER": "ENTISOL",
+    "USDA75_SUBORDER": "AQUENT",
+    "USDA75_GGROUP": "FLUVAQUENT",
+    "REFERENCE": "MCA84a"
+  },
+  "horizontes": [
+    {
+      "PROF_CODE": "HU056",
+      "HOR_ID_NB": 2727,
+      "HOR_CODE": "HU05601",
+      "HOR_NAME": "A",
+      "HOR_ORDER_NB": "01",
+      "M_DEPTH_UPP": 0,
+      "M_THICKNESS": 23,
+      "M_BOUNDARY": "D",
+      "M_COLOUR": "10YR4/2",
+      "M_TEXTURE": "F",
+      "M_STRUCT": "B",
+      "M_CONSIST": "P",
+      "M_ROOTS": "A",
+      "M_INFILT": null,
+      "A_PH": 7.8,
+      "A_EC": null,
+      "A_CACO3": 16.8,
+      "A_BDENSITY": 1.4,
+      "A_COARSEEL": "10.00",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 35.6,
+      "A_SILT": 42.3,
+      "A_CLAY": 22,
+      "A_C/N": 13,
+      "A_OM": 4.3,
+      "A_EXCH_CA": 7.1,
+      "A_EXCH_MG": 0.8,
+      "A_EXCH_NA": 0.1,
+      "A_EXCH_K": 0.4,
+      "A_SUM_BASES_S": 8.4,
+      "A_CEC": 8.4,
+      "A_BASE_SAT_V": 100,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU056",
+      "HOR_ID_NB": 2728,
+      "HOR_CODE": "HU05602",
+      "HOR_NAME": "ABg",
+      "HOR_ORDER_NB": "02",
+      "M_DEPTH_UPP": 23,
+      "M_THICKNESS": 30,
+      "M_BOUNDARY": "D",
+      "M_COLOUR": "2,5Y4/4",
+      "M_TEXTURE": "F",
+      "M_STRUCT": "B",
+      "M_CONSIST": "P",
+      "M_ROOTS": "F",
+      "M_INFILT": null,
+      "A_PH": 8,
+      "A_EC": null,
+      "A_CACO3": 18.1,
+      "A_BDENSITY": 1.4,
+      "A_COARSEEL": "10.00",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 36.4,
+      "A_SILT": 44.3,
+      "A_CLAY": 19.3,
+      "A_C/N": 12.1,
+      "A_OM": 2.1,
+      "A_EXCH_CA": 16.2,
+      "A_EXCH_MG": 0.8,
+      "A_EXCH_NA": 0.1,
+      "A_EXCH_K": 0.3,
+      "A_SUM_BASES_S": 17.4,
+      "A_CEC": 17.4,
+      "A_BASE_SAT_V": 100,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU056",
+      "HOR_ID_NB": 2729,
+      "HOR_CODE": "HU05603",
+      "HOR_NAME": "Cg",
+      "HOR_ORDER_NB": "03",
+      "M_DEPTH_UPP": 53,
+      "M_THICKNESS": 25,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "2,5Y4/4",
+      "M_TEXTURE": "F",
+      "M_STRUCT": "B",
+      "M_CONSIST": "P",
+      "M_ROOTS": "MP",
+      "M_INFILT": null,
+      "A_PH": 8.1,
+      "A_EC": null,
+      "A_CACO3": 16.6,
+      "A_BDENSITY": 1.4,
+      "A_COARSEEL": "20.00",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 46.1,
+      "A_SILT": 36,
+      "A_CLAY": 17.6,
+      "A_C/N": 11.4,
+      "A_OM": 1.4,
+      "A_EXCH_CA": 6.7,
+      "A_EXCH_MG": 0.8,
+      "A_EXCH_NA": 0.3,
+      "A_EXCH_K": 0.2,
+      "A_SUM_BASES_S": 8,
+      "A_CEC": 8,
+      "A_BASE_SAT_V": 100,
+      "HOR_COMMENTS": ""
+    }
+  ],
+  "referencia": {
+    "PROF_CODE": "HU056",
+    "REF_CODE": "MCA84a"
+  },
+  "armonizacion": {
+    "PROF_CODE": "HU056",
+    "HARMONI_CODES": "A, B, F"
+  },
+  "catalogos": [
+    {
+      "tabla": "FAO74 LEGEND",
+      "codigo": "Gc",
+      "atributos": {
+        "FAO74_CODE": "Gc",
+        "FAO74_NAME_ES": "Gleysol calcáreo",
+        "FAO74_NAME_EN": "Calcaric Gleysol"
+      }
+    },
+    {
+      "tabla": "HARMONI DESCRIP",
+      "codigo": "A, B, F",
+      "atributos": null
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "D",
+      "atributos": {
+        "M_BOUNDARY": "D",
+        "Boundary descrip_ES": "Difuso (>12 cm)",
+        "Boundary descrip_EN": "Diffuse (>12 cm)"
+      }
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR4/2",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "2,5Y4/4",
+      "atributos": null
+    },
+    {
+      "tabla": "M_CONSIST",
+      "codigo": "P",
+      "atributos": {
+        "M_CONSIST": "P",
+        "Consist descrip_ES": "Moderadamente plástico",
+        "Consist descrip_EN": "Moderately plastic"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "A",
+      "atributos": {
+        "M_ROOTS": "A",
+        "Roots_descrip_ES": "Abundantes",
+        "Roots_descrip_EN": "Abundant"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "F",
+      "atributos": {
+        "M_ROOTS": "F",
+        "Roots_descrip_ES": "Frecuentes",
+        "Roots_descrip_EN": "Frequent"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "MP",
+      "atributos": {
+        "M_ROOTS": "MP",
+        "Roots_descrip_ES": "Muy pocas",
+        "Roots_descrip_EN": "Very few"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "B",
+      "atributos": {
+        "M_Structure": "B",
+        "Struct descrip_ES": "BLOQUES",
+        "Struct descrip_EN": "BLOCKY"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "F",
+      "atributos": {
+        "M_TEXTURE": "F",
+        "Texture decrip_ES": "FRANCA",
+        "Texture descrip_EN": "LOAM"
+      }
+    },
+    {
+      "tabla": "PROV_CODE",
+      "codigo": "HU",
+      "atributos": {
+        "PROV_CODE": "HU",
+        "PROV_NAME": "Huesca",
+        "ISO 3166-2_ES": "ES-HU"
+      }
+    }
+  ],
+  "fuente": {
+    "cita": "Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.",
+    "doi": "https://doi.org/10.5281/zenodo.5094759",
+    "manual": "https://doi.org/10.5281/zenodo.5094729",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cambios": "Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios."
+  },
+  "unidades": {
+    "M_DEPTH_UPP": "cm",
+    "M_THICKNESS": "cm",
+    "X_UTM_ETRS": "m",
+    "Y_UTM_ETRS": "m",
+    "ALTITUDE": "m",
+    "SLOPE": "%",
+    "A_CACO3": "%",
+    "A_COARSEEL": "%",
+    "A_COARSE_SAND": "%",
+    "A_FINE_SAND": "%",
+    "A_SAND_TOT": "%",
+    "A_SILT": "%",
+    "A_CLAY": "%",
+    "A_OM": "%",
+    "A_BASE_SAT_V": "%",
+    "M_INFILT": "mm h⁻¹",
+    "A_EC": "mS cm⁻¹",
+    "A_BDENSITY": "g cm⁻³",
+    "A_EXCH_CA": "cmol kg⁻¹",
+    "A_EXCH_MG": "cmol kg⁻¹",
+    "A_EXCH_NA": "cmol kg⁻¹",
+    "A_EXCH_K": "cmol kg⁻¹",
+    "A_SUM_BASES_S": "cmol kg⁻¹",
+    "A_CEC": "cmol kg⁻¹",
+    "A_PH": "pH en agua · sin unidad",
+    "A_C/N": "Relación sin unidad"
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "codigo": "HU062",
+  "localidad": "Plan",
+  "perfil": {
+    "PROF_CODE": "HU062",
+    "DB_PROF_ID_NB": 740,
+    "PROF_PROV_NB": 62,
+    "PROF_ID_NB_REF": "1",
+    "NB_OF_HORIZON": 3,
+    "PROV_CODE": "HU",
+    "MUN_NAME": "PLAN",
+    "LOCATION": "",
+    "MTN_SHEET": 179,
+    "X_UTM_ETRS": 777619.897,
+    "Y_UTM_ETRS": 4718119.034,
+    "SLOPE": 40,
+    "ALTITUDE": 1850,
+    "LANDUSE": "PINAR (PINUS UNCINATA)",
+    "PROF_COMMENTS": "CLASIFICACION AUTOR: CRYORTHENT TIPICO\r\nSUELO SOBRE CALIZAS Y CUARCITAS",
+    "FAO74_CODE": "Re",
+    "FAO74_NAME_ES": "REGOSOL EUTRICO",
+    "USDA75_NAME": "ENTISOL ORTHENT CRYORTHENT",
+    "USDA75_ORDER": "ENTISOL",
+    "USDA75_SUBORDER": "ORTHENT",
+    "USDA75_GGROUP": "CRYORTHENT",
+    "REFERENCE": "MCA84b, PAG. 38"
+  },
+  "horizontes": [
+    {
+      "PROF_CODE": "HU062",
+      "HOR_ID_NB": 2746,
+      "HOR_CODE": "HU06201",
+      "HOR_NAME": "A1",
+      "HOR_ORDER_NB": "01",
+      "M_DEPTH_UPP": 0,
+      "M_THICKNESS": 4,
+      "M_BOUNDARY": "N",
+      "M_COLOUR": "7,5YR3/2",
+      "M_TEXTURE": "FC",
+      "M_STRUCT": "G",
+      "M_CONSIST": "FR",
+      "M_ROOTS": "A",
+      "M_INFILT": null,
+      "A_PH": 5.3,
+      "A_EC": null,
+      "A_CACO3": 0,
+      "A_BDENSITY": 1.2,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 25.7,
+      "A_SILT": 34.5,
+      "A_CLAY": 39.7,
+      "A_C/N": 35.8,
+      "A_OM": 8,
+      "A_EXCH_CA": 14,
+      "A_EXCH_MG": 0.8,
+      "A_EXCH_NA": 0.8,
+      "A_EXCH_K": 0.2,
+      "A_SUM_BASES_S": 15.8,
+      "A_CEC": 16.5,
+      "A_BASE_SAT_V": 95.8,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU062",
+      "HOR_ID_NB": 2747,
+      "HOR_CODE": "HU06202",
+      "HOR_NAME": "A2",
+      "HOR_ORDER_NB": "02",
+      "M_DEPTH_UPP": 4,
+      "M_THICKNESS": 10,
+      "M_BOUNDARY": "D",
+      "M_COLOUR": "5YR3/2",
+      "M_TEXTURE": "FA",
+      "M_STRUCT": "B",
+      "M_CONSIST": "FR",
+      "M_ROOTS": "A",
+      "M_INFILT": null,
+      "A_PH": 5.6,
+      "A_EC": null,
+      "A_CACO3": 0,
+      "A_BDENSITY": 1.5,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 64,
+      "A_SILT": 22.1,
+      "A_CLAY": 13.9,
+      "A_C/N": 21.6,
+      "A_OM": 3.7,
+      "A_EXCH_CA": 8.5,
+      "A_EXCH_MG": 0.9,
+      "A_EXCH_NA": 0.7,
+      "A_EXCH_K": 0.2,
+      "A_SUM_BASES_S": 10.3,
+      "A_CEC": 10.4,
+      "A_BASE_SAT_V": 99,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU062",
+      "HOR_ID_NB": 2748,
+      "HOR_CODE": "HU06203",
+      "HOR_NAME": "R",
+      "HOR_ORDER_NB": "03",
+      "M_DEPTH_UPP": 14,
+      "M_THICKNESS": 46,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "10YR5/8",
+      "M_TEXTURE": "FA",
+      "M_STRUCT": "L",
+      "M_CONSIST": "FR",
+      "M_ROOTS": "MP",
+      "M_INFILT": null,
+      "A_PH": 5.3,
+      "A_EC": null,
+      "A_CACO3": 0,
+      "A_BDENSITY": 1.5,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 64.5,
+      "A_SILT": 23.1,
+      "A_CLAY": 12.3,
+      "A_C/N": 9.5,
+      "A_OM": 0.8,
+      "A_EXCH_CA": 3,
+      "A_EXCH_MG": 0.6,
+      "A_EXCH_NA": 0.6,
+      "A_EXCH_K": 0.1,
+      "A_SUM_BASES_S": 4.3,
+      "A_CEC": 5.9,
+      "A_BASE_SAT_V": 72.9,
+      "HOR_COMMENTS": ""
+    }
+  ],
+  "referencia": {
+    "PROF_CODE": "HU062",
+    "REF_CODE": "MCA84b"
+  },
+  "armonizacion": {
+    "PROF_CODE": "HU062",
+    "HARMONI_CODES": "A, B, F"
+  },
+  "catalogos": [
+    {
+      "tabla": "FAO74 LEGEND",
+      "codigo": "Re",
+      "atributos": {
+        "FAO74_CODE": "Re",
+        "FAO74_NAME_ES": "Regosol eútrico",
+        "FAO74_NAME_EN": "Eutric Regosol"
+      }
+    },
+    {
+      "tabla": "HARMONI DESCRIP",
+      "codigo": "A, B, F",
+      "atributos": null
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "D",
+      "atributos": {
+        "M_BOUNDARY": "D",
+        "Boundary descrip_ES": "Difuso (>12 cm)",
+        "Boundary descrip_EN": "Diffuse (>12 cm)"
+      }
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "N",
+      "atributos": {
+        "M_BOUNDARY": "N",
+        "Boundary descrip_ES": "Neto (2-5cm)",
+        "Boundary descrip_EN": "Clear (2-5cm)"
+      }
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR5/8",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "5YR3/2",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "7,5YR3/2",
+      "atributos": null
+    },
+    {
+      "tabla": "M_CONSIST",
+      "codigo": "FR",
+      "atributos": {
+        "M_CONSIST": "FR",
+        "Consist descrip_ES": "Friable",
+        "Consist descrip_EN": "Friable"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "A",
+      "atributos": {
+        "M_ROOTS": "A",
+        "Roots_descrip_ES": "Abundantes",
+        "Roots_descrip_EN": "Abundant"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "MP",
+      "atributos": {
+        "M_ROOTS": "MP",
+        "Roots_descrip_ES": "Muy pocas",
+        "Roots_descrip_EN": "Very few"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "B",
+      "atributos": {
+        "M_Structure": "B",
+        "Struct descrip_ES": "BLOQUES",
+        "Struct descrip_EN": "BLOCKY"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "G",
+      "atributos": {
+        "M_Structure": "G",
+        "Struct descrip_ES": "MIGAJOSA",
+        "Struct descrip_EN": "CRUMBLY"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "L",
+      "atributos": {
+        "M_Structure": "L",
+        "Struct descrip_ES": "LAMINAR",
+        "Struct descrip_EN": "PLATY"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FA",
+      "atributos": {
+        "M_TEXTURE": "FA",
+        "Texture decrip_ES": "FRANCO ARENOSA",
+        "Texture descrip_EN": "LOAMY SAND"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FC",
+      "atributos": {
+        "M_TEXTURE": "FC",
+        "Texture decrip_ES": "RANCO ARCILLOSA",
+        "Texture descrip_EN": "CLAY LOAM"
+      }
+    },
+    {
+      "tabla": "PROV_CODE",
+      "codigo": "HU",
+      "atributos": {
+        "PROV_CODE": "HU",
+        "PROV_NAME": "Huesca",
+        "ISO 3166-2_ES": "ES-HU"
+      }
+    }
+  ],
+  "fuente": {
+    "cita": "Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.",
+    "doi": "https://doi.org/10.5281/zenodo.5094759",
+    "manual": "https://doi.org/10.5281/zenodo.5094729",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cambios": "Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios."
+  },
+  "unidades": {
+    "M_DEPTH_UPP": "cm",
+    "M_THICKNESS": "cm",
+    "X_UTM_ETRS": "m",
+    "Y_UTM_ETRS": "m",
+    "ALTITUDE": "m",
+    "SLOPE": "%",
+    "A_CACO3": "%",
+    "A_COARSEEL": "%",
+    "A_COARSE_SAND": "%",
+    "A_FINE_SAND": "%",
+    "A_SAND_TOT": "%",
+    "A_SILT": "%",
+    "A_CLAY": "%",
+    "A_OM": "%",
+    "A_BASE_SAT_V": "%",
+    "M_INFILT": "mm h⁻¹",
+    "A_EC": "mS cm⁻¹",
+    "A_BDENSITY": "g cm⁻³",
+    "A_EXCH_CA": "cmol kg⁻¹",
+    "A_EXCH_MG": "cmol kg⁻¹",
+    "A_EXCH_NA": "cmol kg⁻¹",
+    "A_EXCH_K": "cmol kg⁻¹",
+    "A_SUM_BASES_S": "cmol kg⁻¹",
+    "A_CEC": "cmol kg⁻¹",
+    "A_PH": "pH en agua · sin unidad",
+    "A_C/N": "Relación sin unidad"
+  }
+}

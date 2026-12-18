@@ -1,0 +1,284 @@
+{
+  "codigo": "SS012",
+  "localidad": "Endara",
+  "perfil": {
+    "PROF_CODE": "SS012",
+    "DB_PROF_ID_NB": 1391,
+    "PROF_PROV_NB": 12,
+    "PROF_ID_NB_REF": "2",
+    "NB_OF_HORIZON": 3,
+    "PROV_CODE": "SS",
+    "MUN_NAME": "ENDARA",
+    "LOCATION": "PEÑAS DE AYA",
+    "MTN_SHEET": 65,
+    "X_UTM_ETRS": 598529.804,
+    "Y_UTM_ETRS": 4792876.687,
+    "SLOPE": 40,
+    "ALTITUDE": 740,
+    "LANDUSE": "PASTIZAL",
+    "PROF_COMMENTS": null,
+    "FAO74_CODE": "Ph",
+    "FAO74_NAME_ES": "PODZOL HUMICO",
+    "USDA75_NAME": "SPODOSOL HUMOD HAPLOHUMOD",
+    "USDA75_ORDER": "SPODOSOL",
+    "USDA75_SUBORDER": "HUMOD",
+    "USDA75_GGROUP": "HAPLOHUMOD",
+    "REFERENCE": "PERALTA89, PAG. 510"
+  },
+  "horizontes": [
+    {
+      "PROF_CODE": "SS012",
+      "HOR_ID_NB": 5211,
+      "HOR_CODE": "SS01201",
+      "HOR_NAME": "O",
+      "HOR_ORDER_NB": "01",
+      "M_DEPTH_UPP": 0,
+      "M_THICKNESS": 35,
+      "M_BOUNDARY": "D",
+      "M_COLOUR": "10YR2/1",
+      "M_TEXTURE": "FA",
+      "M_STRUCT": "",
+      "M_CONSIST": "",
+      "M_ROOTS": "A",
+      "M_INFILT": 30,
+      "A_PH": 3.7,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "48",
+      "A_FINE_SAND": "16.6",
+      "A_SAND_TOT": null,
+      "A_SILT": 23.2,
+      "A_CLAY": 12.2,
+      "A_C/N": 16,
+      "A_OM": 27.5,
+      "A_EXCH_CA": 1.5,
+      "A_EXCH_MG": 1.5,
+      "A_EXCH_NA": 0.2,
+      "A_EXCH_K": 0.3,
+      "A_SUM_BASES_S": 3.5,
+      "A_CEC": 42.7,
+      "A_BASE_SAT_V": 8.2,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "SS012",
+      "HOR_ID_NB": 5212,
+      "HOR_CODE": "SS01202",
+      "HOR_NAME": "Ah",
+      "HOR_ORDER_NB": "02",
+      "M_DEPTH_UPP": 35,
+      "M_THICKNESS": 15,
+      "M_BOUNDARY": "D",
+      "M_COLOUR": "2,5YR2/0",
+      "M_TEXTURE": "FA",
+      "M_STRUCT": "B",
+      "M_CONSIST": "F",
+      "M_ROOTS": "P",
+      "M_INFILT": 25,
+      "A_PH": 3.6,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.1,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "59.2",
+      "A_FINE_SAND": "11.6",
+      "A_SAND_TOT": null,
+      "A_SILT": 14.4,
+      "A_CLAY": 14.8,
+      "A_C/N": 11.4,
+      "A_OM": 14,
+      "A_EXCH_CA": 1,
+      "A_EXCH_MG": 1,
+      "A_EXCH_NA": 0.1,
+      "A_EXCH_K": 0.1,
+      "A_SUM_BASES_S": 2.2,
+      "A_CEC": 35.6,
+      "A_BASE_SAT_V": 6.2,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "SS012",
+      "HOR_ID_NB": 5213,
+      "HOR_CODE": "SS01203",
+      "HOR_NAME": "Bh",
+      "HOR_ORDER_NB": "03",
+      "M_DEPTH_UPP": 50,
+      "M_THICKNESS": 0,
+      "M_BOUNDARY": "A",
+      "M_COLOUR": "10YR2/1",
+      "M_TEXTURE": "FA",
+      "M_STRUCT": "P",
+      "M_CONSIST": "F",
+      "M_ROOTS": "A",
+      "M_INFILT": 25,
+      "A_PH": 3.6,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.1,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "59.3",
+      "A_FINE_SAND": "11.8",
+      "A_SAND_TOT": null,
+      "A_SILT": 16.8,
+      "A_CLAY": 12.1,
+      "A_C/N": 12.7,
+      "A_OM": 14.1,
+      "A_EXCH_CA": 1,
+      "A_EXCH_MG": 1,
+      "A_EXCH_NA": 0,
+      "A_EXCH_K": 0.1,
+      "A_SUM_BASES_S": 2.2,
+      "A_CEC": 39,
+      "A_BASE_SAT_V": 6.6,
+      "HOR_COMMENTS": ""
+    }
+  ],
+  "referencia": {
+    "PROF_CODE": "SS012",
+    "REF_CODE": "PERALTA89"
+  },
+  "armonizacion": {
+    "PROF_CODE": "SS012",
+    "HARMONI_CODES": "A, B, F"
+  },
+  "catalogos": [
+    {
+      "tabla": "FAO74 LEGEND",
+      "codigo": "Ph",
+      "atributos": {
+        "FAO74_CODE": "Ph",
+        "FAO74_NAME_ES": "Podzol húmico",
+        "FAO74_NAME_EN": "Humic Podzol"
+      }
+    },
+    {
+      "tabla": "HARMONI DESCRIP",
+      "codigo": "A, B, F",
+      "atributos": null
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "A",
+      "atributos": null
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "D",
+      "atributos": {
+        "M_BOUNDARY": "D",
+        "Boundary descrip_ES": "Difuso (>12 cm)",
+        "Boundary descrip_EN": "Diffuse (>12 cm)"
+      }
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR2/1",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "2,5YR2/0",
+      "atributos": null
+    },
+    {
+      "tabla": "M_CONSIST",
+      "codigo": "F",
+      "atributos": {
+        "M_CONSIST": "F",
+        "Consist descrip_ES": "Firme",
+        "Consist descrip_EN": "Firm"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "A",
+      "atributos": {
+        "M_ROOTS": "A",
+        "Roots_descrip_ES": "Abundantes",
+        "Roots_descrip_EN": "Abundant"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "P",
+      "atributos": {
+        "M_ROOTS": "P",
+        "Roots_descrip_ES": "Pocas",
+        "Roots_descrip_EN": "Few"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "B",
+      "atributos": {
+        "M_Structure": "B",
+        "Struct descrip_ES": "BLOQUES",
+        "Struct descrip_EN": "BLOCKY"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "P",
+      "atributos": {
+        "M_Structure": "P",
+        "Struct descrip_ES": "PRISMÁTICA",
+        "Struct descrip_EN": "PRISMATIC"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FA",
+      "atributos": {
+        "M_TEXTURE": "FA",
+        "Texture decrip_ES": "FRANCO ARENOSA",
+        "Texture descrip_EN": "LOAMY SAND"
+      }
+    },
+    {
+      "tabla": "PROV_CODE",
+      "codigo": "SS",
+      "atributos": {
+        "PROV_CODE": "SS",
+        "PROV_NAME": "Guipúzcoa",
+        "ISO 3166-2_ES": "ES-SS"
+      }
+    }
+  ],
+  "fuente": {
+    "cita": "Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.",
+    "doi": "https://doi.org/10.5281/zenodo.5094759",
+    "manual": "https://doi.org/10.5281/zenodo.5094729",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cambios": "Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios."
+  },
+  "unidades": {
+    "M_DEPTH_UPP": "cm",
+    "M_THICKNESS": "cm",
+    "X_UTM_ETRS": "m",
+    "Y_UTM_ETRS": "m",
+    "ALTITUDE": "m",
+    "SLOPE": "%",
+    "A_CACO3": "%",
+    "A_COARSEEL": "%",
+    "A_COARSE_SAND": "%",
+    "A_FINE_SAND": "%",
+    "A_SAND_TOT": "%",
+    "A_SILT": "%",
+    "A_CLAY": "%",
+    "A_OM": "%",
+    "A_BASE_SAT_V": "%",
+    "M_INFILT": "mm h⁻¹",
+    "A_EC": "mS cm⁻¹",
+    "A_BDENSITY": "g cm⁻³",
+    "A_EXCH_CA": "cmol kg⁻¹",
+    "A_EXCH_MG": "cmol kg⁻¹",
+    "A_EXCH_NA": "cmol kg⁻¹",
+    "A_EXCH_K": "cmol kg⁻¹",
+    "A_SUM_BASES_S": "cmol kg⁻¹",
+    "A_CEC": "cmol kg⁻¹",
+    "A_PH": "pH en agua · sin unidad",
+    "A_C/N": "Relación sin unidad"
+  }
+}

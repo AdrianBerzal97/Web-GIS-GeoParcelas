@@ -1,0 +1,256 @@
+{
+  "codigo": "HU063",
+  "localidad": "Plan",
+  "perfil": {
+    "PROF_CODE": "HU063",
+    "DB_PROF_ID_NB": 741,
+    "PROF_PROV_NB": 63,
+    "PROF_ID_NB_REF": "8",
+    "NB_OF_HORIZON": 2,
+    "PROV_CODE": "HU",
+    "MUN_NAME": "PLAN",
+    "LOCATION": "",
+    "MTN_SHEET": 179,
+    "X_UTM_ETRS": 774810.182,
+    "Y_UTM_ETRS": 4719861.217,
+    "SLOPE": 33,
+    "ALTITUDE": 1250,
+    "LANDUSE": "PRADERA",
+    "PROF_COMMENTS": "CLASIFICACION AUTOR: HAPLUDOLL ENTICO\r\nSUELO SOBRE MARGAS\r",
+    "FAO74_CODE": "Ch",
+    "FAO74_NAME_ES": "CHERNOZEM HAPLICO",
+    "USDA75_NAME": "MOLLISOL UDOLL HAPLUDOLL",
+    "USDA75_ORDER": "MOLLISOL",
+    "USDA75_SUBORDER": "UDOLL",
+    "USDA75_GGROUP": "HAPLUDOLL",
+    "REFERENCE": "MCA84b, PAG. 52"
+  },
+  "horizontes": [
+    {
+      "PROF_CODE": "HU063",
+      "HOR_ID_NB": 2749,
+      "HOR_CODE": "HU06301",
+      "HOR_NAME": "A",
+      "HOR_ORDER_NB": "01",
+      "M_DEPTH_UPP": 0,
+      "M_THICKNESS": 30,
+      "M_BOUNDARY": "D",
+      "M_COLOUR": "2,5Y3/2",
+      "M_TEXTURE": "FCA",
+      "M_STRUCT": "G",
+      "M_CONSIST": "FR",
+      "M_ROOTS": "A",
+      "M_INFILT": null,
+      "A_PH": 7.4,
+      "A_EC": null,
+      "A_CACO3": 0,
+      "A_BDENSITY": 1.2,
+      "A_COARSEEL": "40.00",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 57.9,
+      "A_SILT": 21.6,
+      "A_CLAY": 20.6,
+      "A_C/N": 13.7,
+      "A_OM": 4,
+      "A_EXCH_CA": 14.9,
+      "A_EXCH_MG": 1.1,
+      "A_EXCH_NA": 0.1,
+      "A_EXCH_K": 0.5,
+      "A_SUM_BASES_S": 16.6,
+      "A_CEC": 16.6,
+      "A_BASE_SAT_V": 100,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU063",
+      "HOR_ID_NB": 2750,
+      "HOR_CODE": "HU06302",
+      "HOR_NAME": "AC",
+      "HOR_ORDER_NB": "02",
+      "M_DEPTH_UPP": 30,
+      "M_THICKNESS": 60,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "2,5Y3/2",
+      "M_TEXTURE": "FA",
+      "M_STRUCT": "B",
+      "M_CONSIST": "P",
+      "M_ROOTS": "F",
+      "M_INFILT": null,
+      "A_PH": 8.1,
+      "A_EC": null,
+      "A_CACO3": 7.6,
+      "A_BDENSITY": 1.5,
+      "A_COARSEEL": "70.00",
+      "A_COARSE_SAND": "0",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 65.4,
+      "A_SILT": 18.9,
+      "A_CLAY": 15.7,
+      "A_C/N": 13.3,
+      "A_OM": 1.4,
+      "A_EXCH_CA": 12.2,
+      "A_EXCH_MG": 0.8,
+      "A_EXCH_NA": 0.2,
+      "A_EXCH_K": 0.2,
+      "A_SUM_BASES_S": 13.4,
+      "A_CEC": 13.4,
+      "A_BASE_SAT_V": 100,
+      "HOR_COMMENTS": ""
+    }
+  ],
+  "referencia": {
+    "PROF_CODE": "HU063",
+    "REF_CODE": "MCA84b"
+  },
+  "armonizacion": {
+    "PROF_CODE": "HU063",
+    "HARMONI_CODES": "A, B, F"
+  },
+  "catalogos": [
+    {
+      "tabla": "FAO74 LEGEND",
+      "codigo": "Ch",
+      "atributos": {
+        "FAO74_CODE": "Ch",
+        "FAO74_NAME_ES": "Chernozem háplico",
+        "FAO74_NAME_EN": "Haplic Chernozem"
+      }
+    },
+    {
+      "tabla": "HARMONI DESCRIP",
+      "codigo": "A, B, F",
+      "atributos": null
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "D",
+      "atributos": {
+        "M_BOUNDARY": "D",
+        "Boundary descrip_ES": "Difuso (>12 cm)",
+        "Boundary descrip_EN": "Diffuse (>12 cm)"
+      }
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "2,5Y3/2",
+      "atributos": null
+    },
+    {
+      "tabla": "M_CONSIST",
+      "codigo": "FR",
+      "atributos": {
+        "M_CONSIST": "FR",
+        "Consist descrip_ES": "Friable",
+        "Consist descrip_EN": "Friable"
+      }
+    },
+    {
+      "tabla": "M_CONSIST",
+      "codigo": "P",
+      "atributos": {
+        "M_CONSIST": "P",
+        "Consist descrip_ES": "Moderadamente plástico",
+        "Consist descrip_EN": "Moderately plastic"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "A",
+      "atributos": {
+        "M_ROOTS": "A",
+        "Roots_descrip_ES": "Abundantes",
+        "Roots_descrip_EN": "Abundant"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "F",
+      "atributos": {
+        "M_ROOTS": "F",
+        "Roots_descrip_ES": "Frecuentes",
+        "Roots_descrip_EN": "Frequent"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "B",
+      "atributos": {
+        "M_Structure": "B",
+        "Struct descrip_ES": "BLOQUES",
+        "Struct descrip_EN": "BLOCKY"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "G",
+      "atributos": {
+        "M_Structure": "G",
+        "Struct descrip_ES": "MIGAJOSA",
+        "Struct descrip_EN": "CRUMBLY"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FA",
+      "atributos": {
+        "M_TEXTURE": "FA",
+        "Texture decrip_ES": "FRANCO ARENOSA",
+        "Texture descrip_EN": "LOAMY SAND"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FCA",
+      "atributos": {
+        "M_TEXTURE": "FCA",
+        "Texture decrip_ES": "FRANCO ARCILLO ARENOSA",
+        "Texture descrip_EN": "SANDY CLAY LOAM"
+      }
+    },
+    {
+      "tabla": "PROV_CODE",
+      "codigo": "HU",
+      "atributos": {
+        "PROV_CODE": "HU",
+        "PROV_NAME": "Huesca",
+        "ISO 3166-2_ES": "ES-HU"
+      }
+    }
+  ],
+  "fuente": {
+    "cita": "Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.",
+    "doi": "https://doi.org/10.5281/zenodo.5094759",
+    "manual": "https://doi.org/10.5281/zenodo.5094729",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cambios": "Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios."
+  },
+  "unidades": {
+    "M_DEPTH_UPP": "cm",
+    "M_THICKNESS": "cm",
+    "X_UTM_ETRS": "m",
+    "Y_UTM_ETRS": "m",
+    "ALTITUDE": "m",
+    "SLOPE": "%",
+    "A_CACO3": "%",
+    "A_COARSEEL": "%",
+    "A_COARSE_SAND": "%",
+    "A_FINE_SAND": "%",
+    "A_SAND_TOT": "%",
+    "A_SILT": "%",
+    "A_CLAY": "%",
+    "A_OM": "%",
+    "A_BASE_SAT_V": "%",
+    "M_INFILT": "mm h⁻¹",
+    "A_EC": "mS cm⁻¹",
+    "A_BDENSITY": "g cm⁻³",
+    "A_EXCH_CA": "cmol kg⁻¹",
+    "A_EXCH_MG": "cmol kg⁻¹",
+    "A_EXCH_NA": "cmol kg⁻¹",
+    "A_EXCH_K": "cmol kg⁻¹",
+    "A_SUM_BASES_S": "cmol kg⁻¹",
+    "A_CEC": "cmol kg⁻¹",
+    "A_PH": "pH en agua · sin unidad",
+    "A_C/N": "Relación sin unidad"
+  }
+}

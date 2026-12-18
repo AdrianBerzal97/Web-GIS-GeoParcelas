@@ -1,0 +1,216 @@
+{
+  "codigo": "NA018",
+  "localidad": "Urrobi",
+  "perfil": {
+    "PROF_CODE": "NA018",
+    "DB_PROF_ID_NB": 1049,
+    "PROF_PROV_NB": 18,
+    "PROF_ID_NB_REF": "910309-I",
+    "NB_OF_HORIZON": 2,
+    "PROV_CODE": "NA",
+    "MUN_NAME": "URROBI",
+    "LOCATION": "CAMPING DE URROBI",
+    "MTN_SHEET": 116,
+    "X_UTM_ETRS": 634711.163,
+    "Y_UTM_ETRS": 4759518.305,
+    "SLOPE": 10,
+    "ALTITUDE": 840,
+    "LANDUSE": "PRADERA",
+    "PROF_COMMENTS": null,
+    "FAO74_CODE": "Rd",
+    "FAO74_NAME_ES": "REGOSOL DISTRICO",
+    "USDA75_NAME": "ENTISOL ORTHENT UDORTHENT",
+    "USDA75_ORDER": "ENTISOL",
+    "USDA75_SUBORDER": "ORTHENT",
+    "USDA75_GGROUP": "UDORTHENT",
+    "REFERENCE": "IÑIGUEZ91c, PAG. 71"
+  },
+  "horizontes": [
+    {
+      "PROF_CODE": "NA018",
+      "HOR_ID_NB": 3933,
+      "HOR_CODE": "NA01801",
+      "HOR_NAME": "A1",
+      "HOR_ORDER_NB": "01",
+      "M_DEPTH_UPP": 0,
+      "M_THICKNESS": 40,
+      "M_BOUNDARY": "A",
+      "M_COLOUR": "10YR4/4",
+      "M_TEXTURE": "CL",
+      "M_STRUCT": "G",
+      "M_CONSIST": "FR",
+      "M_ROOTS": "A",
+      "M_INFILT": 3,
+      "A_PH": 5.2,
+      "A_EC": null,
+      "A_CACO3": 0,
+      "A_BDENSITY": 1.2,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "2.3",
+      "A_FINE_SAND": "2.8",
+      "A_SAND_TOT": null,
+      "A_SILT": 43.1,
+      "A_CLAY": 42.7,
+      "A_C/N": 13.6,
+      "A_OM": 11,
+      "A_EXCH_CA": 6.2,
+      "A_EXCH_MG": 1,
+      "A_EXCH_NA": 0.2,
+      "A_EXCH_K": 0.7,
+      "A_SUM_BASES_S": 8.1,
+      "A_CEC": 29.4,
+      "A_BASE_SAT_V": 31,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "NA018",
+      "HOR_ID_NB": 3934,
+      "HOR_CODE": "NA01802",
+      "HOR_NAME": "C",
+      "HOR_ORDER_NB": "02",
+      "M_DEPTH_UPP": 40,
+      "M_THICKNESS": 0,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "",
+      "M_TEXTURE": "",
+      "M_STRUCT": "",
+      "M_CONSIST": "",
+      "M_ROOTS": "",
+      "M_INFILT": null,
+      "A_PH": null,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": null,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": null,
+      "A_SILT": null,
+      "A_CLAY": null,
+      "A_C/N": null,
+      "A_OM": null,
+      "A_EXCH_CA": null,
+      "A_EXCH_MG": null,
+      "A_EXCH_NA": null,
+      "A_EXCH_K": null,
+      "A_SUM_BASES_S": null,
+      "A_CEC": 0,
+      "A_BASE_SAT_V": null,
+      "HOR_COMMENTS": ""
+    }
+  ],
+  "referencia": {
+    "PROF_CODE": "NA018",
+    "REF_CODE": "IÑIGUEZ91c"
+  },
+  "armonizacion": {
+    "PROF_CODE": "NA018",
+    "HARMONI_CODES": "B, F"
+  },
+  "catalogos": [
+    {
+      "tabla": "FAO74 LEGEND",
+      "codigo": "Rd",
+      "atributos": {
+        "FAO74_CODE": "Rd",
+        "FAO74_NAME_ES": "Regosol dístrico",
+        "FAO74_NAME_EN": "Dystric Regosol"
+      }
+    },
+    {
+      "tabla": "HARMONI DESCRIP",
+      "codigo": "B, F",
+      "atributos": null
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "A",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR4/4",
+      "atributos": null
+    },
+    {
+      "tabla": "M_CONSIST",
+      "codigo": "FR",
+      "atributos": {
+        "M_CONSIST": "FR",
+        "Consist descrip_ES": "Friable",
+        "Consist descrip_EN": "Friable"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "A",
+      "atributos": {
+        "M_ROOTS": "A",
+        "Roots_descrip_ES": "Abundantes",
+        "Roots_descrip_EN": "Abundant"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "G",
+      "atributos": {
+        "M_Structure": "G",
+        "Struct descrip_ES": "MIGAJOSA",
+        "Struct descrip_EN": "CRUMBLY"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "CL",
+      "atributos": {
+        "M_TEXTURE": "CL",
+        "Texture decrip_ES": "ARCILLO LIMOSA",
+        "Texture descrip_EN": "SILTY CLAY"
+      }
+    },
+    {
+      "tabla": "PROV_CODE",
+      "codigo": "NA",
+      "atributos": {
+        "PROV_CODE": "NA",
+        "PROV_NAME": "Navarra",
+        "ISO 3166-2_ES": "ES-NA"
+      }
+    }
+  ],
+  "fuente": {
+    "cita": "Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.",
+    "doi": "https://doi.org/10.5281/zenodo.5094759",
+    "manual": "https://doi.org/10.5281/zenodo.5094729",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cambios": "Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios."
+  },
+  "unidades": {
+    "M_DEPTH_UPP": "cm",
+    "M_THICKNESS": "cm",
+    "X_UTM_ETRS": "m",
+    "Y_UTM_ETRS": "m",
+    "ALTITUDE": "m",
+    "SLOPE": "%",
+    "A_CACO3": "%",
+    "A_COARSEEL": "%",
+    "A_COARSE_SAND": "%",
+    "A_FINE_SAND": "%",
+    "A_SAND_TOT": "%",
+    "A_SILT": "%",
+    "A_CLAY": "%",
+    "A_OM": "%",
+    "A_BASE_SAT_V": "%",
+    "M_INFILT": "mm h⁻¹",
+    "A_EC": "mS cm⁻¹",
+    "A_BDENSITY": "g cm⁻³",
+    "A_EXCH_CA": "cmol kg⁻¹",
+    "A_EXCH_MG": "cmol kg⁻¹",
+    "A_EXCH_NA": "cmol kg⁻¹",
+    "A_EXCH_K": "cmol kg⁻¹",
+    "A_SUM_BASES_S": "cmol kg⁻¹",
+    "A_CEC": "cmol kg⁻¹",
+    "A_PH": "pH en agua · sin unidad",
+    "A_C/N": "Relación sin unidad"
+  }
+}

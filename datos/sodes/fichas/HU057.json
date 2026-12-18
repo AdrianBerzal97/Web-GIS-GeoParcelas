@@ -1,0 +1,279 @@
+{
+  "codigo": "HU057",
+  "localidad": "Bestué",
+  "perfil": {
+    "PROF_CODE": "HU057",
+    "DB_PROF_ID_NB": 735,
+    "PROF_PROV_NB": 57,
+    "PROF_ID_NB_REF": "6",
+    "NB_OF_HORIZON": 3,
+    "PROV_CODE": "HU",
+    "MUN_NAME": "BESTUE",
+    "LOCATION": "DIVISORIA DE AGUAS",
+    "MTN_SHEET": 178,
+    "X_UTM_ETRS": 751489.201,
+    "Y_UTM_ETRS": 4720830.942,
+    "SLOPE": 25,
+    "ALTITUDE": 1750,
+    "LANDUSE": "PASTIZAL",
+    "PROF_COMMENTS": "CLASIFICACION AUTOR: CRYOCHREPT TIPICO\r\nSUELO SOBRE MARGAS",
+    "FAO74_CODE": "Bg",
+    "FAO74_NAME_ES": "CAMBISOL GLEICO",
+    "USDA75_NAME": "INCEPTISOL OCHREPT CRYOCHREPT",
+    "USDA75_ORDER": "INCEPTISOL",
+    "USDA75_SUBORDER": "OCHREPT",
+    "USDA75_GGROUP": "CRYOCHREPT",
+    "REFERENCE": "MCA84a"
+  },
+  "horizontes": [
+    {
+      "PROF_CODE": "HU057",
+      "HOR_ID_NB": 2730,
+      "HOR_CODE": "HU05701",
+      "HOR_NAME": "A",
+      "HOR_ORDER_NB": "01",
+      "M_DEPTH_UPP": 0,
+      "M_THICKNESS": 20,
+      "M_BOUNDARY": "N",
+      "M_COLOUR": "10YR4/4",
+      "M_TEXTURE": "CL",
+      "M_STRUCT": "B",
+      "M_CONSIST": "P",
+      "M_ROOTS": "A",
+      "M_INFILT": null,
+      "A_PH": 5.2,
+      "A_EC": null,
+      "A_CACO3": 0,
+      "A_BDENSITY": 1.2,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 3.5,
+      "A_SILT": 43.7,
+      "A_CLAY": 52.8,
+      "A_C/N": 19.5,
+      "A_OM": 9.1,
+      "A_EXCH_CA": 25,
+      "A_EXCH_MG": 1.2,
+      "A_EXCH_NA": 0.7,
+      "A_EXCH_K": 0.3,
+      "A_SUM_BASES_S": 27.2,
+      "A_CEC": 27.8,
+      "A_BASE_SAT_V": 98,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU057",
+      "HOR_ID_NB": 2731,
+      "HOR_CODE": "HU05702",
+      "HOR_NAME": "AB",
+      "HOR_ORDER_NB": "02",
+      "M_DEPTH_UPP": 20,
+      "M_THICKNESS": 30,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "2,5YR5/4",
+      "M_TEXTURE": "C",
+      "M_STRUCT": "B",
+      "M_CONSIST": "P",
+      "M_ROOTS": "F",
+      "M_INFILT": null,
+      "A_PH": 5.8,
+      "A_EC": null,
+      "A_CACO3": 0,
+      "A_BDENSITY": 1.2,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 6.9,
+      "A_SILT": 39.8,
+      "A_CLAY": 53.3,
+      "A_C/N": 14.3,
+      "A_OM": 4.2,
+      "A_EXCH_CA": 19,
+      "A_EXCH_MG": 0.6,
+      "A_EXCH_NA": 0.7,
+      "A_EXCH_K": 0.1,
+      "A_SUM_BASES_S": 18.4,
+      "A_CEC": 19.1,
+      "A_BASE_SAT_V": 96,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU057",
+      "HOR_ID_NB": 2732,
+      "HOR_CODE": "HU05703",
+      "HOR_NAME": "BCg",
+      "HOR_ORDER_NB": "03",
+      "M_DEPTH_UPP": 50,
+      "M_THICKNESS": 0,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "",
+      "M_TEXTURE": "",
+      "M_STRUCT": "",
+      "M_CONSIST": "",
+      "M_ROOTS": "",
+      "M_INFILT": null,
+      "A_PH": null,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": null,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": null,
+      "A_SILT": null,
+      "A_CLAY": null,
+      "A_C/N": null,
+      "A_OM": null,
+      "A_EXCH_CA": null,
+      "A_EXCH_MG": null,
+      "A_EXCH_NA": null,
+      "A_EXCH_K": null,
+      "A_SUM_BASES_S": null,
+      "A_CEC": null,
+      "A_BASE_SAT_V": null,
+      "HOR_COMMENTS": ""
+    }
+  ],
+  "referencia": {
+    "PROF_CODE": "HU057",
+    "REF_CODE": "MCA84a"
+  },
+  "armonizacion": {
+    "PROF_CODE": "HU057",
+    "HARMONI_CODES": "A, B, F"
+  },
+  "catalogos": [
+    {
+      "tabla": "FAO74 LEGEND",
+      "codigo": "Bg",
+      "atributos": {
+        "FAO74_CODE": "Bg",
+        "FAO74_NAME_ES": "Cambisol gleico",
+        "FAO74_NAME_EN": "Gleyic Cambisol"
+      }
+    },
+    {
+      "tabla": "HARMONI DESCRIP",
+      "codigo": "A, B, F",
+      "atributos": null
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "N",
+      "atributos": {
+        "M_BOUNDARY": "N",
+        "Boundary descrip_ES": "Neto (2-5cm)",
+        "Boundary descrip_EN": "Clear (2-5cm)"
+      }
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR4/4",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "2,5YR5/4",
+      "atributos": null
+    },
+    {
+      "tabla": "M_CONSIST",
+      "codigo": "P",
+      "atributos": {
+        "M_CONSIST": "P",
+        "Consist descrip_ES": "Moderadamente plástico",
+        "Consist descrip_EN": "Moderately plastic"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "A",
+      "atributos": {
+        "M_ROOTS": "A",
+        "Roots_descrip_ES": "Abundantes",
+        "Roots_descrip_EN": "Abundant"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "F",
+      "atributos": {
+        "M_ROOTS": "F",
+        "Roots_descrip_ES": "Frecuentes",
+        "Roots_descrip_EN": "Frequent"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "B",
+      "atributos": {
+        "M_Structure": "B",
+        "Struct descrip_ES": "BLOQUES",
+        "Struct descrip_EN": "BLOCKY"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "C",
+      "atributos": {
+        "M_TEXTURE": "C",
+        "Texture decrip_ES": "ARCILLOSA",
+        "Texture descrip_EN": "CLAY"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "CL",
+      "atributos": {
+        "M_TEXTURE": "CL",
+        "Texture decrip_ES": "ARCILLO LIMOSA",
+        "Texture descrip_EN": "SILTY CLAY"
+      }
+    },
+    {
+      "tabla": "PROV_CODE",
+      "codigo": "HU",
+      "atributos": {
+        "PROV_CODE": "HU",
+        "PROV_NAME": "Huesca",
+        "ISO 3166-2_ES": "ES-HU"
+      }
+    }
+  ],
+  "fuente": {
+    "cita": "Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.",
+    "doi": "https://doi.org/10.5281/zenodo.5094759",
+    "manual": "https://doi.org/10.5281/zenodo.5094729",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cambios": "Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios."
+  },
+  "unidades": {
+    "M_DEPTH_UPP": "cm",
+    "M_THICKNESS": "cm",
+    "X_UTM_ETRS": "m",
+    "Y_UTM_ETRS": "m",
+    "ALTITUDE": "m",
+    "SLOPE": "%",
+    "A_CACO3": "%",
+    "A_COARSEEL": "%",
+    "A_COARSE_SAND": "%",
+    "A_FINE_SAND": "%",
+    "A_SAND_TOT": "%",
+    "A_SILT": "%",
+    "A_CLAY": "%",
+    "A_OM": "%",
+    "A_BASE_SAT_V": "%",
+    "M_INFILT": "mm h⁻¹",
+    "A_EC": "mS cm⁻¹",
+    "A_BDENSITY": "g cm⁻³",
+    "A_EXCH_CA": "cmol kg⁻¹",
+    "A_EXCH_MG": "cmol kg⁻¹",
+    "A_EXCH_NA": "cmol kg⁻¹",
+    "A_EXCH_K": "cmol kg⁻¹",
+    "A_SUM_BASES_S": "cmol kg⁻¹",
+    "A_CEC": "cmol kg⁻¹",
+    "A_PH": "pH en agua · sin unidad",
+    "A_C/N": "Relación sin unidad"
+  }
+}

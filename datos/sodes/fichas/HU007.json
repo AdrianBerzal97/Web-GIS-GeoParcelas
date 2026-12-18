@@ -1,0 +1,279 @@
+{
+  "codigo": "HU007",
+  "localidad": "El Portalet",
+  "perfil": {
+    "PROF_CODE": "HU007",
+    "DB_PROF_ID_NB": 701,
+    "PROF_PROV_NB": 7,
+    "PROF_ID_NB_REF": "1152",
+    "NB_OF_HORIZON": 3,
+    "PROV_CODE": "HU",
+    "MUN_NAME": "EL PORTALET",
+    "LOCATION": "A 500 m. DE LA FRONTERA",
+    "MTN_SHEET": 145,
+    "X_UTM_ETRS": 712572.948,
+    "Y_UTM_ETRS": 4739908.546,
+    "SLOPE": 18,
+    "ALTITUDE": 1780,
+    "LANDUSE": "PASTIZAL (PASTO ALPINO)",
+    "PROF_COMMENTS": "CLASIFICACION AUTOR: RANKER DE MULL\r\nSUELO SOBRE ESQUISTOS GRISES RICOS EN HIERRO",
+    "FAO74_CODE": "U",
+    "FAO74_NAME_ES": "RANKER",
+    "USDA75_NAME": "ENTISOL ORTHENT XERORTHENT",
+    "USDA75_ORDER": "ENTISOL",
+    "USDA75_SUBORDER": "ORTHENT",
+    "USDA75_GGROUP": "XERORTHENT",
+    "REFERENCE": "GUITIAN73, PAG. 14"
+  },
+  "horizontes": [
+    {
+      "PROF_CODE": "HU007",
+      "HOR_ID_NB": 2613,
+      "HOR_CODE": "HU00701",
+      "HOR_NAME": "A0",
+      "HOR_ORDER_NB": "01",
+      "M_DEPTH_UPP": 0,
+      "M_THICKNESS": 8,
+      "M_BOUNDARY": "D",
+      "M_COLOUR": "10YR3/4",
+      "M_TEXTURE": "FL",
+      "M_STRUCT": "N",
+      "M_CONSIST": "S",
+      "M_ROOTS": "A",
+      "M_INFILT": null,
+      "A_PH": 5.1,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.4,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "1",
+      "A_FINE_SAND": "19.9",
+      "A_SAND_TOT": null,
+      "A_SILT": 53.1,
+      "A_CLAY": 26.1,
+      "A_C/N": 12.5,
+      "A_OM": 13.6,
+      "A_EXCH_CA": 17,
+      "A_EXCH_MG": 3,
+      "A_EXCH_NA": 0.3,
+      "A_EXCH_K": 0.7,
+      "A_SUM_BASES_S": 21,
+      "A_CEC": 47.2,
+      "A_BASE_SAT_V": 44.5,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU007",
+      "HOR_ID_NB": 2614,
+      "HOR_CODE": "HU00702",
+      "HOR_NAME": "A1",
+      "HOR_ORDER_NB": "02",
+      "M_DEPTH_UPP": 8,
+      "M_THICKNESS": 12,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "10YR4/3",
+      "M_TEXTURE": "FCA",
+      "M_STRUCT": "N",
+      "M_CONSIST": "S",
+      "M_ROOTS": "P",
+      "M_INFILT": null,
+      "A_PH": 4.5,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.2,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "21.6",
+      "A_FINE_SAND": "32.2",
+      "A_SAND_TOT": null,
+      "A_SILT": 22.4,
+      "A_CLAY": 23.8,
+      "A_C/N": 12.3,
+      "A_OM": 13.1,
+      "A_EXCH_CA": 9.9,
+      "A_EXCH_MG": 1.5,
+      "A_EXCH_NA": 0.3,
+      "A_EXCH_K": 0.7,
+      "A_SUM_BASES_S": 12.4,
+      "A_CEC": 44.3,
+      "A_BASE_SAT_V": 27.9,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU007",
+      "HOR_ID_NB": 2615,
+      "HOR_CODE": "HU00703",
+      "HOR_NAME": "C",
+      "HOR_ORDER_NB": "03",
+      "M_DEPTH_UPP": 20,
+      "M_THICKNESS": 0,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "",
+      "M_TEXTURE": "",
+      "M_STRUCT": "",
+      "M_CONSIST": "",
+      "M_ROOTS": "",
+      "M_INFILT": null,
+      "A_PH": null,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": null,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": null,
+      "A_SILT": null,
+      "A_CLAY": null,
+      "A_C/N": null,
+      "A_OM": null,
+      "A_EXCH_CA": null,
+      "A_EXCH_MG": null,
+      "A_EXCH_NA": null,
+      "A_EXCH_K": null,
+      "A_SUM_BASES_S": null,
+      "A_CEC": null,
+      "A_BASE_SAT_V": null,
+      "HOR_COMMENTS": ""
+    }
+  ],
+  "referencia": {
+    "PROF_CODE": "HU007",
+    "REF_CODE": "GUITIAN73"
+  },
+  "armonizacion": {
+    "PROF_CODE": "HU007",
+    "HARMONI_CODES": "B, J"
+  },
+  "catalogos": [
+    {
+      "tabla": "FAO74 LEGEND",
+      "codigo": "U",
+      "atributos": {
+        "FAO74_CODE": "U",
+        "FAO74_NAME_ES": "RANKER",
+        "FAO74_NAME_EN": "RANKER"
+      }
+    },
+    {
+      "tabla": "HARMONI DESCRIP",
+      "codigo": "B, J",
+      "atributos": null
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "D",
+      "atributos": {
+        "M_BOUNDARY": "D",
+        "Boundary descrip_ES": "Difuso (>12 cm)",
+        "Boundary descrip_EN": "Diffuse (>12 cm)"
+      }
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR3/4",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR4/3",
+      "atributos": null
+    },
+    {
+      "tabla": "M_CONSIST",
+      "codigo": "S",
+      "atributos": {
+        "M_CONSIST": "S",
+        "Consist descrip_ES": "Suelto",
+        "Consist descrip_EN": "Loose"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "A",
+      "atributos": {
+        "M_ROOTS": "A",
+        "Roots_descrip_ES": "Abundantes",
+        "Roots_descrip_EN": "Abundant"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "P",
+      "atributos": {
+        "M_ROOTS": "P",
+        "Roots_descrip_ES": "Pocas",
+        "Roots_descrip_EN": "Few"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "N",
+      "atributos": {
+        "M_Structure": "N",
+        "Struct descrip_ES": "SIN ESTRUCTURA",
+        "Struct descrip_EN": "MASSIVE"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FCA",
+      "atributos": {
+        "M_TEXTURE": "FCA",
+        "Texture decrip_ES": "FRANCO ARCILLO ARENOSA",
+        "Texture descrip_EN": "SANDY CLAY LOAM"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FL",
+      "atributos": {
+        "M_TEXTURE": "FL",
+        "Texture decrip_ES": "FRANCO LIMOSA",
+        "Texture descrip_EN": "SILTY LOAM"
+      }
+    },
+    {
+      "tabla": "PROV_CODE",
+      "codigo": "HU",
+      "atributos": {
+        "PROV_CODE": "HU",
+        "PROV_NAME": "Huesca",
+        "ISO 3166-2_ES": "ES-HU"
+      }
+    }
+  ],
+  "fuente": {
+    "cita": "Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.",
+    "doi": "https://doi.org/10.5281/zenodo.5094759",
+    "manual": "https://doi.org/10.5281/zenodo.5094729",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cambios": "Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios."
+  },
+  "unidades": {
+    "M_DEPTH_UPP": "cm",
+    "M_THICKNESS": "cm",
+    "X_UTM_ETRS": "m",
+    "Y_UTM_ETRS": "m",
+    "ALTITUDE": "m",
+    "SLOPE": "%",
+    "A_CACO3": "%",
+    "A_COARSEEL": "%",
+    "A_COARSE_SAND": "%",
+    "A_FINE_SAND": "%",
+    "A_SAND_TOT": "%",
+    "A_SILT": "%",
+    "A_CLAY": "%",
+    "A_OM": "%",
+    "A_BASE_SAT_V": "%",
+    "M_INFILT": "mm h⁻¹",
+    "A_EC": "mS cm⁻¹",
+    "A_BDENSITY": "g cm⁻³",
+    "A_EXCH_CA": "cmol kg⁻¹",
+    "A_EXCH_MG": "cmol kg⁻¹",
+    "A_EXCH_NA": "cmol kg⁻¹",
+    "A_EXCH_K": "cmol kg⁻¹",
+    "A_SUM_BASES_S": "cmol kg⁻¹",
+    "A_CEC": "cmol kg⁻¹",
+    "A_PH": "pH en agua · sin unidad",
+    "A_C/N": "Relación sin unidad"
+  }
+}

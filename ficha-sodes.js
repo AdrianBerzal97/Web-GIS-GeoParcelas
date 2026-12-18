@@ -322,6 +322,8 @@ export function mostrarFicha(f, punto) {
     const unidad = f.unidades?.M_DEPTH_UPP && f.unidades.M_DEPTH_UPP === f.unidades.M_THICKNESS ?
         f.unidades.M_THICKNESS : 'Unidad no documentada';
     const controles = perfilVertical(lateral, hs, tramos, unidad);
+    if (f.fuente && f.codigo === 'HU018' && !tramos)
+        el(lateral,'p','Discontinuidad de profundidades entre horizontes. Se mantiene el orden original.', 'suelo-alerta');
     const principal = el(cuerpo,'div','','suelo-principal');
     principal.tabIndex = 0;
     principal.setAttribute('role','region');
@@ -353,7 +355,7 @@ export function mostrarFicha(f, punto) {
             for (const k of new Set(codigos)) el(leyenda,'p',k+' · '+armonizacion[k]);
         }
         if (/\bppm\b/i.test(f.perfil.PROF_COMMENTS)) el(principal,'p',
-            'La fuente menciona ppm. Se muestran las unidades del diccionario SODES. No se ha comprobado la conversión de cada valor.', 'suelo-alerta');
+            'La fuente expresa los cationes en ppm. Se muestran las unidades armonizadas del diccionario SODES. No se ha comprobado la conversión de cada valor.', 'suelo-alerta');
     } else el(principal,'p','Valores originales. Las unidades y los métodos analíticos están pendientes de confirmación.');
     const bloques = hs.map((h,i) => {
         const bloque = el(principal,'details','','suelo-horizonte');

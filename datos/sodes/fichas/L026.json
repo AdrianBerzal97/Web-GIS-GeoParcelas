@@ -1,0 +1,251 @@
+{
+  "codigo": "L026",
+  "localidad": "Sunyer",
+  "perfil": {
+    "PROF_CODE": "L026",
+    "DB_PROF_ID_NB": 803,
+    "PROF_PROV_NB": 26,
+    "PROF_ID_NB_REF": "C-26-SU",
+    "NB_OF_HORIZON": 2,
+    "PROV_CODE": "L",
+    "MUN_NAME": "SUNYER",
+    "LOCATION": "PISTA IRYDA SUNYER-TORRES DE SEGRE",
+    "MTN_SHEET": 388,
+    "X_UTM_ETRS": 797778.698,
+    "Y_UTM_ETRS": 4602896.154,
+    "SLOPE": 30,
+    "ALTITUDE": 210,
+    "LANDUSE": "PASTIZAL",
+    "PROF_COMMENTS": "SUELO SOBRE LUTITAS\r\nUTM: 31T BF 973/998",
+    "FAO74_CODE": "Rc",
+    "FAO74_NAME_ES": "REGOSOL CALCAREO",
+    "USDA75_NAME": "ENTISOL ORTHENT XERORTHENT",
+    "USDA75_ORDER": "ENTISOL",
+    "USDA75_SUBORDER": "ORTHENT",
+    "USDA75_GGROUP": "XERORTHENT",
+    "REFERENCE": "PORTA83, PAG. 81"
+  },
+  "horizontes": [
+    {
+      "PROF_CODE": "L026",
+      "HOR_ID_NB": 2974,
+      "HOR_CODE": "L02601",
+      "HOR_NAME": "A",
+      "HOR_ORDER_NB": "01",
+      "M_DEPTH_UPP": 0,
+      "M_THICKNESS": 30,
+      "M_BOUNDARY": "N",
+      "M_COLOUR": "",
+      "M_TEXTURE": "F",
+      "M_STRUCT": "G",
+      "M_CONSIST": "FR",
+      "M_ROOTS": "F",
+      "M_INFILT": null,
+      "A_PH": 8.4,
+      "A_EC": 0.1,
+      "A_CACO3": 48.8,
+      "A_BDENSITY": 1.4,
+      "A_COARSEEL": "30.00",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 35.9,
+      "A_SILT": 42.7,
+      "A_CLAY": 21.4,
+      "A_C/N": null,
+      "A_OM": 2.7,
+      "A_EXCH_CA": 18.3,
+      "A_EXCH_MG": 1.1,
+      "A_EXCH_NA": 0.2,
+      "A_EXCH_K": 0.1,
+      "A_SUM_BASES_S": 19.7,
+      "A_CEC": 19.7,
+      "A_BASE_SAT_V": 100,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "L026",
+      "HOR_ID_NB": 2975,
+      "HOR_CODE": "L02602",
+      "HOR_NAME": "2C",
+      "HOR_ORDER_NB": "02",
+      "M_DEPTH_UPP": 30,
+      "M_THICKNESS": 70,
+      "M_BOUNDARY": "G",
+      "M_COLOUR": "",
+      "M_TEXTURE": "FL",
+      "M_STRUCT": "B",
+      "M_CONSIST": "FR",
+      "M_ROOTS": "P",
+      "M_INFILT": null,
+      "A_PH": 8,
+      "A_EC": 1.3,
+      "A_CACO3": 32.6,
+      "A_BDENSITY": 1.4,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 3.6,
+      "A_SILT": 75.1,
+      "A_CLAY": 21.4,
+      "A_C/N": null,
+      "A_OM": 0.5,
+      "A_EXCH_CA": 3.6,
+      "A_EXCH_MG": 2.6,
+      "A_EXCH_NA": 3.4,
+      "A_EXCH_K": 0,
+      "A_SUM_BASES_S": 9.6,
+      "A_CEC": 9.6,
+      "A_BASE_SAT_V": 100,
+      "HOR_COMMENTS": ""
+    }
+  ],
+  "referencia": {
+    "PROF_CODE": "L026",
+    "REF_CODE": "PORTA83"
+  },
+  "armonizacion": {
+    "PROF_CODE": "L026",
+    "HARMONI_CODES": "A, B, C"
+  },
+  "catalogos": [
+    {
+      "tabla": "FAO74 LEGEND",
+      "codigo": "Rc",
+      "atributos": {
+        "FAO74_CODE": "Rc",
+        "FAO74_NAME_ES": "Regosol calcáreo",
+        "FAO74_NAME_EN": "Calcaric Regosol"
+      }
+    },
+    {
+      "tabla": "HARMONI DESCRIP",
+      "codigo": "A, B, C",
+      "atributos": null
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "G",
+      "atributos": {
+        "M_BOUNDARY": "G",
+        "Boundary descrip_ES": "Gradual (5-12 cm)",
+        "Boundary descrip_EN": "Gradual (5-12 cm)"
+      }
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "N",
+      "atributos": {
+        "M_BOUNDARY": "N",
+        "Boundary descrip_ES": "Neto (2-5cm)",
+        "Boundary descrip_EN": "Clear (2-5cm)"
+      }
+    },
+    {
+      "tabla": "M_CONSIST",
+      "codigo": "FR",
+      "atributos": {
+        "M_CONSIST": "FR",
+        "Consist descrip_ES": "Friable",
+        "Consist descrip_EN": "Friable"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "F",
+      "atributos": {
+        "M_ROOTS": "F",
+        "Roots_descrip_ES": "Frecuentes",
+        "Roots_descrip_EN": "Frequent"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "P",
+      "atributos": {
+        "M_ROOTS": "P",
+        "Roots_descrip_ES": "Pocas",
+        "Roots_descrip_EN": "Few"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "B",
+      "atributos": {
+        "M_Structure": "B",
+        "Struct descrip_ES": "BLOQUES",
+        "Struct descrip_EN": "BLOCKY"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "G",
+      "atributos": {
+        "M_Structure": "G",
+        "Struct descrip_ES": "MIGAJOSA",
+        "Struct descrip_EN": "CRUMBLY"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "F",
+      "atributos": {
+        "M_TEXTURE": "F",
+        "Texture decrip_ES": "FRANCA",
+        "Texture descrip_EN": "LOAM"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FL",
+      "atributos": {
+        "M_TEXTURE": "FL",
+        "Texture decrip_ES": "FRANCO LIMOSA",
+        "Texture descrip_EN": "SILTY LOAM"
+      }
+    },
+    {
+      "tabla": "PROV_CODE",
+      "codigo": "L",
+      "atributos": {
+        "PROV_CODE": "L",
+        "PROV_NAME": "Lleida",
+        "ISO 3166-2_ES": "ES-L"
+      }
+    }
+  ],
+  "fuente": {
+    "cita": "Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.",
+    "doi": "https://doi.org/10.5281/zenodo.5094759",
+    "manual": "https://doi.org/10.5281/zenodo.5094729",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cambios": "Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios."
+  },
+  "unidades": {
+    "M_DEPTH_UPP": "cm",
+    "M_THICKNESS": "cm",
+    "X_UTM_ETRS": "m",
+    "Y_UTM_ETRS": "m",
+    "ALTITUDE": "m",
+    "SLOPE": "%",
+    "A_CACO3": "%",
+    "A_COARSEEL": "%",
+    "A_COARSE_SAND": "%",
+    "A_FINE_SAND": "%",
+    "A_SAND_TOT": "%",
+    "A_SILT": "%",
+    "A_CLAY": "%",
+    "A_OM": "%",
+    "A_BASE_SAT_V": "%",
+    "M_INFILT": "mm h⁻¹",
+    "A_EC": "mS cm⁻¹",
+    "A_BDENSITY": "g cm⁻³",
+    "A_EXCH_CA": "cmol kg⁻¹",
+    "A_EXCH_MG": "cmol kg⁻¹",
+    "A_EXCH_NA": "cmol kg⁻¹",
+    "A_EXCH_K": "cmol kg⁻¹",
+    "A_SUM_BASES_S": "cmol kg⁻¹",
+    "A_CEC": "cmol kg⁻¹",
+    "A_PH": "pH en agua · sin unidad",
+    "A_C/N": "Relación sin unidad"
+  }
+}

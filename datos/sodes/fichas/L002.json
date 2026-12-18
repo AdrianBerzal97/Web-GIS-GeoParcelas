@@ -1,0 +1,398 @@
+{
+  "codigo": "L002",
+  "localidad": "Espot",
+  "perfil": {
+    "PROF_CODE": "L002",
+    "DB_PROF_ID_NB": 795,
+    "PROF_PROV_NB": 2,
+    "PROF_ID_NB_REF": "I",
+    "NB_OF_HORIZON": 5,
+    "PROV_CODE": "L",
+    "MUN_NAME": "ESPOT",
+    "LOCATION": "LAGO SAN MAURICIO",
+    "MTN_SHEET": 181,
+    "X_UTM_ETRS": 825961.478,
+    "Y_UTM_ETRS": 4731444.418,
+    "SLOPE": 3,
+    "ALTITUDE": 2380,
+    "LANDUSE": "PASTIZAL",
+    "PROF_COMMENTS": "SUELO SOBRE GRAVAS\r\nUTM: 31T 335/4716\r\nLOS TRES PRIMEROS cm. SON ORGANICOS",
+    "FAO74_CODE": "Ph",
+    "FAO74_NAME_ES": "PODZOL HUMICO",
+    "USDA75_NAME": "SPODOSOL ORTHOD CRYORTHOD",
+    "USDA75_ORDER": "SPODOSOL",
+    "USDA75_SUBORDER": "ORTHOD",
+    "USDA75_GGROUP": "CRYORTHOD",
+    "REFERENCE": "ALIAS84, PAG. 580"
+  },
+  "horizontes": [
+    {
+      "PROF_CODE": "L002",
+      "HOR_ID_NB": 2938,
+      "HOR_CODE": "L00201",
+      "HOR_NAME": "A",
+      "HOR_ORDER_NB": "01",
+      "M_DEPTH_UPP": 0,
+      "M_THICKNESS": 6,
+      "M_BOUNDARY": "NIR",
+      "M_COLOUR": "10YR3/2,5",
+      "M_TEXTURE": "FA",
+      "M_STRUCT": "G",
+      "M_CONSIST": "",
+      "M_ROOTS": "MA",
+      "M_INFILT": null,
+      "A_PH": 5.2,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.5,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "39.6",
+      "A_FINE_SAND": "17.5",
+      "A_SAND_TOT": null,
+      "A_SILT": 31.5,
+      "A_CLAY": 11.4,
+      "A_C/N": 13.9,
+      "A_OM": 11.1,
+      "A_EXCH_CA": 5.1,
+      "A_EXCH_MG": 0.9,
+      "A_EXCH_NA": 0.5,
+      "A_EXCH_K": 0.4,
+      "A_SUM_BASES_S": 6.9,
+      "A_CEC": 10.3,
+      "A_BASE_SAT_V": 66.9,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "L002",
+      "HOR_ID_NB": 2939,
+      "HOR_CODE": "L00202",
+      "HOR_NAME": "Bh",
+      "HOR_ORDER_NB": "02",
+      "M_DEPTH_UPP": 6,
+      "M_THICKNESS": 15,
+      "M_BOUNDARY": "NIR",
+      "M_COLOUR": "7,5YR3/2",
+      "M_TEXTURE": "AF",
+      "M_STRUCT": "B",
+      "M_CONSIST": "",
+      "M_ROOTS": "A",
+      "M_INFILT": null,
+      "A_PH": 5.2,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.7,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "59.1",
+      "A_FINE_SAND": "20.7",
+      "A_SAND_TOT": null,
+      "A_SILT": 18.2,
+      "A_CLAY": 2,
+      "A_C/N": 28.8,
+      "A_OM": 15.1,
+      "A_EXCH_CA": 1.5,
+      "A_EXCH_MG": 0.6,
+      "A_EXCH_NA": 0.4,
+      "A_EXCH_K": 0.3,
+      "A_SUM_BASES_S": 2.8,
+      "A_CEC": 14.3,
+      "A_BASE_SAT_V": 19.6,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "L002",
+      "HOR_ID_NB": 2940,
+      "HOR_CODE": "L00203",
+      "HOR_NAME": "Bs",
+      "HOR_ORDER_NB": "03",
+      "M_DEPTH_UPP": 21,
+      "M_THICKNESS": 18,
+      "M_BOUNDARY": "NIR",
+      "M_COLOUR": "7,5YR3,5/2",
+      "M_TEXTURE": "AF",
+      "M_STRUCT": "B",
+      "M_CONSIST": "",
+      "M_ROOTS": "A",
+      "M_INFILT": null,
+      "A_PH": 5.4,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.7,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "66.1",
+      "A_FINE_SAND": "18.5",
+      "A_SAND_TOT": null,
+      "A_SILT": 15.1,
+      "A_CLAY": 0.3,
+      "A_C/N": 28.4,
+      "A_OM": 4.9,
+      "A_EXCH_CA": 0.9,
+      "A_EXCH_MG": 0.2,
+      "A_EXCH_NA": 0.5,
+      "A_EXCH_K": 0.2,
+      "A_SUM_BASES_S": 1.8,
+      "A_CEC": 6.1,
+      "A_BASE_SAT_V": 27.5,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "L002",
+      "HOR_ID_NB": 2941,
+      "HOR_CODE": "L00204",
+      "HOR_NAME": "BC",
+      "HOR_ORDER_NB": "04",
+      "M_DEPTH_UPP": 39,
+      "M_THICKNESS": 18,
+      "M_BOUNDARY": "G",
+      "M_COLOUR": "10YR4/3,5",
+      "M_TEXTURE": "AF",
+      "M_STRUCT": "B",
+      "M_CONSIST": "",
+      "M_ROOTS": "F",
+      "M_INFILT": null,
+      "A_PH": 5.6,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.7,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "56.5",
+      "A_FINE_SAND": "27",
+      "A_SAND_TOT": null,
+      "A_SILT": 16.4,
+      "A_CLAY": 0.1,
+      "A_C/N": 5.9,
+      "A_OM": 2.2,
+      "A_EXCH_CA": 1,
+      "A_EXCH_MG": 0.3,
+      "A_EXCH_NA": 0.4,
+      "A_EXCH_K": 0.2,
+      "A_SUM_BASES_S": 1.9,
+      "A_CEC": 2.8,
+      "A_BASE_SAT_V": 67.8,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "L002",
+      "HOR_ID_NB": 2942,
+      "HOR_CODE": "L00205",
+      "HOR_NAME": "C",
+      "HOR_ORDER_NB": "05",
+      "M_DEPTH_UPP": 57,
+      "M_THICKNESS": 0,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "2,5Y6/2",
+      "M_TEXTURE": "AF",
+      "M_STRUCT": "N",
+      "M_CONSIST": "",
+      "M_ROOTS": "MP",
+      "M_INFILT": null,
+      "A_PH": 5.6,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.7,
+      "A_COARSEEL": "0.00",
+      "A_COARSE_SAND": "53.6",
+      "A_FINE_SAND": "21.1",
+      "A_SAND_TOT": null,
+      "A_SILT": 25.2,
+      "A_CLAY": 0.1,
+      "A_C/N": null,
+      "A_OM": 0.7,
+      "A_EXCH_CA": 0.6,
+      "A_EXCH_MG": 2.2,
+      "A_EXCH_NA": 0.5,
+      "A_EXCH_K": 0.2,
+      "A_SUM_BASES_S": 1.5,
+      "A_CEC": 3.2,
+      "A_BASE_SAT_V": 46.9,
+      "HOR_COMMENTS": ""
+    }
+  ],
+  "referencia": {
+    "PROF_CODE": "L002",
+    "REF_CODE": "ALIAS84"
+  },
+  "armonizacion": {
+    "PROF_CODE": "L002",
+    "HARMONI_CODES": "A, B, F, I"
+  },
+  "catalogos": [
+    {
+      "tabla": "FAO74 LEGEND",
+      "codigo": "Ph",
+      "atributos": {
+        "FAO74_CODE": "Ph",
+        "FAO74_NAME_ES": "Podzol húmico",
+        "FAO74_NAME_EN": "Humic Podzol"
+      }
+    },
+    {
+      "tabla": "HARMONI DESCRIP",
+      "codigo": "A, B, F, I",
+      "atributos": null
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "G",
+      "atributos": {
+        "M_BOUNDARY": "G",
+        "Boundary descrip_ES": "Gradual (5-12 cm)",
+        "Boundary descrip_EN": "Gradual (5-12 cm)"
+      }
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "NIR",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR3/2,5",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR4/3,5",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "2,5Y6/2",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "7,5YR3,5/2",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "7,5YR3/2",
+      "atributos": null
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "A",
+      "atributos": {
+        "M_ROOTS": "A",
+        "Roots_descrip_ES": "Abundantes",
+        "Roots_descrip_EN": "Abundant"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "F",
+      "atributos": {
+        "M_ROOTS": "F",
+        "Roots_descrip_ES": "Frecuentes",
+        "Roots_descrip_EN": "Frequent"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "MA",
+      "atributos": {
+        "M_ROOTS": "MA",
+        "Roots_descrip_ES": "Muy abundantes",
+        "Roots_descrip_EN": "Very abundant"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "MP",
+      "atributos": {
+        "M_ROOTS": "MP",
+        "Roots_descrip_ES": "Muy pocas",
+        "Roots_descrip_EN": "Very few"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "B",
+      "atributos": {
+        "M_Structure": "B",
+        "Struct descrip_ES": "BLOQUES",
+        "Struct descrip_EN": "BLOCKY"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "G",
+      "atributos": {
+        "M_Structure": "G",
+        "Struct descrip_ES": "MIGAJOSA",
+        "Struct descrip_EN": "CRUMBLY"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "N",
+      "atributos": {
+        "M_Structure": "N",
+        "Struct descrip_ES": "SIN ESTRUCTURA",
+        "Struct descrip_EN": "MASSIVE"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "AF",
+      "atributos": {
+        "M_TEXTURE": "AF",
+        "Texture decrip_ES": "ARENOSA FRANCA",
+        "Texture descrip_EN": "SANDY LOAM"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FA",
+      "atributos": {
+        "M_TEXTURE": "FA",
+        "Texture decrip_ES": "FRANCO ARENOSA",
+        "Texture descrip_EN": "LOAMY SAND"
+      }
+    },
+    {
+      "tabla": "PROV_CODE",
+      "codigo": "L",
+      "atributos": {
+        "PROV_CODE": "L",
+        "PROV_NAME": "Lleida",
+        "ISO 3166-2_ES": "ES-L"
+      }
+    }
+  ],
+  "fuente": {
+    "cita": "Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.",
+    "doi": "https://doi.org/10.5281/zenodo.5094759",
+    "manual": "https://doi.org/10.5281/zenodo.5094729",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cambios": "Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios."
+  },
+  "unidades": {
+    "M_DEPTH_UPP": "cm",
+    "M_THICKNESS": "cm",
+    "X_UTM_ETRS": "m",
+    "Y_UTM_ETRS": "m",
+    "ALTITUDE": "m",
+    "SLOPE": "%",
+    "A_CACO3": "%",
+    "A_COARSEEL": "%",
+    "A_COARSE_SAND": "%",
+    "A_FINE_SAND": "%",
+    "A_SAND_TOT": "%",
+    "A_SILT": "%",
+    "A_CLAY": "%",
+    "A_OM": "%",
+    "A_BASE_SAT_V": "%",
+    "M_INFILT": "mm h⁻¹",
+    "A_EC": "mS cm⁻¹",
+    "A_BDENSITY": "g cm⁻³",
+    "A_EXCH_CA": "cmol kg⁻¹",
+    "A_EXCH_MG": "cmol kg⁻¹",
+    "A_EXCH_NA": "cmol kg⁻¹",
+    "A_EXCH_K": "cmol kg⁻¹",
+    "A_SUM_BASES_S": "cmol kg⁻¹",
+    "A_CEC": "cmol kg⁻¹",
+    "A_PH": "pH en agua · sin unidad",
+    "A_C/N": "Relación sin unidad"
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "codigo": "HU006",
+  "localidad": "Sallent de Gállego",
+  "perfil": {
+    "PROF_CODE": "HU006",
+    "DB_PROF_ID_NB": 700,
+    "PROF_PROV_NB": 6,
+    "PROF_ID_NB_REF": "1153",
+    "NB_OF_HORIZON": 3,
+    "PROV_CODE": "HU",
+    "MUN_NAME": "SALLENT DE GALLEGO",
+    "LOCATION": "EL PORTALET. VAGUADA",
+    "MTN_SHEET": 145,
+    "X_UTM_ETRS": 712515.864,
+    "Y_UTM_ETRS": 4741759.483,
+    "SLOPE": 0,
+    "ALTITUDE": 1770,
+    "LANDUSE": "PASTIZAL (PASTO ALPINO)",
+    "PROF_COMMENTS": "CLASIFICACION AUTOR: ANMOOR DE TURBA\r\nSUELO SOBRE ESQUISTOS GRISES",
+    "FAO74_CODE": "Gm",
+    "FAO74_NAME_ES": "GLEYSOL MOLLICO",
+    "USDA75_NAME": "MOLLISOL AQUOLL ARGIAQUOLL",
+    "USDA75_ORDER": "MOLLISOL",
+    "USDA75_SUBORDER": "AQUOLL",
+    "USDA75_GGROUP": "ARGIAQUOLL",
+    "REFERENCE": "GUITIAN73, PAG. 16"
+  },
+  "horizontes": [
+    {
+      "PROF_CODE": "HU006",
+      "HOR_ID_NB": 2610,
+      "HOR_CODE": "HU00601",
+      "HOR_NAME": "A1",
+      "HOR_ORDER_NB": "01",
+      "M_DEPTH_UPP": 0,
+      "M_THICKNESS": 15,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "5Y3/2",
+      "M_TEXTURE": "FCA",
+      "M_STRUCT": "",
+      "M_CONSIST": "P",
+      "M_ROOTS": "A",
+      "M_INFILT": null,
+      "A_PH": 6.2,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.2,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "18",
+      "A_FINE_SAND": "34.1",
+      "A_SAND_TOT": null,
+      "A_SILT": 19.6,
+      "A_CLAY": 28.3,
+      "A_C/N": 15.4,
+      "A_OM": 4.5,
+      "A_EXCH_CA": 23.5,
+      "A_EXCH_MG": 1.8,
+      "A_EXCH_NA": 0.4,
+      "A_EXCH_K": 0.3,
+      "A_SUM_BASES_S": 26,
+      "A_CEC": 34.3,
+      "A_BASE_SAT_V": 75.8,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU006",
+      "HOR_ID_NB": 2611,
+      "HOR_CODE": "HU00602",
+      "HOR_NAME": "A2",
+      "HOR_ORDER_NB": "02",
+      "M_DEPTH_UPP": 15,
+      "M_THICKNESS": 15,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "5Y3/1",
+      "M_TEXTURE": "FC",
+      "M_STRUCT": "",
+      "M_CONSIST": "P",
+      "M_ROOTS": "",
+      "M_INFILT": null,
+      "A_PH": 6.3,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.2,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "7.1",
+      "A_FINE_SAND": "19.5",
+      "A_SAND_TOT": null,
+      "A_SILT": 37.4,
+      "A_CLAY": 36,
+      "A_C/N": 12,
+      "A_OM": 4.6,
+      "A_EXCH_CA": 24,
+      "A_EXCH_MG": 1.9,
+      "A_EXCH_NA": 0.3,
+      "A_EXCH_K": 0.3,
+      "A_SUM_BASES_S": 26.5,
+      "A_CEC": 34.1,
+      "A_BASE_SAT_V": 77.7,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU006",
+      "HOR_ID_NB": 2612,
+      "HOR_CODE": "HU00603",
+      "HOR_NAME": "Cg",
+      "HOR_ORDER_NB": "03",
+      "M_DEPTH_UPP": 30,
+      "M_THICKNESS": 70,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "2,5Y4/2",
+      "M_TEXTURE": "AF",
+      "M_STRUCT": "",
+      "M_CONSIST": "",
+      "M_ROOTS": "",
+      "M_INFILT": null,
+      "A_PH": 5.3,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.7,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "62.6",
+      "A_FINE_SAND": "20.5",
+      "A_SAND_TOT": null,
+      "A_SILT": 11.4,
+      "A_CLAY": 5.6,
+      "A_C/N": 14,
+      "A_OM": 14.8,
+      "A_EXCH_CA": 20.3,
+      "A_EXCH_MG": 2.3,
+      "A_EXCH_NA": 0.4,
+      "A_EXCH_K": 0.4,
+      "A_SUM_BASES_S": 23.4,
+      "A_CEC": 44.4,
+      "A_BASE_SAT_V": 52.7,
+      "HOR_COMMENTS": ""
+    }
+  ],
+  "referencia": {
+    "PROF_CODE": "HU006",
+    "REF_CODE": "GUITIAN73"
+  },
+  "armonizacion": {
+    "PROF_CODE": "HU006",
+    "HARMONI_CODES": "A, B, J"
+  },
+  "catalogos": [
+    {
+      "tabla": "FAO74 LEGEND",
+      "codigo": "Gm",
+      "atributos": {
+        "FAO74_CODE": "Gm",
+        "FAO74_NAME_ES": "Gleysol móllico",
+        "FAO74_NAME_EN": "Mollic Gleysol"
+      }
+    },
+    {
+      "tabla": "HARMONI DESCRIP",
+      "codigo": "A, B, J",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "2,5Y4/2",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "5Y3/1",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "5Y3/2",
+      "atributos": null
+    },
+    {
+      "tabla": "M_CONSIST",
+      "codigo": "P",
+      "atributos": {
+        "M_CONSIST": "P",
+        "Consist descrip_ES": "Moderadamente plástico",
+        "Consist descrip_EN": "Moderately plastic"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "A",
+      "atributos": {
+        "M_ROOTS": "A",
+        "Roots_descrip_ES": "Abundantes",
+        "Roots_descrip_EN": "Abundant"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "AF",
+      "atributos": {
+        "M_TEXTURE": "AF",
+        "Texture decrip_ES": "ARENOSA FRANCA",
+        "Texture descrip_EN": "SANDY LOAM"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FC",
+      "atributos": {
+        "M_TEXTURE": "FC",
+        "Texture decrip_ES": "RANCO ARCILLOSA",
+        "Texture descrip_EN": "CLAY LOAM"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FCA",
+      "atributos": {
+        "M_TEXTURE": "FCA",
+        "Texture decrip_ES": "FRANCO ARCILLO ARENOSA",
+        "Texture descrip_EN": "SANDY CLAY LOAM"
+      }
+    },
+    {
+      "tabla": "PROV_CODE",
+      "codigo": "HU",
+      "atributos": {
+        "PROV_CODE": "HU",
+        "PROV_NAME": "Huesca",
+        "ISO 3166-2_ES": "ES-HU"
+      }
+    }
+  ],
+  "fuente": {
+    "cita": "Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.",
+    "doi": "https://doi.org/10.5281/zenodo.5094759",
+    "manual": "https://doi.org/10.5281/zenodo.5094729",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cambios": "Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios."
+  },
+  "unidades": {
+    "M_DEPTH_UPP": "cm",
+    "M_THICKNESS": "cm",
+    "X_UTM_ETRS": "m",
+    "Y_UTM_ETRS": "m",
+    "ALTITUDE": "m",
+    "SLOPE": "%",
+    "A_CACO3": "%",
+    "A_COARSEEL": "%",
+    "A_COARSE_SAND": "%",
+    "A_FINE_SAND": "%",
+    "A_SAND_TOT": "%",
+    "A_SILT": "%",
+    "A_CLAY": "%",
+    "A_OM": "%",
+    "A_BASE_SAT_V": "%",
+    "M_INFILT": "mm h⁻¹",
+    "A_EC": "mS cm⁻¹",
+    "A_BDENSITY": "g cm⁻³",
+    "A_EXCH_CA": "cmol kg⁻¹",
+    "A_EXCH_MG": "cmol kg⁻¹",
+    "A_EXCH_NA": "cmol kg⁻¹",
+    "A_EXCH_K": "cmol kg⁻¹",
+    "A_SUM_BASES_S": "cmol kg⁻¹",
+    "A_CEC": "cmol kg⁻¹",
+    "A_PH": "pH en agua · sin unidad",
+    "A_C/N": "Relación sin unidad"
+  }
+}

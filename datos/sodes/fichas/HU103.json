@@ -1,0 +1,341 @@
+{
+  "codigo": "HU103",
+  "localidad": "Ballobar",
+  "perfil": {
+    "PROF_CODE": "HU103",
+    "DB_PROF_ID_NB": 1664,
+    "PROF_PROV_NB": 103,
+    "PROF_ID_NB_REF": "SALADAR-1",
+    "NB_OF_HORIZON": 4,
+    "PROV_CODE": "HU",
+    "MUN_NAME": "BALLOBAR",
+    "LOCATION": "PARAJE: EL BASAL. COMARCA: BAJO CINCA",
+    "MTN_SHEET": 386,
+    "X_UTM_ETRS": 760790.42,
+    "Y_UTM_ETRS": 4613130.54,
+    "SLOPE": 1,
+    "ALTITUDE": 255,
+    "LANDUSE": "GANADERO OCASIONAL",
+    "PROF_COMMENTS": "MATERIAL ORIGINAL: CALIZAS Y MARGAS. OLIGOCENO. SE APORTA VALOR DEL PORCENTAJE DE CALIZA TOTAL; LOS VALORES DE CALIZA ACTIVA EN LOS TRES PRIMEROS HORIZONTES SON: 8,2%, 8,0% Y 11,6%.",
+    "FAO74_CODE": "So",
+    "FAO74_NAME_ES": "SOLONETZ ORTICO",
+    "USDA75_NAME": "",
+    "USDA75_ORDER": "",
+    "USDA75_SUBORDER": "",
+    "USDA75_GGROUP": "",
+    "REFERENCE": "BADIA11"
+  },
+  "horizontes": [
+    {
+      "PROF_CODE": "HU103",
+      "HOR_ID_NB": 6214,
+      "HOR_CODE": "HU10301",
+      "HOR_NAME": "Ahz",
+      "HOR_ORDER_NB": "01",
+      "M_DEPTH_UPP": 0,
+      "M_THICKNESS": 26,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "10YR5/3,5",
+      "M_TEXTURE": "FCL",
+      "M_STRUCT": "L",
+      "M_CONSIST": "F",
+      "M_ROOTS": "MP",
+      "M_INFILT": null,
+      "A_PH": 8.1,
+      "A_EC": 35.6,
+      "A_CACO3": 26,
+      "A_BDENSITY": 1.215,
+      "A_COARSEEL": "0.00",
+      "A_COARSE_SAND": "0.7",
+      "A_FINE_SAND": "7.2",
+      "A_SAND_TOT": 7.9,
+      "A_SILT": 65.4,
+      "A_CLAY": 26.7,
+      "A_C/N": null,
+      "A_OM": 1.09,
+      "A_EXCH_CA": 13.76,
+      "A_EXCH_MG": 6.25,
+      "A_EXCH_NA": 10.79,
+      "A_EXCH_K": 0.27,
+      "A_SUM_BASES_S": 31.07,
+      "A_CEC": 12.29,
+      "A_BASE_SAT_V": 100,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU103",
+      "HOR_ID_NB": 6215,
+      "HOR_CODE": "HU10302",
+      "HOR_NAME": "Btnz",
+      "HOR_ORDER_NB": "02",
+      "M_DEPTH_UPP": 26,
+      "M_THICKNESS": 24,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "5YR5/6",
+      "M_TEXTURE": "FCL",
+      "M_STRUCT": "P",
+      "M_CONSIST": "MF",
+      "M_ROOTS": "MP",
+      "M_INFILT": null,
+      "A_PH": 8.8,
+      "A_EC": 16.1,
+      "A_CACO3": 31.9,
+      "A_BDENSITY": 1.215,
+      "A_COARSEEL": "0.00",
+      "A_COARSE_SAND": "0.2",
+      "A_FINE_SAND": "3.3",
+      "A_SAND_TOT": 3.5,
+      "A_SILT": 57.6,
+      "A_CLAY": 38.9,
+      "A_C/N": null,
+      "A_OM": 0.41,
+      "A_EXCH_CA": 11.71,
+      "A_EXCH_MG": 5.12,
+      "A_EXCH_NA": 12.36,
+      "A_EXCH_K": 0.22,
+      "A_SUM_BASES_S": 29.41,
+      "A_CEC": 15.19,
+      "A_BASE_SAT_V": 100,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU103",
+      "HOR_ID_NB": 6216,
+      "HOR_CODE": "HU10303",
+      "HOR_NAME": "Cyz",
+      "HOR_ORDER_NB": "03",
+      "M_DEPTH_UPP": 50,
+      "M_THICKNESS": 30,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "10YR5/4",
+      "M_TEXTURE": "F",
+      "M_STRUCT": "N",
+      "M_CONSIST": "F",
+      "M_ROOTS": "N",
+      "M_INFILT": null,
+      "A_PH": 8.3,
+      "A_EC": 22.6,
+      "A_CACO3": 10.6,
+      "A_BDENSITY": 1.36,
+      "A_COARSEEL": "17.00",
+      "A_COARSE_SAND": "13.4",
+      "A_FINE_SAND": "14.3",
+      "A_SAND_TOT": 27.7,
+      "A_SILT": 46.5,
+      "A_CLAY": 25.8,
+      "A_C/N": null,
+      "A_OM": 0.11,
+      "A_EXCH_CA": null,
+      "A_EXCH_MG": null,
+      "A_EXCH_NA": null,
+      "A_EXCH_K": null,
+      "A_SUM_BASES_S": null,
+      "A_CEC": null,
+      "A_BASE_SAT_V": null,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU103",
+      "HOR_ID_NB": 6217,
+      "HOR_CODE": "HU10304",
+      "HOR_NAME": "R",
+      "HOR_ORDER_NB": "04",
+      "M_DEPTH_UPP": 80,
+      "M_THICKNESS": null,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "",
+      "M_TEXTURE": "",
+      "M_STRUCT": "",
+      "M_CONSIST": "",
+      "M_ROOTS": "",
+      "M_INFILT": null,
+      "A_PH": null,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": null,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": null,
+      "A_FINE_SAND": null,
+      "A_SAND_TOT": null,
+      "A_SILT": null,
+      "A_CLAY": null,
+      "A_C/N": null,
+      "A_OM": null,
+      "A_EXCH_CA": null,
+      "A_EXCH_MG": null,
+      "A_EXCH_NA": null,
+      "A_EXCH_K": null,
+      "A_SUM_BASES_S": null,
+      "A_CEC": null,
+      "A_BASE_SAT_V": null,
+      "HOR_COMMENTS": ""
+    }
+  ],
+  "referencia": {
+    "PROF_CODE": "HU103",
+    "REF_CODE": "BADIA11"
+  },
+  "armonizacion": {
+    "PROF_CODE": "HU103",
+    "HARMONI_CODES": "B"
+  },
+  "catalogos": [
+    {
+      "tabla": "FAO74 LEGEND",
+      "codigo": "So",
+      "atributos": {
+        "FAO74_CODE": "So",
+        "FAO74_NAME_ES": "Solonetz órtico",
+        "FAO74_NAME_EN": "Orthic Solonet"
+      }
+    },
+    {
+      "tabla": "HARMONI DESCRIP",
+      "codigo": "B",
+      "atributos": {
+        "HARMONI_CODES": "B",
+        "HARMONI_DESCRIPTION": "BULK DENSITY VALUE ESTIMATED"
+      }
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR5/3,5",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR5/4",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "5YR5/6",
+      "atributos": null
+    },
+    {
+      "tabla": "M_CONSIST",
+      "codigo": "F",
+      "atributos": {
+        "M_CONSIST": "F",
+        "Consist descrip_ES": "Firme",
+        "Consist descrip_EN": "Firm"
+      }
+    },
+    {
+      "tabla": "M_CONSIST",
+      "codigo": "MF",
+      "atributos": {
+        "M_CONSIST": "MF",
+        "Consist descrip_ES": "Muy firme",
+        "Consist descrip_EN": "Very firm"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "MP",
+      "atributos": {
+        "M_ROOTS": "MP",
+        "Roots_descrip_ES": "Muy pocas",
+        "Roots_descrip_EN": "Very few"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "N",
+      "atributos": {
+        "M_ROOTS": "N",
+        "Roots_descrip_ES": "Ninguna",
+        "Roots_descrip_EN": "None"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "L",
+      "atributos": {
+        "M_Structure": "L",
+        "Struct descrip_ES": "LAMINAR",
+        "Struct descrip_EN": "PLATY"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "N",
+      "atributos": {
+        "M_Structure": "N",
+        "Struct descrip_ES": "SIN ESTRUCTURA",
+        "Struct descrip_EN": "MASSIVE"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "P",
+      "atributos": {
+        "M_Structure": "P",
+        "Struct descrip_ES": "PRISMÁTICA",
+        "Struct descrip_EN": "PRISMATIC"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "F",
+      "atributos": {
+        "M_TEXTURE": "F",
+        "Texture decrip_ES": "FRANCA",
+        "Texture descrip_EN": "LOAM"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FCL",
+      "atributos": {
+        "M_TEXTURE": "FCL",
+        "Texture decrip_ES": "FRANCO ARCILLO LIMOSA",
+        "Texture descrip_EN": "SILTY CLAY LOAM"
+      }
+    },
+    {
+      "tabla": "PROV_CODE",
+      "codigo": "HU",
+      "atributos": {
+        "PROV_CODE": "HU",
+        "PROV_NAME": "Huesca",
+        "ISO 3166-2_ES": "ES-HU"
+      }
+    }
+  ],
+  "fuente": {
+    "cita": "Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.",
+    "doi": "https://doi.org/10.5281/zenodo.5094759",
+    "manual": "https://doi.org/10.5281/zenodo.5094729",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cambios": "Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios."
+  },
+  "unidades": {
+    "M_DEPTH_UPP": "cm",
+    "M_THICKNESS": "cm",
+    "X_UTM_ETRS": "m",
+    "Y_UTM_ETRS": "m",
+    "ALTITUDE": "m",
+    "SLOPE": "%",
+    "A_CACO3": "%",
+    "A_COARSEEL": "%",
+    "A_COARSE_SAND": "%",
+    "A_FINE_SAND": "%",
+    "A_SAND_TOT": "%",
+    "A_SILT": "%",
+    "A_CLAY": "%",
+    "A_OM": "%",
+    "A_BASE_SAT_V": "%",
+    "M_INFILT": "mm h⁻¹",
+    "A_EC": "mS cm⁻¹",
+    "A_BDENSITY": "g cm⁻³",
+    "A_EXCH_CA": "cmol kg⁻¹",
+    "A_EXCH_MG": "cmol kg⁻¹",
+    "A_EXCH_NA": "cmol kg⁻¹",
+    "A_EXCH_K": "cmol kg⁻¹",
+    "A_SUM_BASES_S": "cmol kg⁻¹",
+    "A_CEC": "cmol kg⁻¹",
+    "A_PH": "pH en agua · sin unidad",
+    "A_C/N": "Relación sin unidad"
+  }
+}

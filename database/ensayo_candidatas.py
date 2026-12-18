@@ -1,9 +1,10 @@
-"""Ensayo aislado. Solo el navegador de prueba recibe las candidatas."""
+"""Ensayo de las fichas aprobadas con el servidor del visor y sin teselas externas."""
 import json
 import sys
 import threading
 from playwright.sync_api import sync_playwright
-from candidatas_sodes import ROOT, OUT, SOURCE, generate
+from candidatas_sodes import ROOT, OUT, SOURCE
+from hashlib import sha256
 
 sys.path.insert(0,str(ROOT))
 from servidor_local import Visor, Servidor
@@ -15,11 +16,16 @@ class Quiet(Visor):
 
 
 def run():
-    generate()
-    hashes = {k[:-5]:v for k,v in json.loads((OUT/'huellas.json').read_bytes()).items()}
-    js = (ROOT/'sodes-gis.js').read_text(encoding='utf8').replace(
-        'const huellasPublicas = new Map();',
-        'const huellasPublicas = new Map(Object.entries('+json.dumps(hashes)+'));')
+    manifest = (OUT/'huellas.json').read_bytes()
+    if sha256(manifest).hexdigest() != '11d73290820686385f332a6d2f54de34db599eafd70af899ddb9889b6dc4cc7a':
+        raise ValueError('Manifiesto no aprobado')
+    hashes = {k[:-5]:v for k,v in json.loads(manifest).items()}
+    public = ROOT/'datos/sodes/fichas'
+    assert {p.name for p in public.iterdir()} == {k+'.json' for k in hashes}
+    for code,digest in hashes.items():
+        name = code+'.json'
+        for folder in (public, OUT/'datos/sodes/fichas'):
+            assert sha256((folder/name).read_bytes()).hexdigest()==digest
     with Servidor(('127.0.0.1',0),Quiet) as server, sync_playwright() as pw:
         threading.Thread(target=server.serve_forever,daemon=True).start()
         base = f'http://127.0.0.1:{server.server_port}/'
@@ -31,13 +37,6 @@ def run():
 
         def route(r):
             url = r.request.url
-            if url == base+'sodes-gis.js':
-                return r.fulfill(body=js,content_type='text/javascript')
-            if url.startswith(base+'datos/sodes/fichas/'):
-                name = url.split('/')[-1]
-                if name.endswith('.json') and name[:-5] in hashes:
-                    return r.fulfill(path=OUT/'datos/sodes/fichas'/name,content_type='application/json')
-                return r.abort()
             if url.startswith(base) or url in (
                 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
                 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
@@ -50,7 +49,7 @@ def run():
         page.wait_for_selector('#tipoBusquedaGIS option[value=sodes]',state='attached')
         assert page.locator('.estado-capa-tematica').count()==17
         assert page.request.get(base+'Calicatas/revision_sodes/huellas.json').status==404
-        assert page.request.get(base+'datos/sodes/fichas/'+next(iter(hashes))+'.json').status==404
+        assert page.request.get(base+'datos/sodes/fichas/'+next(iter(hashes))+'.json').status==200
         if '--visual' in sys.argv:
             page.pause()
             return
@@ -69,6 +68,10 @@ def run():
                 assert page.locator('#tituloSuelo').inner_text()==code+' · '+f['localidad']
                 assert page.locator('.suelo-horizonte').count()==len(f['horizontes'])
                 assert page.locator('dialog a[href*="creativecommons"]').count()==1
+                warnings = {'HU018':'Discontinuidad de profundidades', 'HU110':'no coinciden',
+                            'HU111':'no coinciden', 'SS010':'cationes en ppm'}
+                if code in warnings:
+                    assert warnings[code] in page.locator('dialog.suelo-dialogo').inner_text()
                 scale += page.locator('.suelo-barra').count()
                 count += len(f['horizontes'])
                 page.locator('.suelo-rotulo').first.click()

@@ -1,0 +1,302 @@
+{
+  "codigo": "HU060",
+  "localidad": "Serveto",
+  "perfil": {
+    "PROF_CODE": "HU060",
+    "DB_PROF_ID_NB": 738,
+    "PROF_PROV_NB": 60,
+    "PROF_ID_NB_REF": "4",
+    "NB_OF_HORIZON": 3,
+    "PROV_CODE": "HU",
+    "MUN_NAME": "SERVETO",
+    "LOCATION": "",
+    "MTN_SHEET": 179,
+    "X_UTM_ETRS": 770634.392,
+    "Y_UTM_ETRS": 4721551.012,
+    "SLOPE": 20,
+    "ALTITUDE": 1540,
+    "LANDUSE": "PRADERA",
+    "PROF_COMMENTS": "CLASIFICACION AUTOR: CRYOBOROLL TIPICO\r\nSUELO SOBRE ARENISCAS Y ARCILLAS\r",
+    "FAO74_CODE": "Kh",
+    "FAO74_NAME_ES": "KASTANOZEM HAPLICO",
+    "USDA75_NAME": "MOLLISOL BOROLL CRYOBOROLL",
+    "USDA75_ORDER": "MOLLISOL",
+    "USDA75_SUBORDER": "BOROLL",
+    "USDA75_GGROUP": "CRYOBOROLL",
+    "REFERENCE": "MCA84b, PAG. 44"
+  },
+  "horizontes": [
+    {
+      "PROF_CODE": "HU060",
+      "HOR_ID_NB": 2740,
+      "HOR_CODE": "HU06001",
+      "HOR_NAME": "A1",
+      "HOR_ORDER_NB": "01",
+      "M_DEPTH_UPP": 0,
+      "M_THICKNESS": 20,
+      "M_BOUNDARY": "N",
+      "M_COLOUR": "10YR3/3",
+      "M_TEXTURE": "F",
+      "M_STRUCT": "G",
+      "M_CONSIST": "F",
+      "M_ROOTS": "A",
+      "M_INFILT": null,
+      "A_PH": 7.4,
+      "A_EC": 0,
+      "A_CACO3": 0,
+      "A_BDENSITY": 1.4,
+      "A_COARSEEL": "20.00",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 43.4,
+      "A_SILT": 30.7,
+      "A_CLAY": 25.9,
+      "A_C/N": 23.9,
+      "A_OM": 9.1,
+      "A_EXCH_CA": 19,
+      "A_EXCH_MG": 1.5,
+      "A_EXCH_NA": 0.7,
+      "A_EXCH_K": 0.3,
+      "A_SUM_BASES_S": 21.5,
+      "A_CEC": 22.6,
+      "A_BASE_SAT_V": 95.2,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU060",
+      "HOR_ID_NB": 2741,
+      "HOR_CODE": "HU06002",
+      "HOR_NAME": "A2",
+      "HOR_ORDER_NB": "02",
+      "M_DEPTH_UPP": 20,
+      "M_THICKNESS": 20,
+      "M_BOUNDARY": "N",
+      "M_COLOUR": "10YR4/3",
+      "M_TEXTURE": "F",
+      "M_STRUCT": "B",
+      "M_CONSIST": "F",
+      "M_ROOTS": "F",
+      "M_INFILT": null,
+      "A_PH": 7.8,
+      "A_EC": null,
+      "A_CACO3": 3.4,
+      "A_BDENSITY": 1.4,
+      "A_COARSEEL": "20.00",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 44.4,
+      "A_SILT": 36,
+      "A_CLAY": 19.6,
+      "A_C/N": 22.6,
+      "A_OM": 4.7,
+      "A_EXCH_CA": 14,
+      "A_EXCH_MG": 0.8,
+      "A_EXCH_NA": 0.7,
+      "A_EXCH_K": 0.2,
+      "A_SUM_BASES_S": 15.7,
+      "A_CEC": 16.5,
+      "A_BASE_SAT_V": 95.2,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU060",
+      "HOR_ID_NB": 2742,
+      "HOR_CODE": "HU06003",
+      "HOR_NAME": "AC",
+      "HOR_ORDER_NB": "03",
+      "M_DEPTH_UPP": 40,
+      "M_THICKNESS": 25,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "10YR5/3",
+      "M_TEXTURE": "FA",
+      "M_STRUCT": "B",
+      "M_CONSIST": "F",
+      "M_ROOTS": "P",
+      "M_INFILT": null,
+      "A_PH": 8.1,
+      "A_EC": null,
+      "A_CACO3": 0,
+      "A_BDENSITY": 1.5,
+      "A_COARSEEL": "20.00",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": 54.9,
+      "A_SILT": 27.9,
+      "A_CLAY": 17.2,
+      "A_C/N": 13.4,
+      "A_OM": 1.4,
+      "A_EXCH_CA": 8,
+      "A_EXCH_MG": 0.3,
+      "A_EXCH_NA": 0.5,
+      "A_EXCH_K": 0.1,
+      "A_SUM_BASES_S": 8.9,
+      "A_CEC": 9.7,
+      "A_BASE_SAT_V": 91.8,
+      "HOR_COMMENTS": ""
+    }
+  ],
+  "referencia": {
+    "PROF_CODE": "HU060",
+    "REF_CODE": "MCA84b"
+  },
+  "armonizacion": {
+    "PROF_CODE": "HU060",
+    "HARMONI_CODES": "A, B, F"
+  },
+  "catalogos": [
+    {
+      "tabla": "FAO74 LEGEND",
+      "codigo": "Kh",
+      "atributos": {
+        "FAO74_CODE": "Kh",
+        "FAO74_NAME_ES": "Kastanozem háplico",
+        "FAO74_NAME_EN": "Haplic Kastanozem"
+      }
+    },
+    {
+      "tabla": "HARMONI DESCRIP",
+      "codigo": "A, B, F",
+      "atributos": null
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "N",
+      "atributos": {
+        "M_BOUNDARY": "N",
+        "Boundary descrip_ES": "Neto (2-5cm)",
+        "Boundary descrip_EN": "Clear (2-5cm)"
+      }
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR3/3",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR4/3",
+      "atributos": null
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "10YR5/3",
+      "atributos": null
+    },
+    {
+      "tabla": "M_CONSIST",
+      "codigo": "F",
+      "atributos": {
+        "M_CONSIST": "F",
+        "Consist descrip_ES": "Firme",
+        "Consist descrip_EN": "Firm"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "A",
+      "atributos": {
+        "M_ROOTS": "A",
+        "Roots_descrip_ES": "Abundantes",
+        "Roots_descrip_EN": "Abundant"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "F",
+      "atributos": {
+        "M_ROOTS": "F",
+        "Roots_descrip_ES": "Frecuentes",
+        "Roots_descrip_EN": "Frequent"
+      }
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "P",
+      "atributos": {
+        "M_ROOTS": "P",
+        "Roots_descrip_ES": "Pocas",
+        "Roots_descrip_EN": "Few"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "B",
+      "atributos": {
+        "M_Structure": "B",
+        "Struct descrip_ES": "BLOQUES",
+        "Struct descrip_EN": "BLOCKY"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "G",
+      "atributos": {
+        "M_Structure": "G",
+        "Struct descrip_ES": "MIGAJOSA",
+        "Struct descrip_EN": "CRUMBLY"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "F",
+      "atributos": {
+        "M_TEXTURE": "F",
+        "Texture decrip_ES": "FRANCA",
+        "Texture descrip_EN": "LOAM"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FA",
+      "atributos": {
+        "M_TEXTURE": "FA",
+        "Texture decrip_ES": "FRANCO ARENOSA",
+        "Texture descrip_EN": "LOAMY SAND"
+      }
+    },
+    {
+      "tabla": "PROV_CODE",
+      "codigo": "HU",
+      "atributos": {
+        "PROV_CODE": "HU",
+        "PROV_NAME": "Huesca",
+        "ISO 3166-2_ES": "ES-HU"
+      }
+    }
+  ],
+  "fuente": {
+    "cita": "Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.",
+    "doi": "https://doi.org/10.5281/zenodo.5094759",
+    "manual": "https://doi.org/10.5281/zenodo.5094729",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cambios": "Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios."
+  },
+  "unidades": {
+    "M_DEPTH_UPP": "cm",
+    "M_THICKNESS": "cm",
+    "X_UTM_ETRS": "m",
+    "Y_UTM_ETRS": "m",
+    "ALTITUDE": "m",
+    "SLOPE": "%",
+    "A_CACO3": "%",
+    "A_COARSEEL": "%",
+    "A_COARSE_SAND": "%",
+    "A_FINE_SAND": "%",
+    "A_SAND_TOT": "%",
+    "A_SILT": "%",
+    "A_CLAY": "%",
+    "A_OM": "%",
+    "A_BASE_SAT_V": "%",
+    "M_INFILT": "mm h⁻¹",
+    "A_EC": "mS cm⁻¹",
+    "A_BDENSITY": "g cm⁻³",
+    "A_EXCH_CA": "cmol kg⁻¹",
+    "A_EXCH_MG": "cmol kg⁻¹",
+    "A_EXCH_NA": "cmol kg⁻¹",
+    "A_EXCH_K": "cmol kg⁻¹",
+    "A_SUM_BASES_S": "cmol kg⁻¹",
+    "A_CEC": "cmol kg⁻¹",
+    "A_PH": "pH en agua · sin unidad",
+    "A_C/N": "Relación sin unidad"
+  }
+}

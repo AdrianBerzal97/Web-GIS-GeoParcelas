@@ -1,0 +1,256 @@
+{
+  "codigo": "HU010",
+  "localidad": "Panticosa",
+  "perfil": {
+    "PROF_CODE": "HU010",
+    "DB_PROF_ID_NB": 704,
+    "PROF_PROV_NB": 10,
+    "PROF_ID_NB_REF": "1156",
+    "NB_OF_HORIZON": 3,
+    "PROV_CODE": "HU",
+    "MUN_NAME": "PANTICOSA",
+    "LOCATION": "IBON DE BACHIMAÑA",
+    "MTN_SHEET": 145,
+    "X_UTM_ETRS": 726207.304,
+    "Y_UTM_ETRS": 4740342.696,
+    "SLOPE": 30,
+    "ALTITUDE": 2200,
+    "LANDUSE": "PRADERA",
+    "PROF_COMMENTS": "CLASIFICACION AUTOR: RANKER DE TANGEL\r\nSUELO SOBRE GRANITOS DE GRANO FINO",
+    "FAO74_CODE": "Od",
+    "FAO74_NAME_ES": "HISTOSOL DISTRICO",
+    "USDA75_NAME": "HISTOSOL FIBRIST CRYOFIBRIST",
+    "USDA75_ORDER": "HISTOSOL",
+    "USDA75_SUBORDER": "FIBRIST",
+    "USDA75_GGROUP": "CRYOFIBRIST",
+    "REFERENCE": "GUITIAN73, PAG. 20"
+  },
+  "horizontes": [
+    {
+      "PROF_CODE": "HU010",
+      "HOR_ID_NB": 2621,
+      "HOR_CODE": "HU01001",
+      "HOR_NAME": "A0",
+      "HOR_ORDER_NB": "01",
+      "M_DEPTH_UPP": 0,
+      "M_THICKNESS": 10,
+      "M_BOUNDARY": "N",
+      "M_COLOUR": "5YR2/2",
+      "M_TEXTURE": "F",
+      "M_STRUCT": "N",
+      "M_CONSIST": "",
+      "M_ROOTS": "A",
+      "M_INFILT": null,
+      "A_PH": 4.5,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.4,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "24.4",
+      "A_FINE_SAND": "21.1",
+      "A_SAND_TOT": null,
+      "A_SILT": 30,
+      "A_CLAY": 24.5,
+      "A_C/N": 23.2,
+      "A_OM": 53.3,
+      "A_EXCH_CA": 11.8,
+      "A_EXCH_MG": 4,
+      "A_EXCH_NA": 0.4,
+      "A_EXCH_K": 1.1,
+      "A_SUM_BASES_S": 17.3,
+      "A_CEC": 90,
+      "A_BASE_SAT_V": 19.2,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU010",
+      "HOR_ID_NB": 2622,
+      "HOR_CODE": "HU01002",
+      "HOR_NAME": "A1",
+      "HOR_ORDER_NB": "02",
+      "M_DEPTH_UPP": 10,
+      "M_THICKNESS": 20,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "5YR2/2",
+      "M_TEXTURE": "FC",
+      "M_STRUCT": "N",
+      "M_CONSIST": "",
+      "M_ROOTS": "",
+      "M_INFILT": null,
+      "A_PH": 4.8,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": 1.2,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "11.8",
+      "A_FINE_SAND": "23.7",
+      "A_SAND_TOT": null,
+      "A_SILT": 30.7,
+      "A_CLAY": 33.8,
+      "A_C/N": 18.2,
+      "A_OM": 20.4,
+      "A_EXCH_CA": 5.8,
+      "A_EXCH_MG": 0.6,
+      "A_EXCH_NA": 0.6,
+      "A_EXCH_K": 0.5,
+      "A_SUM_BASES_S": 7.5,
+      "A_CEC": 123.3,
+      "A_BASE_SAT_V": 6.1,
+      "HOR_COMMENTS": ""
+    },
+    {
+      "PROF_CODE": "HU010",
+      "HOR_ID_NB": 2623,
+      "HOR_CODE": "HU01003",
+      "HOR_NAME": "C",
+      "HOR_ORDER_NB": "03",
+      "M_DEPTH_UPP": 30,
+      "M_THICKNESS": 0,
+      "M_BOUNDARY": "",
+      "M_COLOUR": "",
+      "M_TEXTURE": "",
+      "M_STRUCT": "",
+      "M_CONSIST": "",
+      "M_ROOTS": "",
+      "M_INFILT": null,
+      "A_PH": null,
+      "A_EC": null,
+      "A_CACO3": null,
+      "A_BDENSITY": null,
+      "A_COARSEEL": "",
+      "A_COARSE_SAND": "",
+      "A_FINE_SAND": "",
+      "A_SAND_TOT": null,
+      "A_SILT": null,
+      "A_CLAY": null,
+      "A_C/N": null,
+      "A_OM": null,
+      "A_EXCH_CA": null,
+      "A_EXCH_MG": null,
+      "A_EXCH_NA": null,
+      "A_EXCH_K": null,
+      "A_SUM_BASES_S": null,
+      "A_CEC": null,
+      "A_BASE_SAT_V": null,
+      "HOR_COMMENTS": ""
+    }
+  ],
+  "referencia": {
+    "PROF_CODE": "HU010",
+    "REF_CODE": "GUITIAN73"
+  },
+  "armonizacion": {
+    "PROF_CODE": "HU010",
+    "HARMONI_CODES": "B, J"
+  },
+  "catalogos": [
+    {
+      "tabla": "FAO74 LEGEND",
+      "codigo": "Od",
+      "atributos": {
+        "FAO74_CODE": "Od",
+        "FAO74_NAME_ES": "Histosol dístrico",
+        "FAO74_NAME_EN": "Dystic Histosol"
+      }
+    },
+    {
+      "tabla": "HARMONI DESCRIP",
+      "codigo": "B, J",
+      "atributos": null
+    },
+    {
+      "tabla": "M_BOUNDARY",
+      "codigo": "N",
+      "atributos": {
+        "M_BOUNDARY": "N",
+        "Boundary descrip_ES": "Neto (2-5cm)",
+        "Boundary descrip_EN": "Clear (2-5cm)"
+      }
+    },
+    {
+      "tabla": "M_COLOUR",
+      "codigo": "5YR2/2",
+      "atributos": null
+    },
+    {
+      "tabla": "M_ROOTS",
+      "codigo": "A",
+      "atributos": {
+        "M_ROOTS": "A",
+        "Roots_descrip_ES": "Abundantes",
+        "Roots_descrip_EN": "Abundant"
+      }
+    },
+    {
+      "tabla": "M_STRUCTURE",
+      "codigo": "N",
+      "atributos": {
+        "M_Structure": "N",
+        "Struct descrip_ES": "SIN ESTRUCTURA",
+        "Struct descrip_EN": "MASSIVE"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "F",
+      "atributos": {
+        "M_TEXTURE": "F",
+        "Texture decrip_ES": "FRANCA",
+        "Texture descrip_EN": "LOAM"
+      }
+    },
+    {
+      "tabla": "M_TEXTURE",
+      "codigo": "FC",
+      "atributos": {
+        "M_TEXTURE": "FC",
+        "Texture decrip_ES": "RANCO ARCILLOSA",
+        "Texture descrip_EN": "CLAY LOAM"
+      }
+    },
+    {
+      "tabla": "PROV_CODE",
+      "codigo": "HU",
+      "atributos": {
+        "PROV_CODE": "HU",
+        "PROV_NAME": "Huesca",
+        "ISO 3166-2_ES": "ES-HU"
+      }
+    }
+  ],
+  "fuente": {
+    "cita": "Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.",
+    "doi": "https://doi.org/10.5281/zenodo.5094759",
+    "manual": "https://doi.org/10.5281/zenodo.5094729",
+    "licencia": "https://creativecommons.org/licenses/by/4.0/",
+    "cambios": "Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios."
+  },
+  "unidades": {
+    "M_DEPTH_UPP": "cm",
+    "M_THICKNESS": "cm",
+    "X_UTM_ETRS": "m",
+    "Y_UTM_ETRS": "m",
+    "ALTITUDE": "m",
+    "SLOPE": "%",
+    "A_CACO3": "%",
+    "A_COARSEEL": "%",
+    "A_COARSE_SAND": "%",
+    "A_FINE_SAND": "%",
+    "A_SAND_TOT": "%",
+    "A_SILT": "%",
+    "A_CLAY": "%",
+    "A_OM": "%",
+    "A_BASE_SAT_V": "%",
+    "M_INFILT": "mm h⁻¹",
+    "A_EC": "mS cm⁻¹",
+    "A_BDENSITY": "g cm⁻³",
+    "A_EXCH_CA": "cmol kg⁻¹",
+    "A_EXCH_MG": "cmol kg⁻¹",
+    "A_EXCH_NA": "cmol kg⁻¹",
+    "A_EXCH_K": "cmol kg⁻¹",
+    "A_SUM_BASES_S": "cmol kg⁻¹",
+    "A_CEC": "cmol kg⁻¹",
+    "A_PH": "pH en agua · sin unidad",
+    "A_C/N": "Relación sin unidad"
+  }
+}
