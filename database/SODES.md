@@ -61,3 +61,9 @@ El servidor `python servidor_local.py` limita las peticiones a nombres concretos
 Para una ficha futura, revisa cada registro y cada campo antes de generar datos/sodes/fichas/CODIGO.json. La raíz debe tener codigo y horizontes en orden científico. Los campos opcionales del panel son referenciaPerfil, descripcion, clasificacion, uso, observaciones, referencia y metadatos. Cada horizonte conserva los identificadores, el orden, la designación, los campos morfológicos y los análisis aprobados que enumera sodes-gis.js. Los nulos se muestran como «Sin dato». No se deducen unidades. Solo después de validar contenido y derechos añade el código a fichasPublicadas y autoriza la ruta exacta del JSON en .gitignore. Todo archivo desplegado es público aunque el panel no lo muestre.
 
 Mantén la base local separada del visor. Una publicación requiere seleccionar explícitamente los perfiles autorizados y aprobar por separado los campos de los puntos, fichas, observaciones y mediciones. Genera un GeoJSON mínimo y JSON de fichas revisadas, unidos por código. No vuelques atributos completos. Revisa derechos, personas y metadatos de cada fotografía. No expongas la base local a GitHub Pages. Una API futura deberá usar un rol de lectura limitado a vistas aprobadas, autenticación cuando proceda y respuestas con campos expresamente permitidos.
+
+## Ensayo sin base de datos
+
+Ejecuta `python servidor_local.py` y abre http://127.0.0.1:8010/prueba-sodes.html. El ejemplo A, Bt1 y Bt2 debe ocupar el 20 %, 30 % y 50 % de la barra. Comprueba también dos y seis horizontes. Los tramos finos mantienen su proporción y se pueden seleccionar por su etiqueta. Los otros cinco casos deben mostrar «Secuencia sin escala». El pH nulo debe indicar «Sin dato».
+
+Usa ↑, ↓, Inicio y Fin en etiquetas o encabezados. Intro o Espacio activa el control. Anterior y Siguiente cambian el horizonte seleccionado y permiten dejar varios abiertos. Gráfico devuelve el foco a su etiqueta.

@@ -260,3 +260,5 @@ El [GeoJSON público](datos/sodes/perfiles.geojson) incluye únicamente código,
 El visor privado conecta cada tramo con una etiqueta exterior y un panel desplegable. Usa Intro o Espacio para consultar los valores y códigos originales. Solo los intervalos continuos con espesores positivos se muestran a escala relativa. Los demás perfiles muestran la secuencia registrada con una advertencia. Los colores son decorativos.
 
 Para revisar fichas privadas desde PostGIS, consulta la [guía local](database/SODES.md). Ejecuta `python servidor_local.py --sodes-local` y selecciona la carpeta generada en tu equipo. El sitio público solo muestra los puntos autorizados y el estado de publicación.
+
+Prueba los [perfiles sintéticos](prueba-sodes.html) sin base de datos. Usa ↑, ↓, Inicio y Fin para recorrer etiquetas o encabezados de horizonte. Intro o Espacio abre el horizonte enfocado.

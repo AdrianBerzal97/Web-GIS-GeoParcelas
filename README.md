@@ -265,3 +265,5 @@ The [public GeoJSON](datos/sodes/perfiles.geojson) contains only code, locality,
 The private viewer links each depth segment to an external label and a collapsible horizon panel. Use Enter or Space to inspect the original values and field codes. Only continuous intervals with positive thickness use a relative scale. Other profiles show the recorded sequence with a warning. Colors are decorative.
 
 For private profile review after importing PostGIS data, see the [local review guide](database/SODES.md). Run `python servidor_local.py --sodes-local` and select the generated folder on your device. The public site only shows approved points and publication status.
+
+Try the [synthetic profiles](prueba-sodes.html) without a database. Use the arrow keys, Home and End to move between labels or horizon headings. Enter or Space opens the focused horizon.

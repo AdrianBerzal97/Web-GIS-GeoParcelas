@@ -1,0 +1,45 @@
+﻿<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensayo sintético SODES</title>
+<link rel="stylesheet" href="geoportal.css">
+<style>
+main { max-width:42rem; margin:5vh auto; padding:1rem; font:16px system-ui; color:#103f36 }
+main button { padding:12px; margin:4px; min-height:46px; cursor:pointer }
+</style>
+<main>
+<h1>Ensayo sintético SODES</h1>
+<p>Sin mediciones reales. Abre un caso y pulsa Escape para elegir otro.</p>
+</main>
+<script type="module">
+import { mostrarFicha } from './ficha-sodes.js';
+const casos = [
+    ['Tres horizontes', [2,3,5]],
+    ['Dos horizontes', [1,3]],
+    ['Seis con tramos finos', [1,1,397,1,200,400]],
+    ['Espesor ausente', [2,null,5]],
+    ['Espesor cero', [2,0,5]],
+    ['Espesor negativo', [2,-1,5]],
+    ['Discontinuidad', [2,3,5], 1],
+    ['Solapamiento', [2,3,5], -1]
+];
+for (const [titulo, espesores, salto = 0] of casos) {
+    const boton = document.createElement('button');
+    boton.textContent = titulo;
+    document.querySelector('main').append(boton);
+    boton.onclick = () => {
+        let inicio = 0;
+        const horizontes = espesores.map((espesor,i) => {
+            const h = { HOR_NAME:['A','Bt1','Bt2'][i] ?? 'Demo ' + (i+1),
+                PROF_CODE:'DEMO', HOR_CODE:'D' + (i+1), HOR_ORDER_NB:i+1,
+                M_DEPTH_UPP:inicio, M_THICKNESS:espesor, A_PH:null, A_OM:null, M_TEXTURE:null };
+            inicio = inicio == null || espesor == null ? null : inicio + espesor + (i === 0 ? salto : 0);
+            return h;
+        });
+        mostrarFicha({ sintetica:true, codigo:'DEMO', localidad:'Simulación · ' + titulo,
+            perfil:{PROF_CODE:'DEMO', NB_OF_HORIZON:horizontes.length}, horizontes, catalogos:[] }, {});
+    };
+}
+</script>
+</html>
