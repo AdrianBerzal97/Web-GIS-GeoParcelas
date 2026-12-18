@@ -267,3 +267,7 @@ The private viewer links each depth segment to an external label and a collapsib
 For private profile review after importing PostGIS data, see the [local review guide](database/SODES.md). Run `python servidor_local.py --sodes-local` and select the generated folder on your device. The public site only shows approved points and publication status.
 
 Try the [synthetic profiles](prueba-sodes.html) without a database. Use the arrow keys, Home and End to move between labels or horizon headings. Enter or Space opens the focused horizon.
+
+Candidate scientific profiles remain under local review. The [procedure](database/SODES.md) covers the field allowlist, units and isolated preview. Original SODES data (2020). GeoParcelas Estudios selected 50 profiles and adapted their structure for interactive display.
+
+Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). [Georeferenced Spanish Soil Profile Database (SODES), v1.0](https://doi.org/10.5281/zenodo.5094759). Zenodo. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [PDF](https://doi.org/10.5281/zenodo.5094729).

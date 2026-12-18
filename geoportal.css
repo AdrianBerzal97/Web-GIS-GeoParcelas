@@ -104,9 +104,9 @@
 .suelo-paso { flex:auto; text-align:center; font-size:14px; }
 .suelo-paso:disabled { background:#f3f5f4; color:#596963; cursor:default; border-color:#ccd7d3; }
 .suelo-rotulo:hover, .suelo-volver:hover, .suelo-paso:enabled:hover { background:#deeee6; }
-.suelo-horizonte h4 { border-bottom:2px solid #accfc3; padding-bottom:5px; }
+.suelo-horizonte details > summary { color:#164e3c; background:#eff5f2; border-radius:8px; }
 .suelo-datos > div:nth-child(even) { background:#f5f8f7; }
-.suelo-rotulo[aria-pressed=true], .suelo-horizonte.suelo-marcado summary { background:#d5eee3; box-shadow:inset 4px 0 #165747; }
+.suelo-rotulo[aria-pressed=true], .suelo-horizonte.suelo-marcado > summary { background:#d5eee3; box-shadow:inset 4px 0 #165747; }
 .suelo-rotulo[aria-pressed=true] strong::before { content:"✓ "; }
 .suelo-datos { margin:0; }
 .suelo-datos > div { display:grid; grid-template-columns:44% 1fr; gap:10px; padding:9px 4px; border-bottom:1px solid #dce5e0; }

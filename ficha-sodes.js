@@ -12,8 +12,8 @@ const etiquetas = {
     M_DEPTH_UPP:'Profundidad superior', M_THICKNESS:'Espesor', M_COLOUR:'Color registrado',
     M_BOUNDARY:'Límite del horizonte', M_TEXTURE:'Textura', M_STRUCT:'Estructura', M_Structure:'Código de estructura',
     M_CONSIST:'Consistencia', M_ROOTS:'Raíces', M_INFILT:'Infiltración', HOR_COMMENTS:'Observaciones',
-    A_PH:'pH', A_EC:'Conductividad eléctrica', A_CACO3:'Carbonato cálcico', A_BDENSITY:'Densidad aparente',
-    A_COARSEEL:'Elementos gruesos', A_COARSE_SAND:'Arena gruesa', A_FINE_SAND:'Arena fina',
+    A_PH:'pH', A_EC:'Conductividad eléctrica del extracto de saturación', A_CACO3:'Carbonato cálcico', A_BDENSITY:'Densidad aparente',
+    A_COARSEEL:'Elementos gruesos (> 2 mm)', A_COARSE_SAND:'Arena gruesa', A_FINE_SAND:'Arena fina',
     A_SAND_TOT:'Arena total', A_SILT:'Limo', A_CLAY:'Arcilla', 'A_C/N':'Relación carbono/nitrógeno',
     A_OM:'Materia orgánica', A_EXCH_CA:'Calcio de intercambio', A_EXCH_MG:'Magnesio de intercambio',
     A_EXCH_NA:'Sodio de intercambio', A_EXCH_K:'Potasio de intercambio', A_SUM_BASES_S:'Suma de bases',
@@ -35,6 +35,14 @@ const catalogos = {M_COLOUR:'M_COLOUR', M_BOUNDARY:'M_BOUNDARY', M_TEXTURE:'M_TE
     M_STRUCT:'M_STRUCTURE', M_CONSIST:'M_CONSIST', M_ROOTS:'M_ROOTS', HARMONI_CODES:'HARMONI DESCRIP',
     FAO74_CODE:'FAO74 LEGEND', PROV_CODE:'PROV_CODE'};
 const simples = new Set(['Localidad','Latitud','Longitud','Sistema','Procedencia']);
+// Tabla 4 del manual. Los calificadores de horizonte permanecen en el texto original.
+const armonizacion = {
+    A:'Designación normalizada', B:'Densidad aparente estimada', C:'Ca de intercambio revisado',
+    D:'Capacidad de intercambio catiónico estimada', E:'Saturación de bases estimada',
+    F:'Suma de bases estimada', G:'C/N estimado', H:'Materia orgánica estimada',
+    I:'Textura normalizada', J:'Textura determinada', K:'Suelo salino',
+    L:'Distribución granulométrica revisada', M:'pH estimado'
+};
 const texto = v => v == null || String(v).trim() === '' ? 'Sin dato' : String(v);
 
 function el(padre, tipo, valor, clase) {
@@ -50,13 +58,18 @@ function campos(padre, registro, claves, ficha, revisar = false) {
     for (const k of claves) {
         const fila = el(dl, 'div');
         const simple = simples.has(k);
-        const nombre = etiquetas[k];
+        const descripcion = /^(Colour|Boundary|Texture|Struct|Consist|Roots) de(?:s)?crip_(ES|EN)$/.exec(k);
+        const nombre = etiquetas[k] || (descripcion && 'Descripción en ' + (descripcion[2]==='ES'?'español':'inglés'));
         const termino = el(fila, 'dt', simple ? k : nombre || k);
         if (nombre) el(termino, 'code', '(' + k + ')');
         const v = texto(registro[k]);
         const vacio = v === 'Sin dato';
         const valor = el(fila, 'dd', null, vacio ? 'suelo-nulo' : '');
         el(valor, 'span', v);
+        const unidad = ficha?.unidades?.[k];
+        if (unidad) el(valor,'small',unidad);
+        else if (ficha?.fuente && (k.startsWith('A_') || ['M_DEPTH_UPP','M_THICKNESS','M_INFILT','SLOPE','ALTITUDE'].includes(k)))
+            el(valor,'small','Unidad no documentada');
         if (vacio) continue;
         const tabla = catalogos[k];
         if (!simple && !nombre) {
@@ -65,7 +78,7 @@ function campos(padre, registro, claves, ficha, revisar = false) {
             el(valor, 'small', 'Código sin interpretar');
         } else if (revisar && ['M_DEPTH_UPP','M_THICKNESS'].includes(k)) {
             el(valor, 'small', 'Intervalo por validar');
-        } else if (['SLOPE','ALTITUDE'].includes(k)) {
+        } else if (!ficha?.fuente && ['SLOPE','ALTITUDE'].includes(k)) {
             el(valor, 'small', 'Unidad sin confirmar');
         }
     }
@@ -172,7 +185,7 @@ function boton(padre, clase, etiqueta) {
     return b;
 }
 
-function perfilVertical(lateral, hs, tramos) {
+function perfilVertical(lateral, hs, tramos, unidad) {
     el(lateral, 'h3', 'Representación vertical');
     el(lateral, 'p', tramos ? 'Escala relativa al espesor' : 'Secuencia sin escala', 'suelo-modo');
     if (!tramos) el(lateral, 'p',
@@ -221,7 +234,7 @@ function perfilVertical(lateral, hs, tramos) {
         return { segmento, rotulo, linea };
     });
     el(lateral, 'p', (tramos ? 'Límite inferior calculado con profundidad superior y espesor. ' : '') +
-        'Unidad sin confirmar. Colores decorativos, sin significado edafológico.', 'suelo-nota');
+        unidad + '. Colores decorativos, sin significado edafológico.', 'suelo-nota');
     el(lateral,'p','Usa ↑ y ↓ para recorrer las etiquetas e Intro para ver los datos.');
     return controles;
 }
@@ -297,7 +310,7 @@ export function mostrarFicha(f, punto) {
     modal.addEventListener('close', () => modal.remove(), {once:true});
     const cab = el(modal,'header');
     const titulo = el(cab,'div');
-    el(titulo,'small','SODES   /   REVISIÓN PRIVADA');
+    el(titulo,'small',f.fuente ? 'SODES   /   FICHA CIENTÍFICA' : 'SODES   /   REVISIÓN PRIVADA');
     el(titulo,'h2',f.codigo+' · '+f.localidad).id = 'tituloSuelo';
     const cerrar = boton(cab, 'suelo-cerrar', 'Cerrar ficha');
     cerrar.textContent = 'Cerrar ×';
@@ -306,7 +319,9 @@ export function mostrarFicha(f, punto) {
     const lateral = el(cuerpo,'aside','','suelo-lateral');
     const hs = f.horizontes;
     const tramos = intervalos(hs);
-    const controles = perfilVertical(lateral, hs, tramos);
+    const unidad = f.unidades?.M_DEPTH_UPP && f.unidades.M_DEPTH_UPP === f.unidades.M_THICKNESS ?
+        f.unidades.M_THICKNESS : 'Unidad no documentada';
+    const controles = perfilVertical(lateral, hs, tramos, unidad);
     const principal = el(cuerpo,'div','','suelo-principal');
     principal.tabIndex = 0;
     principal.setAttribute('role','region');
@@ -321,11 +336,25 @@ export function mostrarFicha(f, punto) {
     el(principal,'h4','ETRS89 / UTM 30N · EPSG:25830 · metros');
     campos(principal,f.perfil,['X_UTM_ETRS','Y_UTM_ETRS'],f);
     if (punto.lng > 0) el(principal,'p','Al este del ámbito habitual del huso 30. Se mantiene el origen.', 'suelo-alerta');
+    el(principal,'h3','Clasificación edafológica');
+    campos(principal,f.perfil,['FAO74_CODE','FAO74_NAME_ES','USDA75_NAME',
+        'USDA75_ORDER','USDA75_SUBORDER','USDA75_GGROUP'],f);
     el(principal,'h3','Descripción general');
-    campos(principal,f.perfil,['LANDUSE','FAO74_CODE','FAO74_NAME_ES','USDA75_NAME',
-        'USDA75_ORDER','USDA75_SUBORDER','USDA75_GGROUP','ALTITUDE','SLOPE','PROF_COMMENTS'],f);
+    campos(principal,f.perfil,['LANDUSE','ALTITUDE','SLOPE','PROF_COMMENTS'],f);
     el(principal,'h3','Horizontes y morfología · '+hs.length);
-    el(principal,'p','Valores originales. Las unidades y los métodos analíticos están pendientes de confirmación.');
+    if (f.fuente) {
+        el(principal,'p','Unidades del diccionario SODES. Puede haber estimaciones y armonizaciones. Consulta las observaciones y la tabla 4 del manual. Los métodos individuales no están confirmados.');
+        campos(principal,f.armonizacion,['HARMONI_CODES'],f);
+        const codigos = f.armonizacion.HARMONI_CODES?.match(/\b[A-M]\b/g) || [];
+        if (codigos.length) {
+            const leyenda = el(principal,'details');
+            el(leyenda,'summary','Armonización del perfil · tabla 4');
+            el(leyenda,'p','Respeta las restricciones de horizonte indicadas en el código original.');
+            for (const k of new Set(codigos)) el(leyenda,'p',k+' · '+armonizacion[k]);
+        }
+        if (/\bppm\b/i.test(f.perfil.PROF_COMMENTS)) el(principal,'p',
+            'La fuente menciona ppm. Se muestran las unidades del diccionario SODES. No se ha comprobado la conversión de cada valor.', 'suelo-alerta');
+    } else el(principal,'p','Valores originales. Las unidades y los métodos analíticos están pendientes de confirmación.');
     const bloques = hs.map((h,i) => {
         const bloque = el(principal,'details','','suelo-horizonte');
         bloque.id = 'suelo-h-' + i;
@@ -333,17 +362,21 @@ export function mostrarFicha(f, punto) {
         el(resumen,'strong',h.HOR_ORDER_NB+' · '+texto(h.HOR_NAME));
         el(resumen,'span',h.HOR_CODE);
         for (const [titulo,claves] of grupos) {
-            el(bloque,'h4',titulo);
-            campos(bloque,h,claves,f,!tramos);
+            const grupo = el(bloque,'details');
+            grupo.open = true;
+            el(grupo,'summary',titulo);
+            campos(grupo,h,claves,f,!tramos);
             if (tramos && claves.includes('M_DEPTH_UPP')) {
-                el(bloque,'p','Profundidad inferior calculada: ' + tramos[i].fin + ' · Unidad sin confirmar');
+                el(grupo,'p','Profundidad inferior calculada: ' + tramos[i].fin + ' · ' + unidad);
             }
         }
         return bloque;
     });
     enlazar(controles,bloques,lateral);
     el(principal,'h3','Referencias y procedencia');
-    campos(principal,{...f.perfil,...f.referencia,...f.armonizacion, Procedencia:f.sintetica === true ?
+    if (f.fuente && f.perfil.REFERENCE?.split(',')[0] !== f.referencia.REF_CODE)
+        el(principal,'p','La referencia del perfil y el código bibliográfico no coinciden. Se conservan ambos.', 'suelo-alerta');
+    campos(principal,{...f.perfil,...f.referencia,...f.armonizacion, Procedencia:f.fuente ? 'SODES · Zenodo (2020)' : f.sintetica === true ?
         'Simulación sin datos reales' : 'SODES · PostgreSQL local'},
         ['Procedencia','REFERENCE','REF_CODE','HARMONI_CODES'],f);
     for (const c of f.catalogos) {
@@ -352,6 +385,15 @@ export function mostrarFicha(f, punto) {
         if (c.atributos) campos(bloque,c.atributos,Object.keys(c.atributos),f);
         else el(bloque,'p','Sin coincidencia literal en el catálogo.');
     }
-    el(principal,'p','Revisión privada. Sin permiso de redistribución.');
+    if (f.fuente) {
+        el(principal,'h3','Fuente y licencia');
+        el(principal,'p',f.fuente.cita);
+        el(principal,'p',f.fuente.cambios);
+        for (const [nombre,url] of [['Zenodo · DOI 10.5281/zenodo.5094759','https://doi.org/10.5281/zenodo.5094759'],
+            ['Manual técnico SODES','https://doi.org/10.5281/zenodo.5094729'],
+            ['Creative Commons Attribution 4.0 International · CC BY 4.0','https://creativecommons.org/licenses/by/4.0/']]) {
+            el(el(principal,'p'),'a',nombre).href = url;
+        }
+    } else el(principal,'p','Revisión privada. Sin permiso de redistribución.');
     modal.showModal();
 }

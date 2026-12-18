@@ -262,3 +262,7 @@ El visor privado conecta cada tramo con una etiqueta exterior y un panel despleg
 Para revisar fichas privadas desde PostGIS, consulta la [guía local](database/SODES.md). Ejecuta `python servidor_local.py --sodes-local` y selecciona la carpeta generada en tu equipo. El sitio público solo muestra los puntos autorizados y el estado de publicación.
 
 Prueba los [perfiles sintéticos](prueba-sodes.html) sin base de datos. Usa ↑, ↓, Inicio y Fin para recorrer etiquetas o encabezados de horizonte. Intro o Espacio abre el horizonte enfocado.
+
+Las fichas científicas candidatas siguen en revisión local. El [procedimiento](database/SODES.md) documenta la lista positiva, las unidades y el ensayo aislado. Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios.
+
+Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). [Georeferenced Spanish Soil Profile Database (SODES), v1.0](https://doi.org/10.5281/zenodo.5094759). Zenodo. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [PDF](https://doi.org/10.5281/zenodo.5094729).

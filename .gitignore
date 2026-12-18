@@ -99,6 +99,8 @@
 !/database/fichas_sodes.py
 !/database/revision_sodes.py
 !/database/test_fichas_sodes.py
+!/database/candidatas_sodes.py
+!/database/ensayo_candidatas.py
 
 # Copias locales, bases Access y bloqueos.
 /Calicatas/

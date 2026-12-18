@@ -1,12 +1,15 @@
 import { prepararRevision, mostrarFicha } from './ficha-sodes.js';
 const normal = texto => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
-const analisis = ['A_PH', 'A_EC', 'A_CACO3', 'A_BDENSITY', 'A_SAND_TOT', 'A_SILT', 'A_CLAY',
-    'A_OM', 'A_CEC', 'A_BASE_SAT_V'];
-const morfologia = ['HOR_CODE', 'HOR_ORDER_NB', 'HOR_NAME', 'M_DEPTH_UPP', 'M_THICKNESS',
-    'M_COLOUR', 'M_BOUNDARY', 'M_TEXTURE', 'M_STRUCT', 'M_CONSIST', 'M_ROOTS', 'M_INFILT'];
+// Se activa únicamente tras aprobar el lote y sus huellas.
+const huellasPublicas = new Map();
 
-// Solo se solicitan códigos revisados. La fase de puntos no autoriza ninguna ficha.
-const fichasPublicadas = new Set();
+function fuente(padre) {
+    nodo(padre,'p','Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). Georeferenced Spanish Soil Profile Database (SODES), versión 1.0. Zenodo.');
+    nodo(padre,'a','SODES · DOI 10.5281/zenodo.5094759').href = 'https://doi.org/10.5281/zenodo.5094759';
+    nodo(padre,'span',' · ');
+    nodo(padre,'a','CC BY 4.0').href = 'https://creativecommons.org/licenses/by/4.0/';
+    nodo(padre,'p','Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios.');
+}
 
 function nodo(padre, tipo, texto, clase) {
     const el = document.createElement(tipo);
@@ -25,7 +28,7 @@ function campos(padre, pares) {
     }
 }
 
-async function fichaCientifica(panel, codigo, privada, punto) {
+async function fichaCientifica(panel, {codigo, localidad}, privada, punto) {
     if (privada) {
         const abrir = nodo(panel, 'button', 'Consultar ficha privada', 'boton-secundario');
         abrir.type = 'button';
@@ -33,7 +36,7 @@ async function fichaCientifica(panel, codigo, privada, punto) {
         abrir.click();
         return;
     }
-    if (!fichasPublicadas.has(codigo)) {
+    if (!huellasPublicas.has(codigo)) {
         nodo(panel, 'p', 'Ficha científica pendiente de publicación.', 'sodes-pendiente');
         return;
     }
@@ -41,24 +44,20 @@ async function fichaCientifica(panel, codigo, privada, punto) {
     try {
         const respuesta = await fetch('datos/sodes/fichas/' + encodeURIComponent(codigo) + '.json');
         if (!respuesta.ok) throw Error();
-        const d = await respuesta.json();
-        if (d.codigo !== codigo || !Array.isArray(d.horizontes)) throw Error();
+        const bytes = await respuesta.arrayBuffer();
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+        const sha = Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('');
+        if (sha !== huellasPublicas.get(codigo)) throw Error();
+        const d = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+        if (d.codigo !== codigo || d.localidad !== localidad || !d.fuente || !d.unidades ||
+            d.perfil.PROF_CODE !== codigo || d.horizontes.length !== d.perfil.NB_OF_HORIZON ||
+            !d.horizontes.every(h=>h.PROF_CODE === codigo)) throw Error();
+        if (!zona.isConnected || panel.parentElement.hidden) return;
         zona.replaceChildren();
-        nodo(zona, 'h4', 'Descripción general');
-        campos(zona, [['Referencia del perfil', d.referenciaPerfil], ['Descripción', d.descripcion],
-            ['Clasificación', d.clasificacion], ['Uso del suelo', d.uso], ['Observaciones', d.observaciones]]);
-        nodo(zona, 'h4', 'Horizontes y propiedades analíticas');
-        nodo(zona, 'p', 'Valores originales. Puede haber análisis sin dato.');
-        // El JSON revisado fija el orden científico, sin reinterpretar los códigos.
-        for (const h of d.horizontes) {
-            const bloque = nodo(zona, 'details');
-            nodo(bloque, 'summary', [h.HOR_CODE, h.HOR_NAME].filter(Boolean).join(' · ') || 'Horizonte');
-            campos(bloque, morfologia.map(k => [k, h[k]]));
-            nodo(bloque, 'h4', 'Propiedades analíticas');
-            campos(bloque, analisis.map(k => [k, h[k]]));
-        }
-        nodo(zona, 'h4', 'Referencias y metadatos');
-        campos(zona, [['Referencia', d.referencia], ['Metadatos', d.metadatos]]);
+        const abrir = nodo(zona,'button','Consultar ficha científica','boton-secundario');
+        abrir.type = 'button';
+        abrir.onclick = () => mostrarFicha(d,punto);
+        abrir.click();
     } catch {
         zona.textContent = 'No se ha podido cargar la ficha revisada.';
     }
@@ -68,6 +67,11 @@ export function iniciarSodes({ mapa, control, abrirFichaEntidad, procesarHerrami
     const capa = L.featureGroup();
     const ajustes = document.createElement('div');
     ajustes.className = 'sodes-ajustes';
+    const fuentes = nodo(ajustes,'details');
+    nodo(fuentes,'summary','Fuente y licencia SODES');
+    fuente(fuentes);
+    const lista = document.querySelector('a[href*="effis.jrc"], a[href*="forest-fire.emergency"]')?.closest('ul');
+    if (lista) fuente(nodo(lista,'li'));
     const todos = nodo(ajustes, 'button', 'Encuadrar 50 perfiles');
     todos.type = 'button';
     nodo(ajustes, 'small', 'Busca por código o localidad en «Calicatas SODES».');
@@ -119,13 +123,12 @@ export function iniciarSodes({ mapa, control, abrirFichaEntidad, procesarHerrami
         panel.hidden = false;
         ficha.scrollTop = 0;
         nodo(panel, 'div', 'Calicatas · Perfiles SODES', 'sodes-origen');
-        if (!fichasPublicadas.has(codigo)) fichaCientifica(panel, codigo, privadas.get(codigo), punto);
+        fichaCientifica(panel, item, privadas.get(codigo), punto);
         nodo(panel, 'h4', 'Localización');
         campos(panel, [['Latitud', punto.lat.toFixed(7) + '°'], ['Longitud', punto.lng.toFixed(7) + '°'],
             ['Sistema', 'EPSG:4326']]);
         if (punto.lng > 0) nodo(panel, 'p',
             'Al este del ámbito habitual del huso 30. Se conserva el sistema de origen.', 'sodes-aviso');
-        if (fichasPublicadas.has(codigo)) fichaCientifica(panel, codigo);
         const ampliar = nodo(panel, 'button', 'Acercar al perfil', 'boton-secundario');
         ampliar.type = 'button';
         ampliar.onclick = () => situar(marca, 17);

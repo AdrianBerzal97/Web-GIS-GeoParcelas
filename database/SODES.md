@@ -16,7 +16,7 @@ La carpeta ignorada Calicatas/fichas_generadas contiene los JSON por perfil, man
 
 Si ya hay un servidor en el puerto 8010, ciérralo antes de iniciar la versión actual. En http://127.0.0.1:8010/#sodes-local pulsa **Seleccionar fichas_generadas** encima del mapa y elige exclusivamente esa subcarpeta. El diálogo del navegador puede indicar «Subir» al conceder acceso a los archivos. El selector usa la API local de archivos y comprueba el manifiesto en memoria. El servidor no entrega esos JSON. No se guardan en el almacenamiento web. Abre una calicata desde el mapa o el buscador y usa **Cerrar sesión privada** al terminar. Las teselas externas pueden revelar el área del mapa consultada. El selector queda desactivado en GitHub Pages y fuera del origen y fragmento locales indicados.
 
-El gráfico usa longitudes relativas y colores decorativos. Solo aparece con espesores positivos y sucesión continua de límites. El extremo inferior calculado se obtiene sumando el espesor al límite superior para la representación, bajo la hipótesis de escala común. No se añade al JSON como dato medido. No se asignan unidades a los análisis ni se normalizan códigos. Si el espesor falta, no es positivo o hay discontinuidades, la ficha presenta una secuencia sin escala.
+El gráfico usa longitudes relativas y colores decorativos. Solo aparece con espesores positivos y sucesión continua de límites. El extremo inferior calculado se obtiene sumando el espesor al límite superior para la representación, bajo la hipótesis de escala común. No se añade al JSON como dato medido. En la vista privada original no se asignan unidades a los análisis ni se normalizan códigos. Si el espesor falta, no es positivo o hay discontinuidades, la ficha presenta una secuencia sin escala.
 
 Selecciona un tramo o su etiqueta exterior con el ratón, Intro o Espacio. El foco pasa al horizonte y su panel muestra identificación, morfología, propiedades físicas y químicas, otras mediciones y observaciones. Al abrir un panel se marca también su etiqueta. Usa **Volver al perfil vertical** para regresar al gráfico y Escape para cerrar la ficha. En escritorio las columnas se desplazan por separado. En móvil se recorren de arriba abajo.
 
@@ -58,7 +58,32 @@ Desde la raíz, ejecuta `python database/exportar_sodes.py` para comprobar el lo
 
 El servidor `python servidor_local.py` limita las peticiones a nombres concretos de recursos web incluidos en las excepciones de .gitignore. Reinícialo tras actualizar el proyecto. No compartas la raíz con Live Server ni con http.server.
 
-Para una ficha futura, revisa cada registro y cada campo antes de generar datos/sodes/fichas/CODIGO.json. La raíz debe tener codigo y horizontes en orden científico. Los campos opcionales del panel son referenciaPerfil, descripcion, clasificacion, uso, observaciones, referencia y metadatos. Cada horizonte conserva los identificadores, el orden, la designación, los campos morfológicos y los análisis aprobados que enumera sodes-gis.js. Los nulos se muestran como «Sin dato». No se deducen unidades. Solo después de validar contenido y derechos añade el código a fichasPublicadas y autoriza la ruta exacta del JSON en .gitignore. Todo archivo desplegado es público aunque el panel no lo muestre.
+## Candidatas para revisión local
+
+Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). [Georeferenced Spanish Soil Profile Database (SODES), versión 1.0](https://doi.org/10.5281/zenodo.5094759). Zenodo. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Datos originales SODES (2020). Selección de 50 perfiles y adaptación de su estructura para visualización interactiva en GeoParcelas Estudios. La adaptación es independiente de los autores y del CIEMAT.
+
+1. Revisa los textos, clasificaciones, referencias, derechos y registros en privado. La huella SHA-256 del manifiesto revisado se conserva en `Calicatas/manifiesto_revisado.sha256`. No la actualices automáticamente al cambiar las entradas.
+2. Ejecuta `python database/candidatas_sodes.py`. El exportador valida los puntos, el manifiesto, los tipos, claves y relaciones. PROFILE, HORIZON y CAT declaran los campos. Se omiten el catálogo bibliográfico con nombres de terceros y las huellas internas de archivos. Se conservan las referencias codificadas, observaciones técnicas revisadas, textos numéricos, vacíos y nulos. El escáner es auxiliar y requiere revisión humana.
+3. Revisa `Calicatas/revision_sodes/informe.md`, `huellas.json` y los JSON bajo `datos/sodes/fichas` dentro de esa carpeta. Con Chrome y Playwright para Python, ejecuta `python database/ensayo_candidatas.py` para el ensayo o añade `--visual` para explorar con el buscador. Solo ese navegador recibe los JSON mediante interceptación local. El servidor no los entrega. Se bloquean las teselas externas. Los recursos de Leaflet y Proj4 se cargan desde sus CDN.
+4. Tras la aprobación expresa de registros, campos y huellas, verifica de nuevo los JSON y transfiere exclusivamente las candidatas aprobadas. Permite sus rutas literales en .gitignore y registra en huellasPublicas los pares código y SHA-256 de los bytes desplegados. Conserva LF en JSON para evitar alterar la huella. Ensaya la carga normal y revisa el índice antes de integrar en main. No publiques los informes, las capturas ni el lote de origen.
+
+### Diccionario y límites
+
+El [manual de SODES](https://doi.org/10.5281/zenodo.5094729) describe los campos de perfil y horizonte, los códigos de armonización (tabla 4) y las estimaciones (anexo 1). El exportador adjunta las unidades del diccionario sin convertir las observaciones.
+
+| Magnitud | Campos | Unidad |
+|---|---|---|
+| Coordenadas UTM y altitud sobre el nivel del mar | X_UTM_ETRS, Y_UTM_ETRS, ALTITUDE | m |
+| Pendiente | SLOPE | % |
+| Límite superior y espesor | M_DEPTH_UPP, M_THICKNESS | cm |
+| Infiltración | M_INFILT | mm h⁻¹ |
+| Conductividad del extracto de saturación | A_EC | mS cm⁻¹ |
+| Densidad aparente | A_BDENSITY | g cm⁻³ |
+| Carbonato, elementos mayores de 2 mm, fracciones, materia orgánica y saturación de bases | A_CACO3, A_COARSEEL, A_COARSE_SAND, A_FINE_SAND, A_SAND_TOT, A_SILT, A_CLAY, A_OM, A_BASE_SAT_V | % |
+| Complejo de intercambio | A_EXCH_CA, A_EXCH_MG, A_EXCH_NA, A_EXCH_K, A_SUM_BASES_S, A_CEC | cmol kg⁻¹ |
+| pH en agua y relación C/N | A_PH, A_C/N | Sin unidad |
+
+Los identificadores y categorías no llevan unidad. El visor usa «Unidad no documentada» si falta una unidad de magnitud. La tabla 4 señala armonizaciones por perfil y puede contener restricciones de horizonte. No demuestra el método usado en cada resultado. No se recalculan densidades, cationes ni fracciones. La profundidad inferior mostrada es una suma para el gráfico. Las descripciones de catálogo se conservan literalmente y las correspondencias ausentes permanecen sin interpretar.
 
 Mantén la base local separada del visor. Una publicación requiere seleccionar explícitamente los perfiles autorizados y aprobar por separado los campos de los puntos, fichas, observaciones y mediciones. Genera un GeoJSON mínimo y JSON de fichas revisadas, unidos por código. No vuelques atributos completos. Revisa derechos, personas y metadatos de cada fotografía. No expongas la base local a GitHub Pages. Una API futura deberá usar un rol de lectura limitado a vistas aprobadas, autenticación cuando proceda y respuestas con campos expresamente permitidos.
 
