@@ -1,4 +1,5 @@
-import { prepararRevision, mostrarFicha, emplazamientosSimpast } from './ficha-sodes.js';
+import { prepararRevision, mostrarFicha } from './ficha-sodes.js';
+const destacadas = new Set(['HU009','NA017','NA043']);
 const normal = texto => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 // SHA-256 de los bytes aprobados para cada perfil.
 const huellasPublicas = new Map([
@@ -135,84 +136,17 @@ export function iniciarSodes({ mapa, control, abrirFichaEntidad, procesarHerrami
     panel.id = 'camposFichaSodes';
     panel.hidden = true;
     ficha.querySelector('.ficha-entidad-cabecera').after(panel);
-    let carga, actual;
-    const sim = nodo(ajustes,'section',null,'simpast');
-    sim.setAttribute('aria-labelledby','tituloSimpast');
-    nodo(sim,'h4','EMPLAZAMIENTOS SIMPAST').id = 'tituloSimpast';
-    const opcion = nodo(sim,'label');
-    const resaltar = nodo(opcion,'input');
-    resaltar.type = 'checkbox';
-    resaltar.checked = true;
-    nodo(opcion,'span','Resaltar candidatos');
-    const clave = nodo(leyenda.parentElement,'div','★ Emplazamiento SIMPAST','simpast-clave');
+    const clave = nodo(leyenda.parentElement,'div','Calicatas destacadas','sodes-leyenda sodes-destacada');
     clave.hidden = true;
-    const candidatos = new Map();
-
-    function actualizarMarca(item) {
-        const destacada = resaltar.checked && candidatos.has(item.codigo);
-        item.marca.getElement()?.classList.toggle('simpast-marca',destacada);
-        item.marca.setZIndexOffset(item === actual ? 2000 : destacada ? 1000 : 0);
-    }
-    function actualizarResaltado() {
-        clave.hidden = !resaltar.checked || !mapa.hasLayer(capa);
-        candidatos.forEach(actualizarMarca);
-    }
-    resaltar.onchange = actualizarResaltado;
-
-    function accion(padre,texto,ejecutar,nombre) {
-        const b = nodo(padre,'button',texto);
-        b.type = 'button';
-        if (nombre) b.setAttribute('aria-label',texto+' · '+nombre);
-        b.onclick = () => {
-            control.cerrar(true);
-            deseleccionar();
-            ejecutar();
-        };
-        return b;
-    }
-    const conjunto = accion(sim,'Encuadrar los tres',() => {
-        const puntos = Array.from(candidatos.values(),item => item.marca.getLatLng());
-        const margen = mapa.getSize().x <= 800 ? [82,104] : [64,80];
-        mapa.fitBounds(puntos,{padding:margen,maxZoom:14,animate:false});
-    });
-    conjunto.disabled = true;
-    const filas = nodo(sim,'div',null,'simpast-filas');
-    nodo(sim,'small','Arce · Pendiente en revisión. Según SODES supera el límite propuesto.','simpast-aviso');
-    const info = nodo(sim,'details');
-    nodo(info,'summary','Criterios y discrepancias');
-    nodo(info,'p','Tres perfiles SODES seleccionados como emplazamientos candidatos para un estudio de pastizales en el marco de SIMPAST, siguiendo criterios de uso del suelo, pendiente y gradiente altitudinal.');
-    nodo(info,'p','Criterios propuestos en Candidate grassland locations · Pradera o pastizal, pendiente inferior al 10 % y altitud inferior a 1.300 m.');
-    nodo(info,'p','Altitud y pendiente según el resumen del documento y las fichas SODES.');
-    nodo(info,'p','Saqués · Resumen 1.140 m y 1 %. SODES 1.140 m y 0 %.');
-    nodo(info,'p','Arce · Resumen 600 m y 5 %. SODES 700 m y 25 %. Su elegibilidad sigue sin confirmar.');
-    nodo(info,'p','Mélida · Resumen y SODES coinciden en 330 m y 5 %.');
-
-    function prepararCandidatos(items) {
-        for (const codigo of emplazamientosSimpast) {
-            const item = items.find(i => i.codigo === codigo);
-            if (!item) continue;
-            candidatos.set(codigo,item);
-            const nombre = codigo+' — '+item.localidad;
-            const fila = nodo(filas,'div',null,'simpast-fila');
-            nodo(fila,'strong',nombre);
-            accion(fila,'Centrar',() => {
-                mapa.setView(item.marca.getLatLng(),15,{animate:false});
-                item.marca.getElement()?.focus({preventScroll:true});
-            },nombre);
-            accion(fila,'Ficha',() => seleccionar(item),nombre);
-            item.marca.on('add',() => actualizarMarca(item));
-        }
-        conjunto.disabled = candidatos.size !== emplazamientosSimpast.length;
-    }
+    let carga, actual;
 
     function deseleccionar() {
         const habia = !!actual;
         if (actual) {
             actual.marca.getElement()?.classList.remove('sodes-activo');
-            const anterior = actual;
+            actual.marca.setZIndexOffset(destacadas.has(actual.codigo) ? 1000 : 0);
             actual.popup.remove();
             actual = null;
-            actualizarMarca(anterior);
         }
         panel.hidden = true;
         panel.replaceChildren();
@@ -235,7 +169,7 @@ export function iniciarSodes({ mapa, control, abrirFichaEntidad, procesarHerrami
         if (!mapa.hasLayer(capa)) capa.addTo(mapa);
         const { codigo, localidad, marca, popup } = item;
         actual = item;
-        actualizarMarca(item);
+        marca.setZIndexOffset(2000);
         marca.getElement()?.classList.add('sodes-activo');
         const punto = marca.getLatLng();
         abrirFichaEntidad({ nombre: codigo + ' · ' + localidad, fuente: 'sodes' });
@@ -264,11 +198,13 @@ export function iniciarSodes({ mapa, control, abrirFichaEntidad, procesarHerrami
             !/^[A-Z]{1,2}\d{3}$/.test(codigo) || usados.has(codigo) || typeof localidad !== 'string' ||
             !localidad.trim() || origen !== 'SODES' || Object.keys(f.properties).length !== 3) throw Error();
         usados.add(codigo);
-        const titulo = codigo + ' · ' + localidad +
-            (emplazamientosSimpast.includes(codigo) ? ' · Emplazamiento SIMPAST' : '');
+        const titulo = codigo + ' · ' + localidad;
+        const destacada = destacadas.has(codigo);
+        const clase = destacada ? 'sodes-marca sodes-destacada' : 'sodes-marca';
         const marca = L.marker([lat, lon], {
             title: titulo, alt: titulo, riseOnHover: true,
-            icon: L.divIcon({ className: 'sodes-marca', iconSize: [26, 26], html: '<span></span>' })
+            zIndexOffset: destacada ? 1000 : 0,
+            icon: L.divIcon({ className: clase, iconSize: [26, 26], html: '<span></span>' })
         });
         const cuerpo = document.createElement('div');
         nodo(cuerpo, 'strong', titulo);
@@ -293,7 +229,6 @@ export function iniciarSodes({ mapa, control, abrirFichaEntidad, procesarHerrami
                 const usados = new Set();
                 const items = datos.features.map(f => crear(f, usados));
                 if (items.filter(i => i.marca.getLatLng().lng > 0).length !== 21) throw Error();
-                prepararCandidatos(items);
                 for (const item of items) capa.addLayer(item.marca);
                 estado.textContent = '50 perfiles disponibles';
                 return items;
@@ -312,10 +247,9 @@ export function iniciarSodes({ mapa, control, abrirFichaEntidad, procesarHerrami
     }
     todos.onclick = () => { deseleccionar(); control.cerrar(); encuadrar(); };
     capa.on('add', async () => {
-        leyenda.hidden = false;
+        clave.hidden = leyenda.hidden = false;
         try {
             await cargar();
-            actualizarResaltado();
         } catch { capa.remove(); }
     });
     capa.on('remove', () => { clave.hidden = leyenda.hidden = true; deseleccionar(); });

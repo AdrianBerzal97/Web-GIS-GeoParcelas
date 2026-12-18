@@ -272,8 +272,4 @@ The [50 public profiles](datos/sodes/fichas) contain 165 horizons and 74 distinc
 
 Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). [Georeferenced Spanish Soil Profile Database (SODES), v1.0](https://doi.org/10.5281/zenodo.5094759). Zenodo. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [PDF](https://doi.org/10.5281/zenodo.5094729).
 
-### SIMPAST candidate sites
-
-Enable **Calicatas — Perfiles SODES** in the thematic layer control. Stars distinguish the three candidates among the existing 50 markers. Toggle highlighting without hiding profiles. Use **Encuadrar los tres** to fit the three sites, **Centrar** to center one or **Ficha** to open its scientific record. Enabling the layer preserves the current view. Search by code or locality.
-
-The *Candidate grassland locations* summary proposes grassland or pasture with slope below 10% and elevation below 1,300 m. For HU009 (Saqués) it lists 1,140 m and 1% versus 1,140 m and 0% in SODES. For NA017 (Arce) it lists 600 m and 5% versus 700 m and 25% in SODES. Arce exceeds the slope threshold in SODES and needs review. Both sources list 330 m and 5% for NA043 (Mélida). Selection does not establish that sampling has taken place.
+The **Calicatas destacadas** legend symbol marks HU009 (Saqués), NA017 (Arce) and NA043 (Mélida) with a star on a green circle. All 50 profiles remain in the same layer.

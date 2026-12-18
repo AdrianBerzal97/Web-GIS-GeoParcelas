@@ -267,8 +267,4 @@ Las [50 fichas públicas](datos/sodes/fichas) incluyen 165 horizontes y 74 campo
 
 Trueba, C., Garcia-Puerta, B., Millan, R., Schmid, T., Lago, C., & Montero, M. (2020). [Georeferenced Spanish Soil Profile Database (SODES), v1.0](https://doi.org/10.5281/zenodo.5094759). Zenodo. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [PDF](https://doi.org/10.5281/zenodo.5094729).
 
-### Emplazamientos SIMPAST
-
-Activa **Calicatas — Perfiles SODES** en Capas temáticas. La estrella distingue a los tres candidatos entre los 50 marcadores existentes. Puedes quitar el resaltado sin ocultar perfiles. Usa **Encuadrar los tres**, **Centrar** o **Ficha** para abrir el perfil científico. Activar la capa conserva la vista. El buscador admite código o localidad.
-
-El resumen de *Candidate grassland locations* propone praderas o pastizales con pendiente inferior al 10 % y altitud inferior a 1.300 m. Para HU009 (Saqués) indica 1.140 m y 1 %, frente a 1.140 m y 0 % en SODES. Para NA017 (Arce) indica 600 m y 5 %, frente a 700 m y 25 % en SODES. Arce supera el límite según SODES y requiere revisión. Para NA043 (Mélida) ambas fuentes indican 330 m y 5 %. La selección no acredita muestreo.
+La leyenda **Calicatas destacadas** identifica HU009 (Saqués), NA017 (Arce) y NA043 (Mélida) con una estrella sobre un círculo verde. Los 50 perfiles permanecen en la misma capa.
